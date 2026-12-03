@@ -1156,7 +1156,8 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   // One day at a time with ‹ › and day chips
   var pg=0;
   function baseOf(n){return n<=17?["kyoto","Ở Kyoto","KY","Kyoto"]:n===18?["fuji","Ở Kawaguchiko","KW","Phú Sĩ"]:n<=22?["tokyo","Ở Tokyo","TK","Tokyo"]:["fly","Bay về","NRT","Narita"]}
-  function pagerHTML(id){return '<div class="daypager" id="'+id+'"><button type="button" class="dp-prev" aria-label="Ngày trước">‹</button><div class="dp-chips" role="group" aria-label="Chọn ngày">'+IT.map(function(d,i){var bs=baseOf(d.n),prev=i?baseOf(IT[i-1].n):bs;return '<button type="button" data-pi="'+i+'" data-base="'+bs[0]+'"'+(i===0||bs[0]!==prev[0]?' class="dp-new"':'')+' title="'+bs[1]+'" aria-label="Ngày '+DAYNO[d.n]+', '+d.n+'/12, '+bs[1]+'">'+(i===0||bs[0]!==prev[0]?'<em class="st-grp">'+bs[3]+'</em>':'')+'<span class="st-line" aria-hidden="true"></span><span class="st-no"><i>'+bs[2]+'</i><b>'+DAYNO[d.n]+'</b></span><span class="st-d">'+d.n+'/12</span></button>'}).join("")+'</div><button type="button" class="dp-next" aria-label="Ngày sau">›</button></div>'}
+  var WDAY={"T2":"Thứ 2","T3":"Thứ 3","T4":"Thứ 4","T5":"Thứ 5","T6":"Thứ 6","T7":"Thứ 7","CN":"CN"};
+  function pagerHTML(id){return '<div class="daypager" id="'+id+'"><button type="button" class="dp-prev" aria-label="Ngày trước">‹</button><div class="dp-chips" role="group" aria-label="Chọn ngày">'+IT.map(function(d,i){var bs=baseOf(d.n),prev=i?baseOf(IT[i-1].n):bs;return '<button type="button" data-pi="'+i+'" data-base="'+bs[0]+'"'+(i===0||bs[0]!==prev[0]?' class="dp-new"':'')+' title="'+bs[1]+'" aria-label="Ngày '+d.n+'/12, '+bs[1]+'">'+(i===0||bs[0]!==prev[0]?'<em class="st-grp">'+bs[3]+'</em>':'')+'<span class="st-line" aria-hidden="true"></span><span class="st-no"><i>'+bs[2]+'</i><b>'+d.n+'</b></span><span class="st-d">'+WDAY[d.w]+'</span></button>'}).join("")+'</div><button type="button" class="dp-next" aria-label="Ngày sau">›</button></div>'}
   $("itin").insertAdjacentHTML("beforebegin",pagerHTML("dpI"));
   function showPage(i,scroll){pg=Math.max(0,Math.min(IT.length-1,i));
     document.querySelectorAll("#itin .daycard").forEach(function(r,j){r.hidden=j!==pg});
@@ -1177,7 +1178,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     var i=-1;IT.forEach(function(d,j){if(d.n===n)i=j});if(i<0)return;cur=i;var d=IT[i];
     var hs=daySpots(d);var hero=hs.length?hs[0].k:null;
     if(!dlg||typeof dlg.showModal!=="function"){var el=$("ngay-"+n);if(el)el.scrollIntoView({behavior:"smooth"});return;}
-    $("dlgTitle").textContent="Ngày "+DAYNO[n]+" · "+n+"/12";
+    $("dlgTitle").textContent="Ngày "+n+"/12";
     $("dlgBody").innerHTML=dayHTML(d,hero);initMaps($("dlgBody"));
     $("dlgPrev").disabled=i===0;$("dlgNext").disabled=i===IT.length-1;
     if(!dlg.open){try{dlg.showModal()}catch(e){var el2=$("ngay-"+n);if(el2)el2.scrollIntoView();return;}}
@@ -1291,7 +1292,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
         g+=t[3]?'<circle class="bed" style="stroke-width:'+u(2)+'px" cx="'+x+'" cy="'+y+'" r="'+u(7)+'"/>':'<circle class="pt'+(t[5]?' small':'')+'" style="stroke-width:'+u(t[5]?1.5:2)+'px" cx="'+x+'" cy="'+y+'" r="'+u(t[5]?4:5.5)+'"/>';
         var dx=t[4]==="r"?u(11):t[4]==="l"?-u(11):0,dy=t[4]==="b"?u(22):u(4),an=t[4]==="r"?"start":t[4]==="l"?"end":"middle";
         g+='<text class="lbl'+(t[5]?' small':'')+'" style="font-size:'+u(t[5]?11:13)+'px;stroke-width:'+u(4)+'px" x="'+(x+dx)+'" y="'+(y+dy)+'" text-anchor="'+an+'">'+t[0]+'</text>';});
-      Object.keys(BAD).forEach(function(d){var q=P(BAD[d][0],BAD[d][1]);g+='<g class="badge'+(sel&&sel!==+d?' dim':'')+'" data-d="'+d+'"><circle style="stroke-width:'+u(2)+'px" cx="'+q[0]+'" cy="'+q[1]+'" r="'+u(10)+'" fill="'+C[d-1]+'"/><text style="font-size:'+u(11)+'px'+(LIGHT.indexOf(C[d-1])>=0?';fill:#10303C':'')+'" x="'+q[0]+'" y="'+(+q[1]+u(4))+'" text-anchor="middle">'+d+'</text></g>'});
+      Object.keys(BAD).forEach(function(d){var q=P(BAD[d][0],BAD[d][1]);g+='<g class="badge'+(sel&&sel!==+d?' dim':'')+'" data-d="'+d+'"><circle style="stroke-width:'+u(2)+'px" cx="'+q[0]+'" cy="'+q[1]+'" r="'+u(10)+'" fill="'+C[d-1]+'"/><text style="font-size:'+u(11)+'px'+(LIGHT.indexOf(C[d-1])>=0?';fill:#10303C':'')+'" x="'+q[0]+'" y="'+(+q[1]+u(4))+'" text-anchor="middle">'+(13+(+d))+'</text></g>'});
       ovl.innerHTML=g;}
     // Keep the zoom between MINW and the whole map, and never let the view leave the map (15% slack)
     function clamp(b){var w=Math.max(MINW,Math.min(W,b[2])),h=w*H/W,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,x=cx-w/2,y=cy-h/2,px=w*.15,py=h*.15;
@@ -1370,7 +1371,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
       else return;ev.preventDefault();});
     if(mq){var onMq=function(){if(reduce()&&anim)setNow(goal)};if(mq.addEventListener)mq.addEventListener("change",onMq);else if(mq.addListener)mq.addListener(onMq)}
     $("mapLegend").innerHTML='<button type="button" data-md="0" aria-pressed="true"><b style="background:var(--ink)">∗</b><span>Cả chuyến<small>14–23/12 · khoảng 1.200 km</small></span></button>'+
-      LEGS.map(function(L){return '<button type="button" data-md="'+L.d+'" aria-pressed="false"><b style="background:'+C[L.d-1]+'">'+L.d+'</b><span>'+L.t+'<small>'+(13+L.d)+'/12 · '+L.k+'</small></span></button>'}).join("");
+      LEGS.map(function(L){return '<button type="button" data-md="'+L.d+'" aria-pressed="false"><b style="background:'+C[L.d-1]+'">'+(13+L.d)+'</b><span>'+L.t+'<small>'+L.k+'</small></span></button>'}).join("");
     function setSel(d){document.querySelectorAll("#mapLegend button").forEach(function(x){x.setAttribute("aria-pressed",+x.dataset.md===d?"true":"false")});focus(d);}
     var lgBox=$("mapLegend"),lgBtns=[].slice.call(lgBox.querySelectorAll("button"));
     function lgSync(){var i=0;lgBtns.forEach(function(x,j){if(x.getAttribute("aria-pressed")==="true")i=j});$("legPrev").disabled=i===0;$("legNext").disabled=i===lgBtns.length-1;
