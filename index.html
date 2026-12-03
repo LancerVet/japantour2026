@@ -694,6 +694,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
       <tr><td><b>Vé Tokyo Disneyland</b>, 21/12</td><td><span class="urg now">Ngay</span></td><td>Vé 1-Day Passport theo ngày trên web/app Tokyo Disney Resort, không mua ở cổng. Sát Giáng sinh dễ hết vé, khoảng 9.400–10.900 ¥. Premier Access mua trong app ngay khi vào công viên.</td></tr>
       <tr><td><b>Harry Potter Studio Tour</b>, 22/12</td><td><span class="urg now">Ngay</span></td><td>Chỉ bán vé đặt giờ trên web chính thức, không bán ở cổng. Khoảng 6.500–7.000 ¥.</td></tr>
       <tr><td><b>Khách sạn</b> Kyoto 4 đêm (14–17/12), Tokyo 4 đêm (19–22/12)</td><td><span class="urg now">Ngay</span></td><td>Ở sát ga Kyoto để đi Nara, Arashiyama thuận nhất. Tokyo nên ở Ueno hoặc Asakusa: gần tàu đi Nikko và tàu Keisei ra Narita sáng sớm 23/12. Sáng 14/12 tới khoảng 11:45, hỏi trước khách sạn cho gửi vali trước giờ nhận phòng.</td></tr>
+      <tr><td><b>Thuê kimono</b>, 15/12, 4 người</td><td><span class="urg soon">Trong tuần</span></td><td>Đặt online tiệm gần Gion hoặc Kiyomizu (khung 8:30, trả đồ đến 17:30), gói có làm tóc. Khoảng 4.000–6.000 ¥/người, thêm áo khoác haori cho tháng 12.</td></tr>
       <tr><td><b>Vé USJ</b>, 17/12 (nếu đi)</td><td><span class="urg soon">Trong tuần</span></td><td>Giá theo ngày, khoảng 8.600–10.900 ¥. Express Pass nếu muốn chắc chắn vào Nintendo World và đỡ xếp hàng.</td></tr>
       <tr><td><b>Shibuya Sky</b> slot buổi tối, 19/12 (tùy chọn)</td><td><span class="urg soon">Trong tuần</span></td><td>Chỉ đặt nếu muốn lên, chọn giờ vào khoảng 20:00 (vào lần cuối 21:20). Đặt online rẻ hơn mua tại quầy.</td></tr>
       <tr><td><b>teamLab Planets</b>, 22/12 (nếu bỏ Harry Potter)</td><td><span class="urg soon">Trong tuần</span></td><td>Vé theo khung giờ, chọn slot khoảng 10:00 trên web teamLab.</td></tr>
@@ -782,8 +783,8 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   ];
   // Mức "Vừa", chi phí mỗi người theo ngày (¥)
   var DAYS=[
-    {d:"14/12",n:"Đến KIX · nội thành Kyoto",c:{luu:9000,an:6000,di:2800,ve:500,khac:3200}},
-    {d:"15/12",n:"Yasaka · Arashiyama · Kinkaku-ji · Kitano",c:{luu:9000,an:6000,di:5000,ve:1600,khac:0}},
+    {d:"14/12",n:"Đến KIX · chiều Arashiyama",c:{luu:9000,an:6000,di:3300,ve:500,khac:3200}},
+    {d:"15/12",n:"Kyoto nội đô · kimono quanh Yasaka",c:{luu:9000,an:6000,di:500,ve:500,khac:5000}},
     {d:"16/12",n:"Nara · Fushimi Inari",c:{luu:9000,an:6000,di:1800,ve:1500,khac:0}},
     {d:"17/12",n:"Osaka + cua tuyết (hoặc USJ)",c:{luu:9000,an:16000,di:2000,ve:9000,khac:0}},
     {d:"18/12",n:"Lên Phú Sĩ (limousine) · ryokan",c:{luu:30000,an:3000,di:22000,ve:0,khac:0}},
@@ -866,30 +867,31 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 
   // Itinerary
   var IT=[
-    {n:14,w:"T2",t:"Đáp KIX, gửi đồ khách sạn Kyoto, chiều nội thành: Nishiki, Gion, Kiyomizu",tj:"関西空港着、京都のホテルに荷物を預け、午後は錦市場・祇園・清水寺",city:"KIX → Kyoto",stay:"Ngủ Kyoto",
-     cl:"Sáng về thẳng khách sạn Kyoto bằng JR Haruka gửi vali. Trưa ăn ở chợ Nishiki rồi đi bộ một vòng Gion → Ninenzaka → Kiyomizu (khoảng 2,5 km), lên Kiyomizu đúng lúc hoàng hôn, tối xuống Pontocho.",
+    {n:14,w:"T2",t:"Đáp KIX, gửi đồ khách sạn Kyoto, chiều Arashiyama",tj:"関西空港着、京都のホテルに荷物を預け、午後は嵐山",city:"KIX → Kyoto → Arashiyama",stay:"Ngủ Kyoto",
+     cl:"Sáng về thẳng khách sạn Kyoto bằng JR Haruka gửi vali, rồi đi luôn JR Sagano 15 phút ra Arashiyama. Rừng tre, Tenryuji, cầu Togetsukyo nằm sát nhau trong 1 km đi bộ. Mặt trời lặn khoảng 16:45 nên ra cầu trước 16:15.",
      s:[["8:30","Đáp KIX sau chuyến bay đêm. Nhập cảnh, kích hoạt eSIM, mua thẻ ICOCA và vé JR Haruka."],
         ["10:15","JR Haruka từ KIX thẳng về ga Kyoto (khoảng 80 phút, khoảng 2.200 ¥ với vé giảm giá ICOCA & Haruka)."],
-        ["11:45","Về khách sạn gần ga Kyoto, gửi vali ở lễ tân (nhận phòng chính thức thường từ 15:00), rửa mặt, nghỉ chân."],
-        ["12:30","Ăn trưa và ăn vặt ở chợ Nishiki (đóng khoảng 17:00).",1,"f_nishiki"],
-        ["13:30","Phố Teramachi, Shinkyogoku: matcha, bánh Yatsuhashi. Uniqlo Kyoto Kawaramachi ngay cạnh nếu cần mua đồ ấm."],
-        ["14:15","Phố Hanamikoji, hẻm Ishibe-koji và kênh Shirakawa ở Gion: nhà gỗ machiya, cầu đá."],
-        ["15:15","Đi bộ dốc Ninenzaka, Sannenzaka lên Kiyomizu, ghé quán matcha dọc đường."],
-        ["16:00","Chùa Kiyomizu-dera lúc hoàng hôn (mặt trời lặn khoảng 16:45), sân khấu gỗ nhìn ra toàn Kyoto.",1,"kiyomizu"],
-        ["18:00","Ăn tối ở phố Pontocho dọc sông Kamo.",1,"pontocho"],
-        ["20:00","Về khách sạn nhận phòng, ngủ bù chuyến bay đêm."]]},
-    {n:15,w:"T3",t:"Kyoto thong thả: Yasaka, Arashiyama, Kinkaku-ji, Kitano Tenmangu",tj:"ゆったり京都：八坂・嵐山・金閣寺・北野天満宮",city:"Kyoto",stay:"Ngủ Kyoto",
-     cl:"Đi dàn đều cả ngày, mỗi điểm khoảng 1 tiếng, không chạy theo giờ đẹp. Sáng Yasaka và Gion, giữa ngày Arashiyama (taxi 30 phút), chiều Kinkaku-ji, Ryoan-ji, Kitano Tenmangu nằm sát nhau. Thành Nijo đóng cửa thứ Ba tháng 12.",
-     s:[["7:30","Yasaka: tháp Yasaka trên đường Yasaka-dori khi phố còn vắng, đi bộ 10 phút qua Nene-no-michi xuống đền Yasaka.",1,"yasaka"],
-        ["8:45","Ăn sáng, cà phê ở Gion (% Arabica Higashiyama hoặc tiệm bánh quanh Hanamikoji)."],
-        ["10:00","Taxi sang Arashiyama: rừng tre, đi chậm hết lối đi.",1,"bamboo"],
-        ["10:45","Vườn chùa Tenryuji, rồi ra cầu Togetsukyo ngắm sông Katsura.",1,"togetsu"],
-        ["12:00","Ăn trưa yudofu hoặc soba ở Arashiyama, dạo phố chính mua đồ ăn vặt."],
-        ["13:45","Taxi 25 phút tới Kinkaku-ji: chùa Vàng bên hồ.",1,"kinkaku"],
-        ["14:45","Vườn đá thiền viện Ryoan-ji (10 phút đi bộ), ngồi nghỉ ở hiên gỗ."],
-        ["15:45","Đền Kitano Tenmangu và phố cổ Kamishichiken: cổng gỗ, bò đồng, quán trà nhỏ."],
-        ["17:00","Về khách sạn nghỉ chân."],
-        ["18:30","Ăn tối kaiseki nhẹ hoặc lẩu, tối thong thả."]]},
+        ["11:45","Về khách sạn gần ga Kyoto, gửi vali ở lễ tân (nhận phòng chính thức thường từ 15:00), rửa mặt, thay đồ ấm."],
+        ["12:15","JR Sagano line từ ga Kyoto đến Saga-Arashiyama (15 phút, 240 ¥)."],
+        ["12:45","Ăn trưa yudofu hoặc soba ở phố chính Arashiyama, mua đồ ăn vặt dọc đường."],
+        ["13:45","Rừng tre Arashiyama, đi chậm hết lối đi.",1,"bamboo"],
+        ["14:30","Vườn chùa Tenryuji (đóng cửa 17:00), ngồi nghỉ ở hiên nhìn ra hồ."],
+        ["15:45","Cầu Togetsukyo và bờ sông Katsura lúc hoàng hôn, núi Arashiyama ngả màu.",1,"togetsu"],
+        ["17:15","JR Sagano về ga Kyoto, nhận phòng khách sạn."],
+        ["19:00","Ăn tối nhẹ gần ga (Kyoto Ramen Koji tầng 10 ga Kyoto), ngủ sớm bù chuyến bay đêm."]]},
+    {n:15,w:"T3",t:"Kyoto nội đô: thuê kimono chụp ảnh quanh tháp Yasaka",tj:"京都市内：着物で八坂の塔周辺を散策",city:"Kyoto",stay:"Ngủ Kyoto",
+     cl:"Ngày tự do ở Higashiyama, cả nhóm mặc kimono đi bộ chụp ảnh. Tiệm thuê, tháp Yasaka, Sannenzaka, Kiyomizu, Gion đều trong vòng 2 km. Đặt tiệm có trả đồ đến 17:30 để thong thả cả ngày.",
+     s:[["8:30","Thuê kimono ở tiệm gần Gion hoặc Kiyomizu (mặc và làm tóc khoảng 1 tiếng, khoảng 4.000–6.000 ¥/người, đặt trước)."],
+        ["9:45","Yasaka: tháp Yasaka trên đường Yasaka-dori là góc chụp kimono đẹp nhất, sau đó ghé đền Yasaka.",1,"yasaka"],
+        ["10:45","Dốc Ninenzaka, Sannenzaka: phố gỗ, bậc đá, quán trà.",1,"sannen"],
+        ["11:30","Chùa Kiyomizu-dera, sân khấu gỗ nhìn ra toàn Kyoto.",1,"kiyomizu"],
+        ["12:45","Ăn trưa đậu phụ hoặc soba ở Higashiyama."],
+        ["14:00","Đường Nene-no-michi, chùa Kodaiji, hẻm Ishibe-koji."],
+        ["15:00","Phố Hanamikoji và kênh Shirakawa ở Gion: nhà gỗ machiya, cầu đá."],
+        ["16:30","Trả kimono."],
+        ["17:00","Phố Teramachi, chợ Nishiki (đóng khoảng 17:30–18:00): matcha, bánh Yatsuhashi.",1,"f_nishiki"],
+        ["18:30","Ăn tối ở phố Pontocho dọc sông Kamo.",1,"pontocho"]],
+     alt:"Không thuê kimono thì đi cụm phía bắc: Kinkaku-ji, vườn đá Ryoan-ji, đền Kitano Tenmangu (taxi từ Gion khoảng 25 phút), chiều quay về Gion. Thành Nijo đóng cửa thứ Ba tháng 12."},
     {n:16,w:"T4",t:"Nara cả ngày, Fushimi Inari lúc hoàng hôn",tj:"奈良一日観光、夕暮れの伏見稲荷",city:"Đi về từ Kyoto",stay:"Ngủ Kyoto",
      cl:"Cụm công viên Nara: Kofukuji, đàn nai, Todaiji, Nigatsudo, Kasuga Taisha nằm trong vòng 2 km đi bộ. Fushimi Inari nằm trên đường JR Nara về Kyoto.",
      s:[["8:30","Tàu Kintetsu Limited Express từ ga Kyoto đi Kintetsu-Nara (35 phút)."],
@@ -980,8 +982,8 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   // Area map per day: [stop index, lat, lon, short label, area]
   var GEO={
-   14:[[2,34.9858,135.7588,"Khách sạn, ga Kyoto","Kyoto"],[3,35.0050,135.7650,"Chợ Nishiki","Kyoto"],[4,35.0060,135.7675,"Teramachi","Kyoto"],[5,35.0030,135.7750,"Hanamikoji, Shirakawa","Kyoto"],[6,34.9965,135.7810,"Ninenzaka, Sannenzaka","Kyoto"],[7,34.9949,135.7850,"Kiyomizu-dera","Kyoto"],[8,35.0050,135.7708,"Pontocho","Kyoto"]],
-   15:[[0,35.0010,135.7790,"Yasaka (tháp và đền)","Kyoto"],[2,35.0170,135.6713,"Rừng tre","Kyoto"],[3,35.0129,135.6778,"Cầu Togetsukyo","Kyoto"],[5,35.0394,135.7292,"Kinkaku-ji","Kyoto"],[6,35.0345,135.7183,"Ryoan-ji","Kyoto"],[7,35.0312,135.7351,"Kitano Tenmangu","Kyoto"]],
+   14:[[2,34.9858,135.7588,"Khách sạn, ga Kyoto","Kyoto"],[4,35.0155,135.6780,"Phố chính Arashiyama","Arashiyama"],[5,35.0170,135.6713,"Rừng tre","Arashiyama"],[6,35.0158,135.6738,"Tenryu-ji","Arashiyama"],[7,35.0129,135.6778,"Cầu Togetsukyo","Arashiyama"]],
+   15:[[0,35.0035,135.7765,"Tiệm thuê kimono","Kyoto"],[1,35.0010,135.7790,"Yasaka (tháp và đền)","Kyoto"],[2,34.9965,135.7810,"Ninenzaka, Sannenzaka","Kyoto"],[3,34.9949,135.7850,"Kiyomizu-dera","Kyoto"],[5,35.0005,135.7810,"Kodai-ji","Kyoto"],[6,35.0030,135.7750,"Hanamikoji, Shirakawa","Kyoto"],[8,35.0050,135.7650,"Chợ Nishiki","Kyoto"],[9,35.0050,135.7708,"Pontocho","Kyoto"]],
    16:[[0,34.6845,135.8278,"Ga Kintetsu-Nara","Nara"],[1,34.6830,135.8318,"Kofuku-ji","Nara"],[2,34.6890,135.8398,"Todai-ji","Nara"],[3,34.6893,135.8443,"Nigatsu-do","Nara"],[4,34.6813,135.8484,"Kasuga Taisha","Nara"],[5,34.6815,135.8284,"Mochi Nakatanidou","Nara"],[7,34.9665,135.7760,"Fushimi Inari, Yotsutsuji","Fushimi Inari"]],
    17:[[1,34.6865,135.5240,"Thành Osaka","Osaka"],[2,34.6625,135.5065,"Chợ Kuromon","Osaka"],[3,34.6525,135.5063,"Shinsekai","Osaka"],[4,34.6652,135.5018,"Rikuro Ojisan","Osaka"],[5,34.6745,135.5016,"Shinsaibashi-suji","Osaka"],[6,34.6690,135.5010,"Cầu Ebisu, biển Glico","Osaka"],[7,34.6678,135.5035,"Hozenji Yokocho","Osaka"],[8,34.6686,135.5026,"Kani Doraku","Osaka"]],
    18:[[2,35.1420,138.6630,"Phú Sĩ từ cửa sổ, Shin-Fuji","Shin-Fuji, Mishima"],[3,35.1265,138.9110,"Ga Mishima, đón xe","Shin-Fuji, Mishima"],[4,35.4978,138.7735,"Hoto Fudo","Kawaguchiko"],[5,35.5225,138.7470,"Công viên Oishi","Kawaguchiko"]],
@@ -1061,9 +1063,9 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 
   // Overview gallery: every photo stop of the itinerary, one row per day
   var META={
-    pontocho:{c:"Kyoto",p:"Phố Pontochō, bờ sông Kamo",w:"18:00–19:00",t:"Hẻm đá hẹp chạy dọc sông Kamo, đèn lồng bật lúc chạng vạng."},
-    togetsu:{c:"Kyoto",p:"Cầu Togetsukyō, Arashiyama",w:"10:45–11:45",t:"Sông Katsura và núi Arashiyama nhìn từ cầu, sáng sớm sương mỏng."},
-    f_nishiki:{c:"Kyoto",p:"Chợ Nishiki",w:"12:00",t:"Dãy hàng ăn vặt có mái che, ăn đi bộ từ đầu tới cuối khoảng 400 m."},
+    pontocho:{c:"Kyoto",p:"Phố Pontochō, bờ sông Kamo",w:"18:30–19:30",t:"Hẻm đá hẹp chạy dọc sông Kamo, đèn lồng bật lúc chạng vạng."},
+    togetsu:{c:"Kyoto",p:"Cầu Togetsukyō, Arashiyama",w:"15:45–16:45",t:"Sông Katsura và núi Arashiyama nhìn từ cầu lúc hoàng hôn."},
+    f_nishiki:{c:"Kyoto",p:"Chợ Nishiki",w:"17:00",t:"Dãy hàng ăn vặt có mái che, ăn đi bộ từ đầu tới cuối khoảng 400 m."},
     kasuga:{c:"Nara",p:"Đền Kasuga Taisha",w:"11:30",t:"Lối đi hai bên là đèn lồng đá phủ rêu, nai đi lại trong sân đền."},
     f_kuromon:{c:"Osaka",p:"Chợ Kuromon",w:"11:15",t:"Quầy hải sản nướng ăn tại chỗ, cua, sò điệp, nhím biển."},
     shinsai:{c:"Osaka",p:"Phố mái che Shinsaibashi-suji",w:"15:00–16:30",t:"Phố mua sắm có mái dài gần 600 m, nối thẳng xuống cầu Ebisu."},
@@ -1086,12 +1088,13 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     nigatsudo:{c:"Nara",p:"Nigatsu-dō",w:"10:50"},
     inari:{c:"Kyoto",p:"Fushimi Inari, Senbon Torii",w:"14:45–16:45"},
     yotsutsuji:{c:"Kyoto",p:"Yotsutsuji, Fushimi Inari",w:"16:30"},
-    bamboo:{c:"Kyoto",p:"Rừng tre Arashiyama",w:"10:00–10:45"},
+    bamboo:{c:"Kyoto",p:"Rừng tre Arashiyama",w:"13:45–14:30"},
     kix:{c:"Osaka",p:"Sân bay Kansai (KIX), nhà ga 1",w:"8:30",t:"Nhập cảnh, kích hoạt eSIM, mua thẻ ICOCA và vé JR Haruka ngay tầng đến."},
     narita:{c:"Chiba",p:"Sân bay Narita",w:"6:55",t:"Làm thủ tục, hoàn thuế, mua quà lần cuối trước khi bay về Việt Nam."},
     kinkaku:{c:"Kyoto",p:"Kinkaku-ji (Chùa Vàng)",w:"13:45–14:45"},
-    kiyomizu:{c:"Kyoto",p:"Kiyomizu-dera",w:"16:00–16:45"},
-    yasaka:{c:"Kyoto",p:"Yasaka (tháp và đền), Gion",w:"7:30–8:30"},
+    kiyomizu:{c:"Kyoto",p:"Kiyomizu-dera",w:"11:30–12:30"},
+    yasaka:{c:"Kyoto",p:"Yasaka (tháp và đền), Gion",w:"9:45–10:45",t:"Góc chụp kimono kinh điển: tháp năm tầng cuối dốc Yasaka-dori."},
+    sannen:{c:"Kyoto",p:"Dốc Ninenzaka, Sannenzaka",w:"10:45–11:30",t:"Bậc đá và dãy nhà gỗ, hợp chụp kimono."},
     shinkansen:{c:"Trên tàu",p:"Phú Sĩ từ shinkansen (ghế E)",w:"10:15"},
     owaku:{c:"Hakone",p:"Ōwakudani",w:"13:00–14:00"},
     pirate:{c:"Hakone",p:"Thuyền hải tặc hồ Ashi",w:"14:30"},
@@ -1110,7 +1113,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   var EXTRA={};
   var DAYNO={14:1,15:2,16:3,17:4,18:5,19:6,20:7,21:8,22:9,23:10};
   var MUSTSPOT={14:[{k:"kix",tm:"8:30",must:"8:30"}],23:[{k:"narita",tm:"6:55",must:"6:55"}]};
-  var SPOTJP={"kix": "関西国際空港", "f_nishiki": "錦市場", "kiyomizu": "清水寺", "pontocho": "先斗町", "yasaka": "八坂の塔・八坂神社", "bamboo": "嵐山 竹林の小径", "togetsu": "渡月橋", "kinkaku": "金閣寺", "kofukuji": "興福寺", "todaiji": "東大寺 南大門", "nigatsudo": "二月堂", "kasuga": "春日大社", "inari": "伏見稲荷大社 千本鳥居", "castle": "大阪城", "f_kuromon": "黒門市場", "shinsai": "心斎橋筋商店街", "dotonbori": "道頓堀 戎橋", "hozenji": "法善寺横丁", "shinkansen": "新幹線から富士山", "oishi": "大石公園", "chureito": "新倉山浅間公園 忠霊塔", "oshino": "忍野八海", "ginza": "銀座", "f_tokyobanana": "東京駅・丸の内", "shibuya": "渋谷スクランブル交差点", "shibuyasky": "渋谷スカイ", "disneyland": "東京ディズニーランド シンデレラ城", "hpstudio": "ワーナー ブラザース スタジオツアー東京", "meiji": "明治神宮", "takeshita": "竹下通り", "f_monja": "月島もんじゃストリート", "shinkyo": "神橋", "yomeimon": "日光東照宮 陽明門", "kegon": "華厳の滝", "chuzenji": "中禅寺湖", "kaminari": "雷門・浅草寺", "tsukiji": "築地場外市場", "narita": "成田国際空港"};
+  var SPOTJP={"kix": "関西国際空港", "f_nishiki": "錦市場", "kiyomizu": "清水寺", "pontocho": "先斗町", "yasaka": "八坂の塔・八坂神社", "sannen": "二寧坂・産寧坂", "bamboo": "嵐山 竹林の小径", "togetsu": "渡月橋", "kinkaku": "金閣寺", "kofukuji": "興福寺", "todaiji": "東大寺 南大門", "nigatsudo": "二月堂", "kasuga": "春日大社", "inari": "伏見稲荷大社 千本鳥居", "castle": "大阪城", "f_kuromon": "黒門市場", "shinsai": "心斎橋筋商店街", "dotonbori": "道頓堀 戎橋", "hozenji": "法善寺横丁", "shinkansen": "新幹線から富士山", "oishi": "大石公園", "chureito": "新倉山浅間公園 忠霊塔", "oshino": "忍野八海", "ginza": "銀座", "f_tokyobanana": "東京駅・丸の内", "shibuya": "渋谷スクランブル交差点", "shibuyasky": "渋谷スカイ", "disneyland": "東京ディズニーランド シンデレラ城", "hpstudio": "ワーナー ブラザース スタジオツアー東京", "meiji": "明治神宮", "takeshita": "竹下通り", "f_monja": "月島もんじゃストリート", "shinkyo": "神橋", "yomeimon": "日光東照宮 陽明門", "kegon": "華厳の滝", "chuzenji": "中禅寺湖", "kaminari": "雷門・浅草寺", "tsukiji": "築地場外市場", "narita": "成田国際空港"};
   function daySpots(d){return (MUSTSPOT[d.n]||[]).concat(d.s.filter(function(x){return x[3]}).map(function(x){return {k:x[3],tm:x[0],tx:x[1]}}).concat(EXTRA[d.n]||[]))}
   var TOTAL=IT.reduce(function(a,d){return a+daySpots(d).length},0);
   // Photo albums per place (Wikimedia Commons, free licences)
@@ -1260,8 +1263,8 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     var PNPOS={27:[135.42,34.50],29:[135.86,34.40],26:[135.45,35.30],14:[139.38,35.42],19:[138.55,35.72],13:[139.30,35.83],9:[139.85,36.55],12:[140.25,35.50],22:[138.15,35.05],23:[137.15,34.95],25:[136.05,35.20],21:[137.0,35.7]};
     var C=["#D61C4E","#F77E21","#D9A400","#E8577A","#1D7D9E","#C2560E","#3FA3C4","#0F5A73","#F2A33A","#9E1238"];
     var LEGS=[
-      {d:1,t:"KIX → Kyoto, chiều nội thành",k:"Haruka 80 phút về Kyoto gửi đồ, chiều Nishiki, Gion, Kiyomizu",s:[[[135.24,34.43],[135.42,34.60],[135.50,34.73],[135.76,35.0]]]},
-      {d:2,t:"Kyoto ⇄ Arashiyama, Kinkaku-ji",k:"10 km mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.67,35.015]]],dash:1},
+      {d:1,t:"KIX → Kyoto → Arashiyama",k:"Haruka 80 phút về Kyoto gửi đồ, chiều JR Sagano 15 phút ra Arashiyama",s:[[[135.24,34.43],[135.42,34.60],[135.50,34.73],[135.76,35.0],[135.67,35.015]]]},
+      {d:2,t:"Kyoto nội đô, kimono Higashiyama",k:"Đi bộ quanh Yasaka, Kiyomizu, Gion",s:[]},
       {d:3,t:"Kyoto ⇄ Nara, Fushimi Inari",k:"45 km mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.80,34.85],[135.84,34.685],[135.77,34.967],[135.76,35.0]]],dash:1},
       {d:4,t:"Kyoto ⇄ Osaka",k:"45 km · JR 30 phút mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.62,34.86],[135.50,34.73],[135.50,34.665]]],dash:1},
       {d:5,t:"Kyoto → Mishima → Kawaguchiko",k:"330 km shinkansen 2 tiếng + xe limousine 1 tiếng 15",s:[[[135.76,35.0],[136.29,35.31],[136.88,35.17],[137.73,34.70],[138.39,34.97],[138.66,35.14],[138.91,35.13],[138.93,35.30],[138.76,35.50]]]},
@@ -1272,7 +1275,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
       {d:10,t:"Tokyo → Narita, bay 8:55",k:"65 km · tàu Keisei khoảng 1 tiếng đến 1 tiếng 20 phút",s:[[[139.80,35.71],[140.39,35.77]]]}
     ];
     var PTS=[["KIX",135.24,34.43,0,"r"],["Osaka",135.50,34.665,0,"r"],["Nara",135.84,34.685,0,"r"],["Kyoto",135.76,35.0,1,"r"],["Arashiyama",135.67,35.015,0,"l",1],["Mishima",138.91,35.13,0,"r",1],["Kawaguchiko",138.76,35.50,1,"l"],["Tokyo",139.70,35.69,1,"l"],["Nikko",139.60,36.75,0,"r"],["Hồ Chuzenji",139.48,36.74,0,"l",1],["Maihama",139.885,35.627,0,"r",1],["Narita",140.39,35.77,0,"r"]];
-    var BAD={1:[135.33,34.52],2:[135.86,34.80],3:[135.63,35.08],4:[135.62,34.94],5:[137.73,34.70],6:[139.05,35.66],7:[139.70,36.30],8:[139.92,35.55],9:[139.62,35.60],10:[140.10,35.74]};
+    var BAD={1:[135.33,34.52],2:[135.97,35.08],3:[135.90,34.80],4:[135.62,34.94],5:[137.73,34.70],6:[139.05,35.66],7:[139.70,36.30],8:[139.92,35.55],9:[139.62,35.60],10:[140.10,35.74]};
     var svg=$("routeMap"),W=GEO.W,H=GEO.H,FULL=[0,0,W,H],VB=FULL.slice(),goal=FULL.slice(),sel=0,MINW=70;
     var mq=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):null;
     function reduce(){return !!(mq&&mq.matches)}
