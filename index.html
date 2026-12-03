@@ -22,7 +22,8 @@
   --bg:#0B171C; --surface:#11242C; --ink:#FBF6D2; --muted:#A6BCC3; --line:#27424E; --soft:#1B3540;
   --accent:#F2527A; --accent-soft:#3D1C28;
   --c-luu:#4FB3D4; --c-an:#F2527A; --c-di:#F78F3E; --c-ve:#FAC213; --c-khac:#6F8790;
-  --cold:#4FB3D4; --warm:#F2527A; color-scheme:dark}
+  --cold:#4FB3D4; --warm:#F2527A; --rail:#1D7D9E; color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
@@ -338,7 +339,12 @@ header.hero{padding-block:28px 18px;gap:18px}
 .sign h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:800;letter-spacing:.04em;padding:26px 16px 2px;line-height:1.1}
 .sign-sub{color:var(--muted);font-size:.95rem;padding:0 16px 20px}
 .sign-band{display:flex;justify-content:space-between;gap:12px;background:var(--rail);color:var(--rail-ink);font-weight:700;font-size:.9rem;padding:8px 16px;font-variant-numeric:tabular-nums}
-.sign-band span:last-child{text-align:right}
+.sign-band{align-items:center}
+.sign-band .clock{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.sign-band .clock b{font-size:1.05rem;letter-spacing:.03em}
+.themebtn{display:inline-flex;align-items:center;gap:6px;flex:none;font:inherit;font-size:.85rem;font-weight:700;color:var(--rail-ink);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.themebtn:hover{background:rgba(255,255,255,.24)}
+.themebtn:focus-visible{outline:2px solid #FAC213;outline-offset:2px}
 .line{list-style:none;margin:0;padding:6px 0 4px;display:grid;grid-template-columns:repeat(9,minmax(74px,1fr));overflow-x:auto;position:relative}
 .line li{position:relative;display:grid;justify-items:center;gap:2px;padding-top:22px;font-size:.82rem;text-align:center}
 .line li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--rail)}
@@ -437,8 +443,10 @@ section,.map-block{scroll-margin-top:64px}
   /* station board: band reads as two departure lines */
   .sign h1{padding-top:22px}
   .sign-sub{padding-bottom:16px;font-size:.9rem}
-  .sign-band{flex-direction:column;gap:2px;font-size:.84rem;padding:8px 14px}
-  .sign-band span:last-child{align-self:flex-end}
+  .sign-band{font-size:.8rem;padding:8px 12px;gap:8px}
+  .sign-band .clock{gap:2px 8px}
+  .sign-band .clock b{font-size:.95rem}
+  .themebtn .tl{display:none}
   .line{grid-template-columns:repeat(9,minmax(76px,1fr));scrollbar-width:none}
   .line::-webkit-scrollbar{display:none}
   .line li{font-size:.78rem}
@@ -591,7 +599,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 <header class="hero">
   <div class="sign">
     <h1>JAPAN TOUR 2026<span class="h1jp" lang="ja">日本旅行 2026</span></h1>
-        <div class="sign-band"><span>← Đáp KIX 8:30, 14/12</span><span>Bay về từ Narita 8:55, 23/12 →</span></div>
+        <div class="sign-band"><span class="clock" aria-live="off"><span id="clkDate"></span><b id="clkTime"></b></span><button type="button" class="themebtn" id="themeBtn" aria-label="Đổi giao diện sáng/tối"><span class="ti" aria-hidden="true"></span><span class="tl"></span></button></div>
   </div>
 </header>
 
@@ -1436,6 +1444,22 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     ["Yuba","Kakidai","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tofu_skin_(Yuba).JPG"],
     ["Age manju","Blue Lotus","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Age_manju_at_Takemura,_Kanda,_Tokyo.jpg"]];
   $("credits").innerHTML=CR.map(function(c){return '<li>'+c[0]+': <a href="'+c[3]+'" target="_blank" rel="noopener">'+esc(c[1])+'</a>, '+c[2]+' (đã cắt khung)</li>'}).join("");
+})();
+
+(function(){
+  var DOW=["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+  function p(n){return(n<10?"0":"")+n}
+  var dEl=document.getElementById("clkDate"),tEl=document.getElementById("clkTime");
+  function tick(){var d=new Date();dEl.textContent=DOW[d.getDay()]+", "+p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();tEl.textContent=p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())}
+  tick();setInterval(tick,1000);
+  var root=document.documentElement,btn=document.getElementById("themeBtn");
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function cur(){var t=root.getAttribute("data-theme");return t||(mq&&mq.matches?"dark":"light")}
+  function paint(){var dark=cur()==="dark";btn.querySelector(".ti").textContent=dark?"☀":"☾";btn.querySelector(".tl").textContent=dark?"Sáng":"Tối";btn.setAttribute("aria-pressed",dark?"true":"false");btn.title=dark?"Chuyển sang giao diện sáng":"Chuyển sang giao diện tối"}
+  try{var sv=localStorage.getItem("theme");if(sv==="light"||sv==="dark")root.setAttribute("data-theme",sv)}catch(e){}
+  btn.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()});
+  if(mq&&mq.addEventListener)mq.addEventListener("change",paint);
+  paint();
 })();
 </script>
 
