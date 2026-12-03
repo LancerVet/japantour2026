@@ -1,0 +1,1442 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>JAPAN TOUR 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one reading column, sticky section nav; money + weather first, then day cards with timed photo stops */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#10303C; --muted:#4F6872; --line:#D5E0E0; --soft:#E8EFEE;
+  --accent:#D61C4E; --accent-soft:#FDE2E9;
+  --c-luu:#1D7D9E; --c-an:#D61C4E; --c-di:#F77E21; --c-ve:#FAC213; --c-khac:#9DB0B6;
+  --cold:#1D7D9E; --warm:#D61C4E;
+  --font-body:"M PLUS 1p",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"M PLUS 1p",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B171C; --surface:#11242C; --ink:#FBF6D2; --muted:#A6BCC3; --line:#27424E; --soft:#1B3540;
+  --accent:#F2527A; --accent-soft:#3D1C28;
+  --c-luu:#4FB3D4; --c-an:#F2527A; --c-di:#F78F3E; --c-ve:#FAC213; --c-khac:#6F8790;
+  --cold:#4FB3D4; --warm:#F2527A; --rail:#1D7D9E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B171C; --surface:#11242C; --ink:#FBF6D2; --muted:#A6BCC3; --line:#27424E; --soft:#1B3540;
+  --accent:#F2527A; --accent-soft:#3D1C28;
+  --c-luu:#4FB3D4; --c-an:#F2527A; --c-di:#F78F3E; --c-ve:#FAC213; --c-khac:#6F8790;
+  --cold:#4FB3D4; --warm:#F2527A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:1.6rem}
+h3{font-size:1.1rem}
+p{margin:0}
+a{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* hero */
+header.hero{padding-block:24px 14px;display:grid;gap:12px}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.hero h1 span{color:var(--accent)}
+.hero .lead{max-width:62ch;color:var(--muted)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:.85rem;font-weight:600}
+.route .stop{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.route .stop.fly{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.route .arr{width:18px;height:2px;background:var(--line);flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc .in{max-width:880px;margin:0 auto;display:flex;gap:6px}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:500;padding:5px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
+nav.toc a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+nav.toc .in{gap:4px}
+
+section{padding-top:24px;display:grid;gap:18px}
+.js .panel:not(.active){display:none}
+.sec-head{display:grid;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+
+/* budget */
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{font:inherit;font-size:.88rem;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.field{display:grid;gap:4px}
+.field input{font:inherit;width:110px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.field input:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.total{padding:16px 18px;border-radius:12px;background:var(--soft)}
+.total.main{background:var(--accent-soft)}
+.total .big{font-size:1.9rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.total .sub{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tier-note{font-size:.9rem;color:var(--muted)}
+.cats{display:grid;gap:10px}
+.cat{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:center;font-size:.9rem}
+.cat .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:6px}
+.cat .val{text-align:right;font-variant-numeric:tabular-nums}
+.cat .val small{display:block;color:var(--muted);font-size:.78rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.days{display:grid;gap:7px}
+.day{display:grid;grid-template-columns:118px 1fr 80px;gap:12px;align-items:center;font-size:.85rem}
+.day .stack{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.day .stack i{display:block;height:100%}
+.day .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted)}
+
+/* weather */
+.wx{display:grid;gap:4px}
+.wx-row{display:grid;grid-template-columns:230px 1fr 150px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
+.wx-day{display:grid;padding-top:10px}
+.wx-day+.wx-day{margin-top:8px;border-top:2px solid var(--ink)}
+.wx-dh{display:flex;align-items:baseline;gap:8px;padding:6px 0 2px}
+.wx-dh b{font-family:var(--font-display);font-size:1.1rem}
+.wx-dh span{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wx-dh em{margin-left:auto;font-style:normal;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.wx-row .place i{display:block;font-style:normal;font-size:.78rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.wx-row .place b{display:block;font-weight:600}
+.wx-row .place span{color:var(--muted);font-size:.8rem}
+.track{position:relative;height:26px}
+.track .axis0{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.track .rng{position:absolute;top:9px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cold),var(--warm))}
+.track .t{position:absolute;top:2px;font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums;transform:translateX(-50%)}
+.track .t.lo{color:var(--cold)} .track .t.hi{color:var(--warm)}
+.wx-row .snow{font-size:.8rem;text-align:right;min-width:0}
+.wx-row .snow .pill{white-space:normal}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.hi{background:color-mix(in srgb,var(--cold) 18%,transparent);color:var(--cold)}
+.pill.mid{background:color-mix(in srgb,var(--c-ve) 20%,transparent);color:var(--ink)}
+.ticks{display:grid;grid-template-columns:230px 1fr 150px;gap:14px;font-size:.72rem;color:var(--muted)}
+.ticks .tk{position:relative;height:14px}
+.ticks .tk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.callout{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:.9rem;display:grid;gap:4px}
+.callout b{font-size:.95rem}
+
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.wxc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:grid;gap:8px;min-width:0}
+.wxc-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wxc-hd h3{font-size:1.05rem}
+.wxc svg{width:100%;height:auto;display:block}
+.wxc .grid{stroke:var(--line);stroke-width:1}
+.wxc .zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.wxc .ax{fill:var(--muted);font-size:11px;font-family:var(--font-body)}
+.wxc .axv{fill:var(--ink);font-weight:700}
+.wxc .vis{fill:var(--accent-soft)}
+.wxc .band{fill:color-mix(in srgb,var(--cold) 10%,transparent)}
+.wxc .lhi{fill:none;stroke:var(--warm);stroke-width:2.2}
+.wxc .llo{fill:none;stroke:var(--cold);stroke-width:2.2}
+.wxc .dhi{fill:var(--warm)} .wxc .dlo{fill:var(--cold)}
+.wxc .vhi{fill:var(--warm);font-size:11px;font-weight:700;font-family:var(--font-body)}
+.wxc .vlo{fill:var(--cold);font-size:11px;font-weight:700;font-family:var(--font-body)}
+.wxc-ft{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem}
+.wxc p{margin:0}
+.wx-legend{display:flex;flex-wrap:wrap;gap:6px 18px}
+.lg{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.lg.hi{background:var(--warm)} .lg.lo{background:var(--cold)} .lg.vis{height:10px;background:var(--accent-soft);border:1px solid var(--line)}
+@media (max-width:420px){.wxgrid{grid-template-columns:1fr}}
+/* days */
+.daycard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.daycard .top{display:flex;gap:16px;align-items:flex-start;padding:18px 20px 12px}
+.daycard .date{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--ink);color:var(--bg);padding:6px 0;line-height:1.1}
+.daycard .date b{display:block;font-size:1.35rem;font-family:var(--font-display)}
+.daycard .date span{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.daycard .ttl{display:grid;gap:3px;min-width:0}
+.daycard .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.stops{list-style:none;margin:0;padding:0 20px 16px}
+.stops li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:.9rem}
+.stops .tm{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.stops li.photo .tm{color:var(--accent)}
+.stops .cam{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.cluster{margin:0 20px 16px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:.85rem}
+.alt{margin:0 20px 18px;padding:12px 14px;border-left:3px solid var(--c-ve);background:color-mix(in srgb,var(--c-ve) 10%,transparent);border-radius:0 10px 10px 0;font-size:.88rem}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.urg{font-weight:700;font-size:.75rem;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.urg.now{background:var(--accent);color:#fff}
+.urg.soon{background:color-mix(in srgb,var(--c-ve) 25%,transparent);color:var(--ink)}
+.urg.ok{background:var(--soft);color:var(--muted)}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tip{display:grid;gap:8px;align-content:start}
+.tip ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem}
+footer{padding-top:40px;font-size:.8rem;color:var(--muted);display:grid;gap:10px}
+footer summary{cursor:pointer;font-weight:600}
+footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:3px}
+footer a{color:var(--muted)}
+
+
+/* food by area */
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer;display:grid;text-align:left;line-height:1.25}
+.areas button small{font-weight:500;color:var(--muted);font-size:.74rem}
+.areas button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.areas button[aria-selected="true"] small{color:inherit;opacity:.75}
+.areas button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.food{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.food .fph{aspect-ratio:3/2;max-width:100%;overflow:hidden;background:var(--soft)}
+.food .fph img{width:100%;height:100%;object-fit:cover;display:block}
+.food .fbody{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
+.food h4{margin:0;font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.food .tag{font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.food .tag.win{background:color-mix(in srgb,var(--cold) 18%,transparent);color:var(--cold)}
+.food .tag.must{background:var(--accent-soft);color:var(--accent)}
+.food p{margin:0;font-size:.88rem}
+.food .shop{font-size:.84rem;color:var(--muted)}
+.food .price{font-size:.88rem;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-top:6px;border-top:1px dashed var(--line);margin-top:2px}
+.food .price span{color:var(--muted);font-size:.82rem}
+
+/* route map */
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.map-side{min-width:0}
+#mapLegend{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}#mapLegend::-webkit-scrollbar{display:none}
+.leg-nav{display:flex;align-items:stretch;gap:8px;min-width:0}
+.leg-btn{flex:none;width:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;line-height:1;border-radius:var(--r-sm);cursor:pointer;margin-bottom:6px}
+.leg-btn:hover:not(:disabled){background:var(--hl);color:#10303C}.leg-btn:disabled{opacity:.35;cursor:default}.leg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.leg-btn{width:32px}}
+#mapLegend button{flex:0 0 200px;scroll-snap-align:start;align-content:start}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#routeMap{display:block;width:100%;height:auto}
+#routeMap .sea{fill:color-mix(in srgb,var(--cold) 9%,var(--surface))}
+#routeMap .pref{fill:var(--soft);stroke:var(--line);stroke-width:.8}
+#routeMap .pref.pass{fill:color-mix(in srgb,var(--c-ve) 14%,var(--soft))}
+#routeMap .pref.visit{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:color-mix(in srgb,var(--accent) 45%,var(--line))}
+#routeMap .pname{font:600 11px var(--font-body);fill:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+#routeMap .leg{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+#routeMap .leg.dash{stroke-dasharray:2 7;stroke-width:4}
+#routeMap .leg.dim{opacity:.12}
+#routeMap .pt{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+#routeMap .pt.small{stroke-width:1.5}
+#routeMap .bed{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+#routeMap .lbl{font:700 13px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#routeMap .lbl.small{font-size:11px;font-weight:600}
+#routeMap .fuji{fill:#fff;stroke:var(--muted);stroke-width:1.2}
+#routeMap .badge circle{stroke:var(--surface);stroke-width:2}
+#routeMap .badge text{font:700 11px var(--font-body);fill:#fff}
+.map-legend{display:grid;gap:6px}
+.map-legend button{font:inherit;text-align:left;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer}
+.map-legend button b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:.78rem}
+.map-legend button span{font-size:.82rem;line-height:1.35}
+.map-legend button small{display:block;color:var(--muted);font-size:.74rem}
+.map-legend button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.map-legend button:focus-visible{outline:2px solid var(--accent)}
+.map-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.map-key i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:6px}
+.map-key i.k-dash{border-top-style:dotted}
+.map-key i.k-bed{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.verdict ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:.92rem}
+@media (max-width:820px){.map-wrap{grid-template-columns:1fr}}
+/* overview gallery */
+.daychips{display:flex;flex-wrap:wrap;gap:6px}
+.daychips button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.daychips button span{color:var(--muted);font-weight:500;margin-left:4px}
+.daychips button:hover,.daychips button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.gallery{display:grid;gap:30px}
+.spot-must .ph{outline:3px solid var(--hl);outline-offset:-3px}.spot-must .when{background:#10303C;color:var(--hl)}.spot-must .hd{color:var(--accent)}
+.map-tog{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--rail);border-radius:var(--r-sm);padding:12px 16px;cursor:pointer;margin-bottom:12px}
+.map-tog span{text-align:left}
+.map-tog i{font-style:normal;transition:transform .2s;color:var(--rail)}.map-tog[aria-expanded="true"] i{transform:rotate(180deg)}
+.map-tog:hover{background:var(--soft)}.map-tog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.map-tog i{transition:none}}
+.jp{font-weight:500;color:var(--muted);font-size:.85em}
+.daycard .top h3 .jp{display:block;font-size:.78em;margin-top:2px}
+.h1jp{display:block;font-size:.3em;letter-spacing:.3em;font-weight:500;margin:8px 0 18px;color:var(--muted);-webkit-text-fill-color:currentColor;background:none}
+th .jp{font-size:.8em}
+.spot .jpname{position:absolute;left:0;right:0;top:0;padding:10px 12px 26px;font-size:1.05rem;font-weight:800;line-height:1.3;color:#fff;letter-spacing:.04em;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0));text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+@media (max-width:520px){.spot .jpname{font-size:.82rem;padding:6px 8px 18px}}
+.dc-photos{margin:4px 20px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.dc-photos h4{margin:0 0 12px;font-size:.95rem}
+@media (max-width:640px){.dc-photos{margin-inline:16px}}
+@media (max-width:520px){.dc-photos .dayrow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dc-photos .spot .cap{display:none}.dc-photos .spot .hd{font-size:.74rem;white-space:normal}.dc-photos .spot .hd span{white-space:normal}.dc-photos .spot .albn{display:none}.dc-photos .spot .when{font-size:.66rem;left:4px;bottom:4px}}
+[hidden]{display:none!important}
+.dayrow{display:grid;gap:14px;padding-top:4px}
+.daycard,.dayrow{scroll-margin-top:192px}
+.dayrow-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px 10px 10px;border-radius:14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--accent)}
+.dr-date{display:flex;align-items:center;gap:10px}
+.dr-date b{font-family:var(--font-display);font-size:1.15rem;background:var(--accent);color:#fff;border-radius:10px;padding:4px 12px;line-height:1.3}
+.dr-date span{font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.dr-ttl{flex:1;min-width:200px;font-size:.98rem;font-weight:600}
+.dr-btn{font:inherit;font-size:.82rem;font-weight:700;border:1.5px solid var(--c-luu);background:transparent;color:var(--c-luu);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.dr-btn:hover,.dr-btn:focus-visible{background:var(--c-luu);color:var(--surface);outline:none}
+.dayrow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dr-empty{margin:0}
+@media (max-width:820px){.dayrow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dayrow-grid{grid-template-columns:1fr}}
+.spot{display:grid;grid-template-rows:auto auto 1fr;gap:10px;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.spot .hd{font-size:.82rem;font-weight:700;line-height:1.45;padding-bottom:7px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.spot .hd span{color:var(--muted);font-weight:600;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.spot{grid-template-columns:minmax(0,1fr)}.spot>*{min-width:0}
+.spot .ph{position:relative;aspect-ratio:3/2;max-width:100%;border-radius:10px;overflow:hidden;background:var(--soft)}
+.spot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.spot .when{position:absolute;left:8px;bottom:8px;background:rgba(14,19,34,.78);color:#fff;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.spot .cap{font-size:.86rem;line-height:1.55;margin:0}
+.spot .cap b{font-weight:700}
+.spot:hover img{transform:scale(1.04)}
+.spot:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.spot:hover .hd{color:var(--accent)}
+
+/* day dialog */
+dialog#dayDlg{width:min(680px,calc(100% - 24px));max-height:88vh;border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--ink);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#dayDlg::backdrop{background:rgba(8,12,24,.55)}
+.dlg-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.dlg-nav{display:flex;gap:6px}
+.stops .sx{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;min-width:0}
+.stops .sx>span{min-width:0}
+.sthumb{flex:none;width:96px;height:64px;object-fit:cover;border-radius:8px}
+@media (max-width:520px){.sthumb{width:72px;height:48px}}
+.dlg-nav button{font:inherit;font-size:1rem;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.dlg-nav button:disabled{opacity:.4;cursor:default}
+.dlg-nav button:focus-visible{outline:2px solid var(--accent)}
+#dlgBody .daycard{border:0;border-radius:0}
+#dlgBody .dhero{aspect-ratio:21/9;max-width:100%;overflow:hidden}
+#dlgBody .dhero img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){.spot img{transition:none}.spot:hover img{transform:none}}
+
+@media (max-width:640px){
+  .cat{grid-template-columns:1fr 110px}
+  .cat .bar{grid-column:1/-1;grid-row:2}
+  .day{grid-template-columns:70px 1fr 64px;gap:8px}
+  .day .nm{display:none}
+  .wx-row,.ticks{grid-template-columns:120px 1fr}
+  .wx-row .snow{grid-column:1/-1;text-align:left}
+  .ticks>div:last-child{display:none}
+  .daycard .top{padding:16px 16px 10px}
+  .stops{padding:0 16px 14px}
+  .cluster,.alt{margin-inline:16px}
+}
+@media (prefers-reduced-motion:no-preference){.cat .bar i,.day .stack i{transition:width .35s ease}}
+/* v10: rail-signage identity. Teal = the line, crimson = act/photo time, yellow = highlight */
+:root{--rail:#1D7D9E;--rail-ink:#FFFFFF;--hl:#FEF9A7;--r-lg:6px;--r-sm:3px}
+body{font-size:15.5px;letter-spacing:.005em}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.35rem,3.2vw,1.75rem);line-height:1.3}
+h3{font-weight:700}
+.label{text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:500}
+.sec-head{gap:8px;padding-left:14px;border-left:4px solid var(--rail)}
+.sec-head p{max-width:68ch}
+section{padding-top:28px}
+
+/* hero: a station name board */
+header.hero{padding-block:28px 18px;gap:18px}
+.sign{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;text-align:center}
+.sign h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:800;letter-spacing:.04em;padding:26px 16px 2px;line-height:1.1}
+.sign-sub{color:var(--muted);font-size:.95rem;padding:0 16px 20px}
+.sign-band{display:flex;justify-content:space-between;gap:12px;background:var(--rail);color:var(--rail-ink);font-weight:700;font-size:.9rem;padding:8px 16px;font-variant-numeric:tabular-nums}
+.sign-band span:last-child{text-align:right}
+.line{list-style:none;margin:0;padding:6px 0 4px;display:grid;grid-template-columns:repeat(9,minmax(74px,1fr));overflow-x:auto;position:relative}
+.line li{position:relative;display:grid;justify-items:center;gap:2px;padding-top:22px;font-size:.82rem;text-align:center}
+.line li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--rail)}
+.line li:first-child::before{left:50%}.line li:last-child::before{right:50%}
+.line li::after{content:"";position:absolute;top:4px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--rail);box-sizing:border-box}
+.line li.bed::after{background:var(--ink);border-color:var(--ink)}
+.line li.air::after{border-color:var(--accent);border-radius:var(--r-sm)}
+.line b{font-weight:700}
+.line small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.75rem}
+.facts{justify-content:center}
+.route{display:none}
+
+/* nav as the line band */
+/* nav: station-name plates standing on one rail line */
+nav.toc{background:var(--bg);border-bottom:0;padding-top:8px;padding-bottom:8px}
+body::before{background:var(--bg)}
+nav.toc .in{position:relative;gap:10px;padding:0 2px}
+nav.toc .in::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:4px;background:var(--rail);border-radius:2px;opacity:.55}
+nav.toc a{flex:none;position:relative;display:grid;justify-items:center;gap:1px;min-width:78px;padding:5px 12px 9px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;font-weight:700;font-size:.84rem;line-height:1.15;transition:transform .15s}
+nav.toc a::before{content:attr(data-jp);font-size:.6rem;font-weight:500;letter-spacing:.18em;color:var(--muted)}
+nav.toc a::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:0;height:4px;background:var(--rail)}
+nav.toc a:hover{transform:translateY(-2px);background:var(--surface)}
+nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc a[aria-selected="true"]{background:var(--rail);border-color:var(--rail);color:var(--rail-ink)}
+nav.toc a[aria-selected="true"]::before{color:var(--hl)}
+nav.toc a[aria-selected="true"]::after{background:var(--hl)}
+@media (prefers-reduced-motion:reduce){nav.toc a{transition:none}}
+@media (max-width:640px){nav.toc .in{gap:6px}nav.toc a{min-width:66px;padding:4px 9px 8px;font-size:.8rem}}
+
+/* surfaces: one modest radius, no shadows */
+.card,.wxc,.daycard,.tbl,.mapbox,.verdict,.food{border-radius:var(--r-lg)}
+.total,.callout,.cluster{border-radius:var(--r-sm)}
+.seg{border-radius:var(--r-sm)}.seg button{border-radius:2px}
+.seg button[aria-pressed="true"]{box-shadow:none;background:var(--rail);color:var(--rail-ink)}
+.field input{border-radius:var(--r-sm)}
+.total{background:transparent;border-top:4px solid var(--line);border-radius:0;padding:12px 2px 0}
+.total.main{background:transparent;border-top-color:var(--accent)}
+.total .big{font-weight:800;letter-spacing:-.01em}
+.callout{background:transparent;border-left:4px solid var(--c-ve);border-radius:0;padding:4px 0 4px 14px}
+thead th{text-transform:none;letter-spacing:0;font-size:.8rem;background:transparent;border-bottom:2px solid var(--ink)}
+.tbl{border-radius:var(--r-lg)}
+.urg{border-radius:var(--r-sm)}
+.pill,.food .tag{border-radius:var(--r-sm)}
+.wx-dh span,.daycard .date span{text-transform:none;letter-spacing:0}
+#routeMap .pname{text-transform:none;letter-spacing:.02em}
+.stops .cam{text-transform:none;letter-spacing:0;border-radius:2px}
+.areas button{border-radius:var(--r-sm)}
+.areas button[aria-selected="true"]{background:var(--rail);border-color:var(--rail);color:var(--rail-ink)}
+.map-legend button{border-radius:var(--r-sm)}
+.daycard .date{background:transparent;color:var(--ink);border:3px solid var(--rail);border-radius:var(--r-sm)}
+
+/* check-in day headers: station number tile + title, quiet */
+.dayrow-hd{background:transparent;border:0;border-bottom:4px solid var(--rail);border-radius:0;padding:0 0 10px;gap:14px;align-items:flex-end}
+.dr-no{flex:none;display:grid;justify-items:center;width:58px;border:3px solid var(--rail);border-radius:var(--r-sm);background:var(--surface);line-height:1;padding:5px 0 6px}
+.dr-no small{font-size:.68rem;font-weight:700;color:var(--rail)}
+.dr-no b{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.dr-ttl{display:grid;gap:2px;min-width:180px}
+.dr-ttl b{font-size:1.15rem;font-weight:800;line-height:1.3}
+.dr-ttl span{font-size:.85rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.dr-btn{border:0;background:transparent;color:var(--accent);padding:6px 2px;border-radius:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.dr-btn:hover,.dr-btn:focus-visible{background:var(--hl);color:#10303C}
+.spot .ph{border-radius:var(--r-sm)}
+.spot .when{border-radius:2px;background:var(--hl);color:#10303C;font-weight:700}
+.spot:hover img{transform:none}.spot img{transition:none}
+.spot:hover .hd{color:var(--accent)}
+dialog#dayDlg{border-radius:var(--r-lg)}
+.dlg-nav button{border-radius:var(--r-sm)}
+.sthumb{border-radius:2px}
+@media (max-width:520px){.dayrow-hd{display:grid;grid-template-columns:58px 1fr;align-items:end;column-gap:12px;row-gap:4px}.dr-ttl{min-width:0}.dr-btn{grid-column:2;justify-self:start}}
+.map-main{display:grid;gap:16px;min-width:0}
+.map-block{display:grid;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mapbox{position:relative}
+#routeMap{touch-action:none;cursor:grab}
+#routeMap.grab{cursor:grabbing}
+#routeMap .pref{vector-effect:non-scaling-stroke}
+#routeMap .leg.dim,#routeMap .badge.dim{opacity:.15}
+.map-zoom{position:absolute;top:10px;right:10px;display:grid;gap:4px;z-index:1}
+.map-zoom button{font:inherit;font-size:1.1rem;font-weight:700;line-height:1;width:34px;height:34px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);cursor:pointer}
+.map-zoom button:hover{background:var(--hl);color:#10303C}
+.map-zoom button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* v11 layout pass: anchors clear the sticky nav, legend contrast, mobile fit */
+section,.map-block{scroll-margin-top:64px}
+.sign-sub{text-wrap:balance}
+.map-legend button[data-md="0"] b{color:var(--bg)}
+.map-legend button b[style*="#D9A400"],.map-legend button b[style*="#F2A33A"],.map-legend button b[style*="#3FA3C4"]{color:#10303C}
+.map-zoom button{display:grid;place-items:center;padding:0}
+@media (max-width:820px){
+  /* legend sits right under the map, the long verdict card follows */
+  .map-main{display:contents}
+  .mapbox{order:1}.map-side{order:2}.verdict{order:3}
+  .mapbox,.map-side,.verdict{min-width:0}
+}
+@media (max-width:640px){
+  .card,.verdict{padding:16px}
+  /* station board: band reads as two departure lines */
+  .sign h1{padding-top:22px}
+  .sign-sub{padding-bottom:16px;font-size:.9rem}
+  .sign-band{flex-direction:column;gap:2px;font-size:.84rem;padding:8px 14px}
+  .sign-band span:last-child{align-self:flex-end}
+  .line{grid-template-columns:repeat(9,minmax(76px,1fr));scrollbar-width:none}
+  .line::-webkit-scrollbar{display:none}
+  .line li{font-size:.78rem}
+  .facts{justify-content:flex-start;gap:4px 16px}
+  /* map: zoom controls as one row in the bottom-right sea, legend as a swipe strip */
+  .map-zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column;gap:4px}
+  .map-zoom button{width:32px;height:32px;font-size:1rem}
+  .map-legend{display:flex;grid-template-columns:none;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;
+    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:2px max(16px,env(safe-area-inset-left,0px)) 8px;scroll-padding-inline:16px}
+  .map-legend button{flex:0 0 210px;scroll-snap-align:start;align-content:start}
+  .map-key{margin-top:6px;font-size:.8rem}
+  /* budget totals: per-person on top, group + per-day side by side */
+  .totals{grid-template-columns:1fr 1fr;gap:14px 12px}
+  .total.main{grid-column:1/-1}
+  .total:not(.main) .big{font-size:1.4rem}
+  /* food area picker as an even 2-column grid */
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .areas button{padding:7px 10px;min-width:0}
+  /* itinerary: narrower time column */
+  .stops li{grid-template-columns:44px 1fr;gap:10px}
+  /* bookings: table becomes stacked rows, no sideways scroll */
+  .tbl{overflow:visible}
+  .tbl table{min-width:0}
+  .tbl thead{display:none}
+  .tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+  .tbl tbody tr:first-child{border-top:0}
+  .tbl td{padding:0;border:0}
+  .tbl td:nth-child(2){justify-self:end;padding-top:2px}
+  .tbl td:nth-child(3){grid-column:1/-1;color:var(--muted);font-size:.85rem}
+}
+#routeMap .badge,#routeMap .leg{cursor:pointer}
+#routeMap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#routeMap .leg{transition:none}}
+
+/* photo album */
+.spot .albn{position:absolute;right:8px;bottom:8px;background:rgba(16,48,60,.82);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:2px}
+a.spot{text-decoration:none}
+.sthumb-a{display:contents}.sthumb-a:focus-visible .sthumb{outline:2px solid var(--accent);outline-offset:2px}
+dialog#albDlg{width:min(920px,calc(100% - 16px));max-height:94vh;border:0;border-radius:var(--r-lg);padding:0;background:var(--surface);color:var(--ink);overflow:auto}
+dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
+.alb-ttl{display:grid;gap:1px;min-width:0}.alb-ttl b{font-size:1.05rem;font-weight:800;line-height:1.3}.alb-ttl small{color:var(--muted);font-size:.8rem}
+#albDay{font:inherit;font-size:.82rem;font-weight:700;width:auto;padding:0 12px;color:var(--rail)}
+#albDay[hidden]{display:none}
+.alb-view{position:relative;background:#0B171C;aspect-ratio:3/2;max-height:72vh;display:grid;place-items:center}
+.alb-view img{width:100%;height:100%;object-fit:contain;display:block;touch-action:pan-y;user-select:none}
+.alb-arrow{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#10303C;font-size:1.5rem;line-height:1;cursor:pointer}
+.alb-arrow.r{left:auto;right:8px}
+.alb-arrow:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.alb-cap{margin:0;padding:8px 16px;font-size:.78rem;color:var(--muted)}
+.alb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 16px 16px}
+.alb-grid button{padding:0;border:2px solid transparent;border-radius:3px;background:none;cursor:pointer;aspect-ratio:3/2;overflow:hidden}
+.alb-grid button img{width:100%;height:100%;object-fit:cover;display:block}
+.alb-grid button[aria-current="true"]{border-color:var(--accent)}
+.alb-grid button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:640px){.alb-grid{grid-template-columns:repeat(5,1fr);gap:4px;padding:0 8px 12px}.alb-arrow{width:34px;height:34px}}
+
+/* per-day area map */
+.daycard{overflow:clip}
+.dmap{position:sticky;top:56px;z-index:1;margin:0 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+#dlgBody .dmap{top:52px}
+.dmap-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dmap-area{font-size:.82rem}
+.dmap-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.dmap-tabs button{font:inherit;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;padding:3px 9px;cursor:pointer}
+.dmap-tabs button[aria-pressed="true"]{background:var(--rail);border-color:var(--rail);color:#fff}
+.dmap-gm{font-size:.78rem;font-weight:700;color:var(--rail);text-decoration:none;white-space:nowrap}
+.dmap-gm:hover{text-decoration:underline}
+.dmap-svg{background:var(--soft)}.dmap-svg svg{display:block;margin:0 auto;width:100%;height:auto;max-height:34vh}
+.dmap-cap{margin:0;padding:5px 10px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+.dm-bg{fill:var(--soft)}
+.dm-grid{stroke:var(--line);stroke-width:1}
+.dm-river{fill:none;stroke:#7FB8CF;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.dm-lake{fill:#9FCBDB;stroke:#7FB8CF;stroke-width:1.5;opacity:.8}
+.dm-wl{fill:#2D6F88;font-size:11px;font-style:italic}
+.dm-ref{fill:var(--muted)}
+.dm-edge{fill:var(--muted);font-size:11px;font-weight:700}
+.dm-route{fill:none;stroke:var(--rail);stroke-width:2.5;stroke-dasharray:6 5;opacity:.7}
+.dm-pin{cursor:pointer}
+.dm-dot{fill:var(--surface);stroke:var(--rail);stroke-width:2.5}
+.dm-num{fill:var(--ink);font-size:11px;font-weight:800;text-anchor:middle;pointer-events:none}
+.dm-pin.on .dm-dot{fill:var(--accent);stroke:#fff}
+.dm-pin.on .dm-num{fill:#fff}
+.dm-pin:focus-visible .dm-dot{stroke:var(--accent);stroke-width:4}
+.dm-ping{fill:none;stroke:var(--accent);stroke-width:3;animation:dmping 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.dm-ping.d2{animation-delay:.7s}
+@keyframes dmping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.dm-lab rect{fill:var(--ink)}
+.dm-lab text{fill:var(--bg);font-size:12.5px;font-weight:700;text-anchor:middle}
+.dm-scale path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dm-scale text{fill:var(--ink);font-size:11px;text-anchor:middle}
+.dm-n{fill:var(--muted);font-size:11px;font-weight:700}
+.stops li[data-gi]{cursor:pointer;border-radius:2px}
+.stops li[data-gi]:hover{background:var(--soft)}
+.stops li[data-gi]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stops li.on{background:var(--accent-soft)}
+.gnum{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;margin-right:6px;border:2px solid var(--rail);border-radius:50%;font-size:.7rem;font-weight:800;vertical-align:1px;line-height:1}
+.stops li.on .gnum{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:640px){.dmap{margin-inline:16px}.dmap-svg svg{max-height:28vh}}
+@media (prefers-reduced-motion:reduce){.dm-ping{animation:none;opacity:.5;transform:scale(1.8)}}
+
+/* day pager + map at top of each day */
+.daypager{min-width:0;max-width:100%;position:sticky;top:58px;z-index:3;display:flex;align-items:center;gap:6px;padding:6px 0;margin-bottom:14px;background:var(--bg)}
+.daypager>button{flex:none;width:44px;height:56px;margin-top:13px;align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;line-height:1;border-radius:var(--r-sm);cursor:pointer}
+.daypager>button:hover:not(:disabled){background:var(--hl);color:#10303C}
+.daypager>button:disabled{opacity:.35;cursor:default}
+.dp-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.dp-chips::-webkit-scrollbar{display:none}
+.dp-chips{gap:0;padding-top:2px}
+.dp-chips button{--b:var(--rail);position:relative;flex:1 0 72px;display:grid;justify-items:center;align-content:start;gap:5px;padding:21px 2px 4px;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit}
+.dp-chips .st-grp{position:absolute;top:0;left:50%;transform:translateX(-50%);font-style:normal;font-size:.82rem;font-weight:800;color:var(--b);white-space:nowrap;letter-spacing:.02em}
+.dp-chips .st-line{position:absolute;top:45px;left:0;right:0;height:8px;background:var(--b);z-index:0}
+.dp-chips button:first-child .st-line{left:50%}.dp-chips button:last-child .st-line{right:50%}
+.dp-chips .st-no{position:relative;z-index:1;display:grid;place-items:center;align-content:center;width:56px;height:56px;border:4px solid var(--b);border-radius:12px;background:var(--surface);line-height:1;transition:transform .15s}
+.dp-chips .st-no i{font-style:normal;font-size:.7rem;font-weight:800;color:var(--b);letter-spacing:.04em}
+.dp-chips .st-no b{font-size:1.5rem;font-weight:800;color:var(--ink)}
+.dp-chips .st-d{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.dp-chips button[data-base="kyoto"]{--b:var(--c-an)}.dp-chips button[data-base="fuji"]{--b:var(--c-di)}.dp-chips button[data-base="tokyo"]{--b:var(--c-luu)}.dp-chips button[data-base="fly"]{--b:var(--c-khac)}
+.dp-chips button:hover .st-no{transform:translateY(-2px)}
+.dp-chips button[aria-current="true"] .st-no{background:var(--b);transform:scale(1.1)}
+.dp-chips button[aria-current="true"] .st-no i,.dp-chips button[aria-current="true"] .st-no b{color:#fff}
+.dp-chips button[aria-current="true"] .st-d{color:var(--ink);font-weight:800}
+.dp-chips button:focus-visible{outline:none}.dp-chips button:focus-visible .st-no{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dp-chips .st-no{transition:none}}
+.daypager button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dmap{scroll-margin-top:120px}.dayrow .dmap{position:static;margin:0;border-radius:var(--r-lg)}
+.dayrow .dmap-svg svg{max-height:52vh}
+.daycard .dmap{margin-top:4px;border-radius:var(--r-lg)}
+.spot{cursor:pointer}
+.spot .ph{display:block;color:inherit;text-decoration:none}
+.spot.on .hd{color:var(--accent)}
+.spot.on .ph{outline:3px solid var(--accent);outline-offset:2px}
+.spot .hd .gnum{margin-right:6px}
+.spot.on .gnum{background:var(--accent);border-color:var(--accent);color:#fff}
+#itin .dmap{top:var(--pgb,186px)}
+@media (max-width:640px){.daypager>button{width:34px;height:56px}.dayrow .dmap-svg svg{max-height:40vh}#itin .dmap{position:static}}
+
+/* Check-in: inline day detail */
+#gallery .dr-btn{font-weight:800;letter-spacing:.04em;text-decoration:none;border:2px solid var(--accent);border-radius:var(--r-sm);padding:6px 12px}
+#gallery .dr-btn .chev{display:inline-block;transition:transform .2s}
+#gallery .dr-btn[aria-expanded="true"]{background:var(--accent);color:#fff}
+#gallery .dr-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.gdet{scroll-margin-top:120px}
+.gdet .daycard .dmap{margin:4px 20px 12px}
+@media (max-width:640px){.gdet .daycard .dmap{margin-inline:16px}}
+@media (prefers-reduced-motion:reduce){#gallery .dr-btn .chev{transition:none}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="sign">
+    <h1>JAPAN TOUR 2026<span class="h1jp" lang="ja">日本旅行 2026</span></h1>
+        <div class="sign-band"><span>← Đáp KIX 8:30, 14/12</span><span>Bay về từ Narita 8:55, 23/12 →</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Các mục"><div class="in" role="tablist"><a href="#lich-trinh" role="tab" data-jp="旅程">Lịch trình</a><a href="#chi-tieu" role="tab" data-jp="予算">Chi tiêu</a><a href="#thoi-tiet" role="tab" data-jp="天気">Thời tiết</a><a href="#an-gi" role="tab" data-jp="食事">Ăn gì</a><a href="#dat-truoc" role="tab" data-jp="予約">Đặt trước</a><a href="#mua-sam" role="tab" data-jp="買物">Mua sắm</a></div></nav>
+
+
+
+<dialog id="albDlg" aria-labelledby="albTitle">
+  <div class="dlg-bar"><span class="alb-ttl"><b id="albTitle"></b><small id="albCount"></small></span>
+    <div class="dlg-nav"><button type="button" id="albDay">Xem ngày này</button><button type="button" id="albClose" aria-label="Đóng">✕</button></div></div>
+  <div class="alb-view"><button type="button" class="alb-arrow" id="albPrev" aria-label="Ảnh trước">‹</button><img id="albBig" alt=""><button type="button" class="alb-arrow r" id="albNext" aria-label="Ảnh sau">›</button></div>
+  <p class="alb-cap" id="albCap"></p>
+  <div class="alb-grid" id="albGrid"></div>
+</dialog>
+
+<dialog id="dayDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-bar"><span class="label" id="dlgTitle">Chi tiết ngày</span>
+    <div class="dlg-nav"><button type="button" id="dlgPrev" aria-label="Ngày trước">‹</button><button type="button" id="dlgNext" aria-label="Ngày sau">›</button><button type="button" id="dlgClose" aria-label="Đóng">✕</button></div></div>
+  <div id="dlgBody"></div>
+</dialog>
+
+<!-- BUDGET -->
+<section id="chi-tieu" class="panel" role="tabpanel">
+  <div class="card" style="display:grid;gap:20px">
+    <div class="controls">
+      <div class="field"><span class="label">Mức chi</span>
+        <div class="seg" role="group" aria-label="Mức chi">
+          <button type="button" data-tier="tk">Tiết kiệm</button>
+          <button type="button" data-tier="vua" aria-pressed="true">Vừa</button>
+          <button type="button" data-tier="tt">Thoải mái</button>
+        </div>
+      </div>
+      <label class="field" for="ppl"><span class="label">Số người</span><input id="ppl" type="number" min="1" max="10" value="4"></label>
+      <label class="field" for="rate"><span class="label">1 ¥ = ? ₫</span><input id="rate" type="number" min="100" max="300" step="1" value="175"></label>
+    </div>
+    <div class="totals">
+      <div class="total main"><div class="label">Mỗi người</div><div class="big" id="perY">–</div><div class="sub" id="perV">–</div></div>
+      <div class="total"><div class="label" id="grpLabel">Cả nhóm</div><div class="big" id="grpY">–</div><div class="sub" id="grpV">–</div></div>
+      <div class="total"><div class="label">Trung bình mỗi ngày</div><div class="big" id="dayY">–</div><div class="sub" id="dayV">–</div></div>
+    </div>
+    <p class="tier-note" id="tierNote"></p>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div style="display:grid;gap:4px"><h3>Tiền đi ra theo từng ngày<span class="jp" lang="ja"> / 日別の支出</span></h3>
+      <p class="muted small">Ngày 18/12 và 19/12 tốn nhất vì shinkansen, đêm ryokan và xe limousine riêng (đã chia đầu người theo xe 4 người, nhóm đông hơn thì rẻ hơn). Ngày 17/12 cao vì bữa cua tuyết ở Osaka và đã tính sẵn vé USJ (nếu chọn đi USJ).</p></div>
+    <div class="legend" id="legend"></div>
+    <div class="days" id="days"></div>
+  </div>
+  <p class="muted small">Giá là ước tính theo mặt bằng 2025–2026, làm tròn. Tỷ giá mặc định 175 ₫/¥, sửa ô trên theo tỷ giá lúc đổi tiền. Không mua JR Pass: vé 7 ngày khoảng 50.000 ¥, trong khi tổng tàu JR chuyến này chỉ khoảng 16.000 ¥.</p>
+</section>
+
+<!-- WEATHER -->
+<section id="thoi-tiet" class="panel" role="tabpanel">
+  <div class="wx-legend small muted"><span><i class="lg hi"></i>Cao nhất</span><span><i class="lg lo"></i>Thấp nhất</span><span><i class="lg vis"></i>Ngày có mặt ở đó</span></div>
+  <div class="wxgrid" id="wx"></div>
+  <div class="callouts">
+    <div class="callout"><b>Giờ vàng chụp ảnh: 15:45–16:45</b><span>Mặt trời lặn lúc 16:30 ở Tokyo và 16:50 ở Osaka. 22/12 là đông chí. Giờ xanh (đèn bật, trời còn xanh) khoảng 16:50–17:20.</span></div>
+    <div class="callout"><b>Tuyết ở đâu?</b><span>Osaka, Kyoto, Tokyo gần như không có tuyết giữa tháng 12. Núi Phú Sĩ chắc chắn phủ trắng. Hồ Chuzenji (Nikko) là nơi dễ gặp tuyết nhất.</span></div>
+    <div class="callout"><b>Phú Sĩ rõ nhất buổi sáng</b><span>Mùa đông là mùa thấy núi nhiều nhất trong năm. Mây hay kéo lên sau 11h, nên đi ngắm càng sớm càng tốt.</span></div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section id="lich-trinh" class="panel" role="tabpanel">
+<div id="ban-do" class="map-block"><button type="button" class="map-tog" id="mapTog" aria-expanded="false" aria-controls="mapBody"><span>Bản đồ lộ trình cả chuyến<span class="jp" lang="ja"> / 全行程ルートマップ</span></span><i aria-hidden="true">▾</i></button><div id="mapBody" hidden>
+  <div class="map-wrap">
+    <div class="map-main"><div class="mapbox"><div class="map-zoom" role="group" aria-label="Phóng to, thu nhỏ bản đồ"><button type="button" id="mapZoomIn" aria-label="Phóng to">+</button><button type="button" id="mapZoomOut" aria-label="Thu nhỏ">−</button><button type="button" id="mapReset" aria-label="Xem toàn tuyến">⤢</button></div><svg id="routeMap" role="img" aria-label="Bản đồ lộ trình từ Osaka đến Tokyo"></svg></div></div>
+    <div class="map-side">
+      <div class="leg-nav"><button type="button" class="leg-btn" id="legPrev" aria-label="Chặng trước">‹</button><div class="map-legend" id="mapLegend"></div><button type="button" class="leg-btn" id="legNext" aria-label="Chặng sau">›</button></div>
+      <div class="map-key small muted"><span><i class="k-solid"></i>Đường đi tiếp</span><span><i class="k-dash"></i>Đi về trong ngày</span><span><i class="k-bed"></i>Nơi ngủ</span></div>
+    </div>
+  </div>
+
+</div>
+  <div id="itin" style="display:grid;gap:14px"></div>
+</section>
+
+<!-- FOOD -->
+<section id="an-gi" class="panel" role="tabpanel">
+  <div class="areas" id="areas" role="tablist" aria-label="Chọn vùng"></div>
+  <div class="area-note muted small" id="areaNote"></div>
+  <div class="foods" id="foods"></div>
+</section>
+
+<!-- BOOKINGS -->
+<section id="dat-truoc" class="panel" role="tabpanel">
+  <div class="tbl"><table>
+    <thead><tr><th>Việc<span class="jp" lang="ja"> / 項目</span></th><th>Hạn<span class="jp" lang="ja"> / 期限</span></th><th>Ghi chú<span class="jp" lang="ja"> / 備考</span></th></tr></thead>
+    <tbody>
+      <tr><td><b>Ryokan Kawaguchiko</b>, đêm 18/12</td><td><span class="urg now">Ngay</span></td><td>Chọn phòng nhìn ra Phú Sĩ ở bờ đông hoặc bờ bắc hồ, gói có ăn tối + sáng. Ngại tắm chung thì chọn phòng có bồn onsen riêng.</td></tr>
+      <tr><td><b>Harry Potter Studio Tour</b>, 20/12</td><td><span class="urg now">Ngay</span></td><td>Chỉ bán vé đặt giờ trên web chính thức, không bán ở cổng. Khoảng 6.500–7.000 ¥.</td></tr>
+      <tr><td><b>Ghibli Museum</b> (thay HP)</td><td><span class="urg now">Thử ngay</span></td><td>Vé tháng 12 mở bán từ 10/11 qua Lawson Ticket, thường đã hết. Canh vé huỷ. Bảo tàng nghỉ thứ Ba.</td></tr>
+      <tr><td><b>Khách sạn</b> Kyoto 4 đêm (14–17/12), Tokyo 4 đêm (19–22/12)</td><td><span class="urg now">Ngay</span></td><td>Ở sát ga Kyoto để đi Nara, Arashiyama thuận nhất. Tokyo nên ở Ueno hoặc Asakusa: gần tàu đi Nikko và tàu Keisei ra Narita sáng sớm 23/12. Sáng 14/12 tới khoảng 11:45, hỏi trước khách sạn cho gửi vali trước giờ nhận phòng.</td></tr>
+      <tr><td><b>Vé USJ</b>, 17/12 (nếu đi)</td><td><span class="urg soon">Trong tuần</span></td><td>Giá theo ngày, khoảng 8.600–10.900 ¥. Express Pass nếu muốn chắc chắn vào Nintendo World và đỡ xếp hàng.</td></tr>
+      <tr><td><b>Shibuya Sky</b> slot buổi tối, 19/12 (tùy chọn)</td><td><span class="urg soon">Trong tuần</span></td><td>Chỉ đặt nếu muốn lên, chọn giờ vào khoảng 20:00 (vào lần cuối 21:20). Đặt online rẻ hơn mua tại quầy.</td></tr>
+      <tr><td><b>teamLab Planets</b>, sáng 22/12</td><td><span class="urg soon">Trong tuần</span></td><td>Vé theo khung giờ, chọn slot khoảng 10:00 trên web teamLab.</td></tr>
+      <tr><td><b>Bàn Kani Doraku</b>, tối 17/12</td><td><span class="urg soon">Trong tuần</span></td><td>Đặt trên web của quán.</td></tr>
+      <tr><td><b>Xe limousine riêng</b> Mishima → Kawaguchiko 18/12, Kawaguchiko → Tokyo 19/12</td><td><span class="urg now">Ngay</span></td><td>Tháng 12 xe riêng vùng Phú Sĩ kín nhanh. Đặt xe đón 10:45 ở cổng bắc ga Mishima, và xe nguyên buổi 19/12 từ 8:00 (Chureito, Oshino Hakkai, quay lại ryokan trả phòng rồi về khách sạn Tokyo). Hỏi giá theo xe, khoảng 40.000–80.000 ¥ mỗi chặng tùy loại xe.</td></tr>
+      <tr><td><b>Shinkansen Kyoto → Mishima</b> 18/12, tàu đi Nikko</td><td><span class="urg soon">Trong tuần</span></td><td>Đặt sớm trên app SmartEX / Tobu để giữ ghế E và chỗ trên Spacia X. Mua trên app SmartEX / Tobu hoặc ở ga. Shinkansen nhớ chọn ghế E (phía núi, bên trái khi đi về hướng Tokyo). Từ Mishima đi xe limousine đã đặt.</td></tr>
+      <tr><td><b>Ra sân bay sáng 23/12</b></td><td><span class="urg soon">Trong tuần</span></td><td>Bay 8:55 nên có mặt ở Narita trước 6:55. Xem giờ tàu Keisei sớm nhất từ Ueno/Asakusa ngay bây giờ (khoảng 1.100 ¥), hoặc đặt trước taxi, xe đưa đón sân bay. Chừa thêm thời gian ở Narita cho thủ tục hoàn thuế mới.</td></tr>
+      <tr><td><b>eSIM, Visit Japan Web</b></td><td><span class="urg ok">Trước bay</span></td><td>Khai nhập cảnh và hải quan online để lấy mã QR.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- SHOPPING -->
+<section id="mua-sam" class="panel" role="tabpanel">
+  <div class="tips">
+    <div class="card tip"><h3>Uniqlo, GU<span class="jp" lang="ja"> / ユニクロ・GU</span></h3><ul>
+      <li>Mua ngay chiều 14/12 ở Kyoto (Uniqlo Kyoto Kawaramachi, cạnh chợ Nishiki) để mặc cho cả chuyến.</li>
+      <li>Combo ấm: Heattech Extra/Ultra Warm (1.500–2.990 ¥) + áo len + Ultra Light Down (khoảng 6.000–8.000 ¥) + áo khoác ngoài.</li>
+      <li>Giá "Limited Offer" đổi theo tuần, xem trên app Uniqlo trước khi mua.</li>
+      <li>Tối 19/12 có Uniqlo Ginza 12 tầng nếu muốn mua thêm làm quà.</li>
+    </ul></div>
+    <div class="card tip"><h3>Miễn thuế<span class="jp" lang="ja"> / 免税</span></h3><ul>
+      <li>Từ 5.000 ¥ (chưa thuế) trong một cửa hàng, một ngày. Mang hộ chiếu bản gốc.</li>
+      <li>Từ 1/11/2026 Nhật chuyển sang cách <b>hoàn thuế</b>: trả giá có thuế 10%, rồi trình hàng và hộ chiếu ở hải quan sân bay khi về để nhận lại. Cách làm có thể còn điều chỉnh, nên hỏi lại cửa hàng khi mua.</li>
+      <li>Vì vậy giữ hàng nguyên tem, để trong hành lý xách tay hoặc trình trước khi ký gửi, và ra Narita sớm.</li>
+    </ul></div>
+    <div class="card tip"><h3>Sale cuối năm<span class="jp" lang="ja"> / 年末セール</span></h3><ul>
+      <li>Tháng 12 có sale Giáng Sinh ở các trung tâm thương mại và Don Quijote.</li>
+      <li>Đợt sale lớn nhất (túi may mắn Fukubukuro, Hatsuuri) bắt đầu 1–2/1, chuyến này chưa trúng.</li>
+      <li>Mỹ phẩm, thuốc: Matsumoto Kiyoshi, Don Quijote. Đồ lặt vặt: Daiso, Loft, Muji.</li>
+    </ul></div>
+    <div class="card tip"><h3>Mang theo<span class="jp" lang="ja"> / 持ち物</span></h3><ul>
+      <li>Giày đế chống trơn cho Nikko và Kawaguchiko (có thể đóng băng).</li>
+      <li>Kem dưỡng, son dưỡng: trời rất khô. Miếng dán giữ nhiệt Kairo mua ở konbini.</li>
+      <li>Tiền mặt khoảng 30.000 ¥: nhiều quán nhỏ, chợ, đền chỉ nhận tiền mặt.</li>
+      <li>Ổ cắm Nhật là chân dẹt 100V. Onsen: hình xăm có thể bị từ chối, tắm sạch trước khi ngâm.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><p>Giờ mở cửa, giá vé và giờ xe có thể thay đổi. Kiểm tra lại trên trang chính thức 1–2 ngày trước khi đi. Cập nhật 02/12/2026.</p>
+<details><summary>Nguồn ảnh (Wikimedia Commons)</summary><ul id="credits"></ul></details></footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var TABS=["lich-trinh","chi-tieu","thoi-tiet","an-gi","dat-truoc","mua-sam"];
+  function showTab(id,push){
+    var target=null;
+    try{id=decodeURIComponent(id||"")}catch(e){}
+    if(id==="check-in")id="lich-trinh";
+    var gm=/^gday-(\d+)$/.exec(id);if(gm)id="ngay-"+gm[1];
+    if(TABS.indexOf(id)<0){
+      // Old or deep hash (#ban-do, #ngay-21…): open the tab that contains it, then scroll to it
+      var el=id?document.getElementById(id):null,pn=el&&el.closest?el.closest(".panel"):null;
+      if(pn&&TABS.indexOf(pn.id)>=0){target=el;id=pn.id}else id="lich-trinh";
+    }
+    document.querySelectorAll(".panel").forEach(function(s){s.classList.toggle("active",s.id===id)});
+    document.querySelectorAll('nav.toc a').forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-selected",on?"true":"false");a.setAttribute("tabindex",on?"0":"-1")});
+    if(push&&location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch(e){location.hash=id}}
+    // Mobile: keep the active tab visible in the sideways-scrolling nav (horizontal only, no vertical page jump)
+    var on=document.querySelector('nav.toc a[aria-selected="true"]'),sc=on&&on.parentNode;
+    while(sc&&sc.nodeType===1&&sc.tagName!=="BODY"&&!(sc.scrollWidth>sc.clientWidth+1))sc=sc.parentNode;
+    if(sc&&sc.nodeType===1&&sc.tagName!=="BODY"){var lr=on.getBoundingClientRect(),sr=sc.getBoundingClientRect();sc.scrollLeft+=(lr.left+lr.width/2)-(sr.left+sr.width/2)}
+    if(target)setTimeout(function(){target.scrollIntoView({block:"start"})},0);
+  }
+  var tabs=[].slice.call(document.querySelectorAll('nav.toc a'));
+  tabs.forEach(function(a,i){
+    a.addEventListener("click",function(e){e.preventDefault();showTab(a.getAttribute("href").slice(1),true);window.scrollTo(0,0)});
+    a.addEventListener("keydown",function(e){var j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:e.key==="Home"?0:e.key==="End"?tabs.length-1:null;
+      if(j===null)return;e.preventDefault();j=(j+tabs.length)%tabs.length;tabs[j].focus();showTab(tabs[j].getAttribute("href").slice(1),true)});
+  });
+  window.addEventListener("hashchange",function(){showTab(location.hash.slice(1))});
+  showTab(location.hash.slice(1));
+  // Day cards (#ngay-…) are rendered further down this script: resolve deep hashes again once it has run
+  if(location.hash&&TABS.indexOf(location.hash.slice(1))<0)setTimeout(function(){showTab(location.hash.slice(1))},0);
+})();
+(function(){
+  var CATS=[
+    {k:"luu",n:"Chỗ ở",c:"var(--c-luu)"},
+    {k:"an",n:"Ăn uống",c:"var(--c-an)"},
+    {k:"di",n:"Tàu xe",c:"var(--c-di)"},
+    {k:"ve",n:"Vé tham quan",c:"var(--c-ve)"},
+    {k:"khac",n:"eSIM, lặt vặt",c:"var(--c-khac)"}
+  ];
+  // Mức "Vừa", chi phí mỗi người theo ngày (¥)
+  var DAYS=[
+    {d:"14/12",n:"Đến KIX · nội thành Kyoto",c:{luu:9000,an:6000,di:2800,ve:500,khac:3200}},
+    {d:"15/12",n:"Yasaka · Arashiyama · Kinkaku-ji · Kitano",c:{luu:9000,an:6000,di:5000,ve:1600,khac:0}},
+    {d:"16/12",n:"Nara · Fushimi Inari",c:{luu:9000,an:6000,di:1800,ve:1500,khac:0}},
+    {d:"17/12",n:"Osaka + cua tuyết (hoặc USJ)",c:{luu:9000,an:16000,di:2000,ve:9000,khac:0}},
+    {d:"18/12",n:"Lên Phú Sĩ (limousine) · ryokan",c:{luu:30000,an:3000,di:22000,ve:0,khac:0}},
+    {d:"19/12",n:"Chureito · limousine về Tokyo · tối Ginza, Shibuya",c:{luu:9000,an:6000,di:20800,ve:2500,khac:0}},
+    {d:"20/12",n:"Tokyo · HP · Harajuku · tháp Tokyo",c:{luu:9000,an:6000,di:1000,ve:6800,khac:0}},
+    {d:"21/12",n:"Nikko",c:{luu:9000,an:6000,di:8200,ve:1600,khac:0}},
+    {d:"22/12",n:"Ngày tự do · Tsukiji · teamLab",c:{luu:9000,an:6000,di:2000,ve:3800,khac:0}},
+    {d:"23/12",n:"Ra Narita sớm",c:{luu:0,an:1000,di:1300,ve:0,khac:0}}
+  ];
+  var MID={luu:0,an:0,di:0,ve:0,khac:0};
+  DAYS.forEach(function(x){for(var k in MID)MID[k]+=x.c[k];});
+  (function(){var t=0;for(var k in MID)t+=MID[k];var h=document.getElementById("budH");if(h)h.textContent="Khoảng "+(Math.round(t/5000)*5000).toLocaleString("vi-VN")+" ¥ một người cho mức vừa phải"})();
+  var TIERS={
+    tk:{c:{luu:72000,an:38000,di:32000,ve:15000,khac:3000},note:"Tiết kiệm: business hotel hoặc hostel chia phòng, ryokan bình dân, ăn konbini và quán bình dân, có USJ nhưng bỏ Harry Potter, tự kéo vali."},
+    vua:{c:MID,note:"Vừa: khách sạn 3 sao phòng đôi, ryokan tầm trung có kaiseki, USJ và Harry Potter Studio, một bữa cua tuyết, gửi vali lớn bằng takkyubin từ Kyoto lên Tokyo."},
+    tt:{c:{luu:170000,an:105000,di:75000,ve:45000,khac:6000},note:"Thoải mái: khách sạn 4 sao, ryokan có bồn onsen riêng trong phòng, USJ kèm Express Pass, ăn nhà hàng, đi taxi khi mệt."}
+  };
+  var tier="vua";
+  var $=function(id){return document.getElementById(id)};
+  function yen(n){return Math.round(n).toLocaleString("vi-VN")+" ¥"}
+  function vnd(n){var r=+$("rate").value||175;var v=n*r/1e6;return "≈ "+v.toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu ₫"}
+  function sum(o){var s=0;for(var k in o)s+=o[k];return s}
+  function render(){
+    var t=TIERS[tier].c, tot=sum(t), ppl=Math.max(1,Math.min(10,+$("ppl").value||1));
+    $("perY").textContent=yen(tot);$("perV").textContent=vnd(tot);
+    $("grpLabel").textContent="Cả nhóm "+ppl+" người";
+    $("grpY").textContent=yen(tot*ppl);$("grpV").textContent=vnd(tot*ppl);
+    var nd=Math.max(1,DAYS.length-.5);$("dayY").textContent=yen(tot/nd);$("dayV").textContent=vnd(tot/nd)+" / người";
+    $("tierNote").textContent=TIERS[tier].note;
+    var max=0;CATS.forEach(function(c){max=Math.max(max,t[c.k])});
+    $("cats").innerHTML=CATS.map(function(c){var v=t[c.k];
+      return '<div class="cat"><div><span class="dot" style="background:'+c.c+'"></span>'+c.n+' <span class="muted small">'+(tot?Math.round(v/tot*100):0)+'%</span></div><div class="bar"><i style="width:'+(max?v/max*100:0)+'%;background:'+c.c+'"></i></div><div class="val">'+yen(v)+'<small>'+vnd(v)+'</small></div></div>';}).join("");
+    var rows=DAYS.map(function(x){var o={};CATS.forEach(function(c){o[c.k]=MID[c.k]?x.c[c.k]*t[c.k]/MID[c.k]:0});return {d:x.d,n:x.n,o:o,s:sum(o)}});
+    var dmax=Math.max.apply(null,rows.map(function(r){return r.s}))||1;
+    $("days").innerHTML=rows.map(function(r){
+      var segs=CATS.map(function(c){return r.o[c.k]?'<i title="'+c.n+': '+yen(r.o[c.k])+'" style="width:'+(r.o[c.k]/dmax*100)+'%;background:'+c.c+'"></i>':""}).join("");
+      return '<div class="day"><div><b class="num">'+r.d+'</b> <span class="nm muted">'+r.n+'</span></div><div class="stack">'+segs+'</div><div class="v">'+Math.round(r.s/1000)+'k ¥</div></div>';}).join("");
+    document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tier===tier?"true":"false")});
+  }
+  $("legend").innerHTML=CATS.map(function(c){return '<span><span class="dot" style="background:'+c.c+'"></span>'+c.n+'</span>'}).join("");
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){tier=b.dataset.tier;try{localStorage.setItem("tier",tier)}catch(e){}render()})});
+  $("ppl").addEventListener("input",render);$("rate").addEventListener("input",render);
+  try{var s=localStorage.getItem("tier");if(s&&TIERS[s])tier=s}catch(e){}
+  render();
+
+  // Weather per location: x = 14–23/12, y = °C (climate normals)
+  var DATES=[14,15,16,17,18,19,20,21,22,23];
+  var LOC=[
+    {p:"Kyoto",j:"京都",s:"Gion, Arashiyama, Higashiyama",lo:2.0,hi:10.3,v:[14,15,16,17,18],sun:"7:00 – 16:46",snow:["Hiếm, lất phất","lo"],n:"Rừng tre buổi sáng lạnh nhất ngày."},
+    {p:"Nara",j:"奈良",s:"Công viên Nara",lo:1.3,hi:10.2,v:[16],sun:"6:59 – 16:47",snow:["Hiếm","lo"],n:"Sáng sớm gần 0°C."},
+    {p:"Osaka",j:"大阪",s:"Thành Osaka, Dotonbori, USJ",lo:4.2,hi:11.3,v:[17],sun:"6:58 – 16:50",snow:["Gần như không","lo"],n:"Tối Dotonbori và USJ gió lạnh hơn số đo 2–3°C."},
+    {p:"Kawaguchiko",j:"河口湖",s:"Yamanashi, cao 830 m, ryokan",lo:-4.0,hi:8.0,v:[18,19],sun:"6:47 – 16:36",snow:["Phú Sĩ phủ trắng","mid"],n:"Đêm và sáng sớm dưới 0°C. Mang găng tay, mũ len."},
+    {p:"Tokyo",j:"東京",s:"Shinjuku, Shibuya, Asakusa",lo:3.4,hi:12.0,v:[19,20,21,22,23],sun:"6:47 – 16:31",snow:["Gần như không","lo"],n:"22/12 là đông chí, trời tối hẳn lúc 17:00. Sáng 23/12 ra sân bay lúc trời còn tối, khoảng 2–4°C."},
+    {p:"Nikko",j:"日光",s:"Đền Tōshō-gū, cao 630 m",lo:-3.0,hi:6.0,v:[21],sun:"6:48 – 16:30",snow:["Có thể có","mid"],n:"Bậc đá trong đền có thể đóng băng."},
+    {p:"Hồ Chūzenji",j:"中禅寺湖",s:"Okunikko, cao 1.270 m",lo:-7.0,hi:2.0,v:[21],sun:"6:49 – 16:31",snow:["Khả năng cao","hi"],n:"Lạnh nhất chuyến. Giày chống trơn, miếng dán giữ nhiệt."},
+    {p:"Narita",j:"成田",s:"Sân bay",lo:0.2,hi:10.8,v:[23],sun:"6:48 – 16:32",snow:["Gần như không","lo"],n:"Ngoại ô nên sáng tối lạnh hơn Tokyo."}
+  ];
+  var YMIN=-10,YMAX=14,VW=520,VH=210,PL=34,PR=10,PT=14,PB=30;
+  function X(i){return PL+(VW-PL-PR)*(i/(DATES.length-1))}
+  function Y(t){return PT+(VH-PT-PB)*(1-(t-YMIN)/(YMAX-YMIN))}
+  function chart(L){
+    var hi=DATES.map(function(d,i){return Math.round((L.hi-0.12*i)*10)/10}),lo=DATES.map(function(d,i){return Math.round((L.lo-0.1*i)*10)/10});
+    var colw=(VW-PL-PR)/(DATES.length-1);
+    var g='';
+    L.v.forEach(function(d){var i=DATES.indexOf(d);if(i<0)return;g+='<rect class="vis" x="'+(X(i)-colw/2)+'" y="'+PT+'" width="'+colw+'" height="'+(VH-PT-PB)+'"/>'});
+    [-10,-5,0,5,10].forEach(function(t){g+='<line class="'+(t===0?'zero':'grid')+'" x1="'+PL+'" x2="'+(VW-PR)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text class="ax" x="'+(PL-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'°</text>'});
+    DATES.forEach(function(d,i){g+='<text class="ax'+(L.v.indexOf(d)>=0?' axv':'')+'" x="'+X(i)+'" y="'+(VH-10)+'" text-anchor="middle">'+d+'</text>'});
+    var band='M'+hi.map(function(t,i){return X(i)+','+Y(t)}).join('L')+'L'+lo.map(function(t,i){return X(i)+','+Y(t)}).reverse().join('L')+'Z';
+    g+='<path class="band" d="'+band+'"/>';
+    g+='<polyline class="lhi" points="'+hi.map(function(t,i){return X(i)+','+Y(t)}).join(' ')+'"/>';
+    g+='<polyline class="llo" points="'+lo.map(function(t,i){return X(i)+','+Y(t)}).join(' ')+'"/>';
+    L.v.forEach(function(d){var i=DATES.indexOf(d);if(i<0)return;
+      g+='<circle class="dhi" cx="'+X(i)+'" cy="'+Y(hi[i])+'" r="3.5"/><circle class="dlo" cx="'+X(i)+'" cy="'+Y(lo[i])+'" r="3.5"/>';
+      g+='<text class="vhi" x="'+X(i)+'" y="'+(Y(hi[i])-8)+'" text-anchor="middle">'+Math.round(hi[i])+'°</text><text class="vlo" x="'+X(i)+'" y="'+(Y(lo[i])+16)+'" text-anchor="middle">'+Math.round(lo[i])+'°</text>'});
+    return '<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Nhiệt độ '+L.p+' từ '+DATES[0]+' đến '+DATES[DATES.length-1]+'/12">'+g+'</svg>';
+  }
+  $("wx").innerHTML=LOC.map(function(L){
+    return '<article class="wxc"><div class="wxc-hd"><div><h3>'+L.p+(L.j?'<span class="jp" lang="ja"> / '+L.j+'</span>':'')+'</h3><span class="muted small">'+L.s+'</span></div><span class="pill '+L.snow[1]+'">Tuyết: '+L.snow[0]+'</span></div>'+chart(L)+
+      '<div class="wxc-ft"><span><b>Ở đây:</b> '+L.v.map(function(d){return d+'/12'}).join(', ')+'</span><span><b>Mặt trời:</b> '+L.sun+'</span></div><p class="small muted">'+L.n+'</p></article>';}).join("");
+
+  // Itinerary
+  var IT=[
+    {n:14,w:"T2",t:"Đáp KIX, gửi đồ khách sạn Kyoto, chiều nội thành: Nishiki, Gion, Kiyomizu",tj:"関西空港着、京都のホテルに荷物を預け、午後は錦市場・祇園・清水寺",city:"KIX → Kyoto",stay:"Ngủ Kyoto",
+     cl:"Sáng về thẳng khách sạn Kyoto bằng JR Haruka gửi vali. Trưa ăn ở chợ Nishiki rồi đi bộ một vòng Gion → Ninenzaka → Kiyomizu (khoảng 2,5 km), lên Kiyomizu đúng lúc hoàng hôn, tối xuống Pontocho.",
+     s:[["8:30","Đáp KIX sau chuyến bay đêm. Nhập cảnh, kích hoạt eSIM, mua thẻ ICOCA và vé JR Haruka."],
+        ["10:15","JR Haruka từ KIX thẳng về ga Kyoto (khoảng 80 phút, khoảng 2.200 ¥ với vé giảm giá ICOCA & Haruka)."],
+        ["11:45","Về khách sạn gần ga Kyoto, gửi vali ở lễ tân (nhận phòng chính thức thường từ 15:00), rửa mặt, nghỉ chân."],
+        ["12:30","Ăn trưa và ăn vặt ở chợ Nishiki (đóng khoảng 17:00).",1,"f_nishiki"],
+        ["13:30","Phố Teramachi, Shinkyogoku: matcha, bánh Yatsuhashi. Uniqlo Kyoto Kawaramachi ngay cạnh nếu cần mua đồ ấm."],
+        ["14:15","Phố Hanamikoji, hẻm Ishibe-koji và kênh Shirakawa ở Gion: nhà gỗ machiya, cầu đá."],
+        ["15:15","Đi bộ dốc Ninenzaka, Sannenzaka lên Kiyomizu, ghé quán matcha dọc đường."],
+        ["16:00","Chùa Kiyomizu-dera lúc hoàng hôn (mặt trời lặn khoảng 16:45), sân khấu gỗ nhìn ra toàn Kyoto.",1,"kiyomizu"],
+        ["18:00","Ăn tối ở phố Pontocho dọc sông Kamo.",1,"pontocho"],
+        ["20:00","Về khách sạn nhận phòng, ngủ bù chuyến bay đêm."]]},
+    {n:15,w:"T3",t:"Kyoto thong thả: Yasaka, Arashiyama, Kinkaku-ji, Kitano Tenmangu",tj:"ゆったり京都：八坂・嵐山・金閣寺・北野天満宮",city:"Kyoto",stay:"Ngủ Kyoto",
+     cl:"Đi dàn đều cả ngày, mỗi điểm khoảng 1 tiếng, không chạy theo giờ đẹp. Sáng Yasaka và Gion, giữa ngày Arashiyama (taxi 30 phút), chiều Kinkaku-ji, Ryoan-ji, Kitano Tenmangu nằm sát nhau. Thành Nijo đóng cửa thứ Ba tháng 12.",
+     s:[["7:30","Yasaka: tháp Yasaka trên đường Yasaka-dori khi phố còn vắng, đi bộ 10 phút qua Nene-no-michi xuống đền Yasaka.",1,"yasaka"],
+        ["8:45","Ăn sáng, cà phê ở Gion (% Arabica Higashiyama hoặc tiệm bánh quanh Hanamikoji)."],
+        ["10:00","Taxi sang Arashiyama: rừng tre, đi chậm hết lối đi.",1,"bamboo"],
+        ["10:45","Vườn chùa Tenryuji, rồi ra cầu Togetsukyo ngắm sông Katsura.",1,"togetsu"],
+        ["12:00","Ăn trưa yudofu hoặc soba ở Arashiyama, dạo phố chính mua đồ ăn vặt."],
+        ["13:45","Taxi 25 phút tới Kinkaku-ji: chùa Vàng bên hồ.",1,"kinkaku"],
+        ["14:45","Vườn đá thiền viện Ryoan-ji (10 phút đi bộ), ngồi nghỉ ở hiên gỗ."],
+        ["15:45","Đền Kitano Tenmangu và phố cổ Kamishichiken: cổng gỗ, bò đồng, quán trà nhỏ."],
+        ["17:00","Về khách sạn nghỉ chân."],
+        ["18:30","Ăn tối kaiseki nhẹ hoặc lẩu, tối thong thả."]]},
+    {n:16,w:"T4",t:"Nara cả ngày, Fushimi Inari lúc hoàng hôn",tj:"奈良一日観光、夕暮れの伏見稲荷",city:"Đi về từ Kyoto",stay:"Ngủ Kyoto",
+     cl:"Cụm công viên Nara: Kofukuji, đàn nai, Todaiji, Nigatsudo, Kasuga Taisha nằm trong vòng 2 km đi bộ. Fushimi Inari nằm trên đường JR Nara về Kyoto.",
+     s:[["8:30","Tàu Kintetsu Limited Express từ ga Kyoto đi Kintetsu-Nara (35 phút)."],
+        ["9:30","Chùa Kofukuji (tháp 5 tầng đang trùng tu, che giàn giáo đến khoảng 2031), cho nai ăn bánh senbei. Sáng sớm nai hiền và ít người.",1,"kofukuji"],
+        ["10:00","Chùa Todaiji và tượng Phật lớn.",1,"todaiji"],
+        ["10:50","Nigatsudo: ban công gỗ nhìn ra toàn Nara, ít khách.",1,"nigatsudo"],
+        ["11:30","Kasuga Taisha: hàng nghìn đèn lồng đá và đồng.",1,"kasuga"],
+        ["12:30","Mochi Nakatanidou, ăn trưa, dạo phố cổ Naramachi."],
+        ["13:45","JR Nara line đến ga Inari (khoảng 50 phút)."],
+        ["14:45","Fushimi Inari: Senbon Torii, leo đến Yotsutsuji (khoảng 40 phút), đoạn phía trên vắng, chụp torii không dính người. Ở lại Yotsutsuji ngắm hoàng hôn trên Kyoto khoảng 16:30.",1,"inari"],
+        ["17:45","JR 5 phút về ga Kyoto. Ăn tối ở Kyoto Ramen Koji."]]},
+    {n:17,w:"T5",t:"Osaka đi về trong ngày: thành Osaka, Kuromon, Dotonbori",tj:"大阪日帰り：大阪城・黒門市場・道頓堀",city:"Đi về từ Kyoto",stay:"Ngủ Kyoto",
+     cl:"JR Special Rapid Kyoto ⇄ Osaka chỉ 30 phút, đi tay không. Sáng thành Osaka khi vừa mở cửa, trưa chợ Kuromon, xuống Shinsekai rồi đi ngược lên Namba–Shinsaibashi–Dotonbori, ở lại tới giờ đèn neon.",
+     s:[["8:15","JR Special Rapid từ ga Kyoto đi ga Osaka (30 phút), đổi tàu điện ngầm tới thành Osaka."],
+        ["9:15","Thành Osaka, chụp tháp chính từ vườn Nishinomaru trong nắng sáng.",1,"castle"],
+        ["11:15","Chợ Kuromon ăn trưa: cua nướng, nhím biển, sashimi.",1,"f_kuromon"],
+        ["12:45","Shinsekai, tháp Tsutenkaku, ăn thử xiên chiên kushikatsu ở Daruma."],
+        ["14:15","Rikuro Ojisan ở Namba: cheesecake nóng, xếp hàng khoảng 20 phút. Mua bánh bao 551 Horai."],
+        ["15:00","Phố mái che Shinsaibashi-suji, Don Quijote Dotonbori.",1,"shinsai"],
+        ["16:50","Cầu Ebisu nhìn dọc kênh Dotonbori lúc chạng vạng khi neon vừa bật mà trời còn xanh, chụp biển Glico Running Man: đứng giữa cầu giơ tay tạo dáng giống anh chạy.",1,"dotonbori"],
+        ["17:30","Hẻm Hozenji Yokocho: lối lát đá, đèn lồng, tượng phủ rêu.",1,"hozenji"],
+        ["18:15","Ăn cua tuyết ở Kani Doraku (đặt bàn trước) hoặc takoyaki Wanaka, Kukuru."],
+        ["20:00","Midosuji lên ga Osaka, JR về Kyoto (30 phút). Gói đồ, gửi vali lớn takkyubin ở lễ tân khách sạn lên khách sạn Tokyo (ghi tên khách, ngày nhận 19/12)."]],
+     alt:"Muốn đi USJ: thay ngày này bằng USJ (JR Kyoto → Universal City khoảng 1 tiếng, đổi tàu ở Osaka hoặc Nishikujo). Có mặt trước giờ mở cửa 30–45 phút, vào Super Nintendo World đầu tiên, Hogwarts lúc chạng vạng 16:45. Tối vẫn ghé Dotonbori được, cách 20 phút tàu."},
+    {n:18,w:"T6",t:"Shinkansen ngắm Phú Sĩ, lên hồ Kawaguchiko, ngủ ryokan",tj:"新幹線から富士山、河口湖の旅館へ",city:"Kyoto → Phú Sĩ",stay:"Ryokan onsen Kawaguchiko",
+     cl:"Bờ bắc hồ (công viên Oishi) cách ga Kawaguchiko 15 phút Retro bus hoặc taxi. Nên chọn ryokan có phòng nhìn ra Phú Sĩ.",
+     s:[["8:00","Trả phòng Kyoto, chỉ mang túi nhỏ (vali lớn đã gửi takkyubin tối qua)."],
+        ["8:30","Shinkansen Hikari Kyoto → Mishima (khoảng 2 tiếng), chọn chuyến Hikari có dừng Mishima. Đặt ghế E."],
+        ["10:15","Núi Phú Sĩ hiện bên cửa sổ ghế E, đoạn qua Shin-Fuji. Chuẩn bị máy từ 10:05.",1,"shinkansen"],
+        ["10:45","Xe limousine riêng (đặt trước) đón ở cổng bắc ga Mishima, chạy thẳng lên Kawaguchiko khoảng 1 tiếng 15 phút, có thể dừng chụp Phú Sĩ dọc đường."],
+        ["12:15","Ăn mì Hoto ở Hoto Fudo hoặc Kosaku. Gửi túi ở ryokan."],
+        ["14:45","Công viên Oishi bờ bắc hồ: Phú Sĩ phản chiếu mặt hồ khi lặng gió, ở lại đến khoảng 16:20 ngắm đỉnh núi ửng hồng lúc mặt trời lặn.",1,"oishi"],
+        ["17:15","Về ryokan: mặc yukata, ngâm onsen, ăn tối kaiseki 18:30."]],
+     alt:"Tiết kiệm hơn: bus Fujikyu Mishima → Kawaguchiko (khoảng 2 tiếng, khoảng 2.500 ¥/người, mua vé ở cổng bắc ga Mishima) thay cho xe riêng."},
+    {n:19,w:"T7",t:"Sáng Phú Sĩ, trưa trả phòng về Tokyo, tối dạo ngang Ginza, ga Tokyo, Shibuya",tj:"朝は富士山、昼に東京へ、夜は銀座・東京駅・渋谷",city:"Phú Sĩ → Tokyo",stay:"Ngủ Tokyo",
+     cl:"Thuê xe limousine riêng cả buổi: ryokan → Chureito → Oshino Hakkai → quay lại ryokan trả phòng trưa → thẳng cửa khách sạn Tokyo. Tối ở Tokyo chỉ đi ngang, mỗi điểm 20–40 phút rồi đi tiếp.",
+     s:[["6:45","Ngâm onsen lúc mặt trời mọc, ăn sáng ryokan."],
+        ["8:15","Chùa tháp Chureito: leo khoảng 400 bậc, khung hình tháp 5 tầng và Phú Sĩ. Buổi sáng trời trong nhất, mây hay kéo lên sau 11h.",1,"chureito"],
+        ["10:00","Làng Oshino Hakkai: suối nước trong, nhà mái tranh, ăn vặt.",1,"oshino"],
+        ["11:30","Về ryokan trả phòng (hỏi trước trả phòng muộn hoặc gửi đồ), ăn trưa mì hoto hoặc Yoshida udon gần đó."],
+        ["12:45","Xe limousine chạy thẳng về khách sạn Tokyo (2–3 tiếng, chiều thứ Bảy cao tốc Chuo hay kẹt)."],
+        ["15:45","Nhận phòng, lấy vali takkyubin, nghỉ chân."],
+        ["16:45","Dạo ngang Ginza khoảng 30 phút: đại lộ Chuo-dori lên đèn, ghé Uniqlo nếu cần.",1,"ginza"],
+        ["17:30","Đi bộ sang ga Tokyo: chụp mặt tiền gạch đỏ, đi qua đường đèn Marunouchi Naka-dori, mua nhanh Tokyo Banana ở Gransta.",1,"f_tokyobanana"],
+        ["18:30","JR Yamanote sang Shibuya (25 phút): băng qua ngã tư Shibuya, chụp tượng Hachiko, ăn tối gần ga rồi về.",1,"shibuya"],
+        ["20:00","Tùy sức: Shibuya Sky ngắm Tokyo về đêm khoảng 1 tiếng (vào lần cuối 21:20), không thì về khách sạn nghỉ.",1,"shibuyasky"]],
+     alt:"Tiết kiệm hơn: tàu Fujikyu tới Chureito, rồi bus cao tốc Kawaguchiko → Shinjuku (khoảng 2 tiếng, khoảng 2.200 ¥/người, thứ Bảy nên đặt trước 3–5 ngày)."},
+    {n:20,w:"CN",t:"Tokyo: Harry Potter, Harajuku, Tsukishima, tháp Tokyo",tj:"東京：ハリー・ポッター、原宿、月島、東京タワー",city:"Tokyo",stay:"Ngủ Tokyo",
+     cl:"Chiều cụm Harajuku: Meiji Jingu, Takeshita-dori, Omotesando đi bộ liền nhau. Tối ăn monja ở Tsukishima rồi ngắm tháp Tokyo. Shibuya đã đi tối 19/12.",
+     s:[["9:30","Warner Bros. Studio Tour Tokyo – The Making of Harry Potter (ga Toshimaen), tham quan khoảng 4 tiếng.",1,"hpstudio"],
+        ["14:30","Đền Meiji Jingu. Cổng đóng theo giờ mặt trời lặn, khoảng 16:00 vào tháng 12.",1,"meiji"],
+        ["15:15","Phố Takeshita-dori ở Harajuku, đi tiếp Omotesando và Cat Street, cà phê nghỉ chân.",1,"takeshita"],
+        ["17:30","Phố Monja Tsukishima ăn monjayaki.",1,"f_monja"],
+        ["19:15","Tháp Tokyo lên đèn nhìn từ công viên Shiba, thong thả về khách sạn."]],
+     alt:"Đi Ghibli Museum thay Harry Potter: 10:00 Ghibli Museum (Mitaka), sau đó dạo công viên Inokashira ở Kichijoji, 14:30 nối vào Harajuku như trên."},
+    {n:21,w:"T2",t:"Nikko: đền Toshogu và hồ Chuzenji phủ tuyết",tj:"日光：東照宮と雪の中禅寺湖",city:"Đi về từ Tokyo",stay:"Ngủ Tokyo",
+     cl:"Cầu Shinkyo và Toshogu đi bộ 10 phút. Okunikko (thác Kegon, hồ Chuzenji) đi bus 50 phút qua đèo Irohazaka.",
+     s:[["7:30","Tàu Tobu Spacia X từ Asakusa đi Tobu-Nikko (khoảng 2 tiếng). Đi shinkansen thì Tokyo → Utsunomiya 50 phút, đổi JR Nikko line 45 phút."],
+        ["9:45","Cầu đỏ Shinkyo, chụp từ cầu xe bên cạnh.",1,"shinkyo"],
+        ["10:15","Đền Toshogu: tượng ba con khỉ, mèo ngủ. Mùa đông đóng cửa khoảng 16:00.",1,"yomeimon"],
+        ["12:00","Ăn trưa yuba."],
+        ["12:45","Bus lên Okunikko qua đèo Irohazaka."],
+        ["13:45","Thác Kegon, đi thang máy xuống đài ngắm. Có thể đóng băng một phần.",1,"kegon"],
+        ["14:30","Hồ Chuzenji, nhiều khả năng có tuyết nhất chuyến.",1,"chuzenji"],
+        ["15:45","Bus xuống lại ga Tobu-Nikko (khoảng 1 tiếng, đèo có thể chậm khi có tuyết)."],
+        ["17:00","Tàu về Asakusa (đến khoảng 19:00)."],
+        ["19:15","Chùa Sensoji và cổng Kaminarimon lên đèn buổi tối, vắng và rất đẹp. Ngắm Skytree từ cầu Azuma.",1,"kaminari"]]},
+    {n:22,w:"T3",t:"Ngày tự do ở Tokyo: Tsukiji, teamLab, Ueno (hoặc đi Hakone)",tj:"東京自由日：築地・チームラボ・上野（または箱根）",city:"Tokyo",stay:"Ngủ Tokyo",
+     cl:"Ngày dự phòng nhờ dồn Ginza và quà ga Tokyo vào tối 19/12. Gợi ý nhẹ nhàng vì sáng mai đi rất sớm, có thể đổi sang Hakone hoặc Kamakura.",
+     s:[["8:00","Chợ ngoài Tsukiji ăn sáng hải sản, ghé chùa Tsukiji Hongwanji ngay cạnh.",1,"tsukiji"],
+        ["10:00","teamLab Planets ở Toyosu (taxi 15 phút, đặt vé theo giờ trước), khoảng 2 tiếng."],
+        ["13:00","Tùy thích: Akihabara hoặc lên Tokyo Skytree. Muốn ghé Omoide Yokocho (Shinjuku) thì đi buổi chiều này."],
+        ["16:30","Về khách sạn sắp vali, cân hành lý, thanh toán phòng trước."],
+        ["18:00","Ăn tối gần khách sạn: izakaya dưới gầm đường ray chợ Ameyoko (Ueno). Xem giờ chuyến Keisei đầu tiên ngay từ bây giờ, đừng để tối nay."],
+        ["20:30","Về khách sạn, đặt báo thức, ngủ trước 22:00."]],
+     alt:"Đi Hakone thay ngày này: Romancecar từ Shinjuku 85 phút, tàu leo núi, cáp treo qua Owakudani, thuyền trên hồ Ashi nhìn Phú Sĩ, về lại Shinjuku khoảng 18:00 (vé Hakone Freepass khoảng 6.100 ¥). Gần hơn thì Kamakura: tượng Phật lớn, đền Hachimangu, khoảng 1 tiếng tàu."},
+    {n:23,w:"T4",t:"Ra Narita, bay 8:55",tj:"成田へ、8:55発で帰国",city:"Tokyo → Narita",stay:"Bay về",
+     cl:"Chuyến quốc tế nên có mặt trước 2 tiếng, tức khoảng 6:55. Tàu thường từ Ueno hoặc Asakusa ra Narita mất khoảng 1 tiếng đến 1 tiếng 20 phút, nên phải đi chuyến rất sớm.",
+     s:[["4:30","Dậy, trả phòng."],
+        ["5:00","Ra ga đi tàu Keisei từ Keisei-Ueno, hoặc từ Asakusa đi tuyến Toei Asakusa nối sang Keisei. Tối 22/12 xem chính xác giờ chuyến đầu tiên trên Google Maps hoặc trang Keisei. Nếu chuyến đầu không tới sân bay trước 6:55 thì đặt taxi, xe đưa đón sân bay, hoặc ngủ ở Narita đêm 22/12 như gợi ý bên dưới. Đi 3–4 người thì taxi đặt trước cũng hợp lý."],
+        ["6:30","Tới sân bay Narita, làm thủ tục, hoàn thuế nếu có."],
+        ["8:55","Cất cánh về Việt Nam."]],
+     alt:"Muốn khỏi dậy sớm: chiều 22/12 kéo vali ra ngủ một đêm ở khách sạn sát sân bay Narita, sáng 23 chỉ cần 10 phút xe đưa đón. Đổi lại là thêm một lần đổi khách sạn."}
+  ];
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  // Area map per day: [stop index, lat, lon, short label, area]
+  var GEO={
+   14:[[2,34.9858,135.7588,"Khách sạn, ga Kyoto","Kyoto"],[3,35.0050,135.7650,"Chợ Nishiki","Kyoto"],[4,35.0060,135.7675,"Teramachi","Kyoto"],[5,35.0030,135.7750,"Hanamikoji, Shirakawa","Kyoto"],[6,34.9965,135.7810,"Ninenzaka, Sannenzaka","Kyoto"],[7,34.9949,135.7850,"Kiyomizu-dera","Kyoto"],[8,35.0050,135.7708,"Pontocho","Kyoto"]],
+   15:[[0,35.0010,135.7790,"Yasaka (tháp và đền)","Kyoto"],[2,35.0170,135.6713,"Rừng tre","Kyoto"],[3,35.0129,135.6778,"Cầu Togetsukyo","Kyoto"],[5,35.0394,135.7292,"Kinkaku-ji","Kyoto"],[6,35.0345,135.7183,"Ryoan-ji","Kyoto"],[7,35.0312,135.7351,"Kitano Tenmangu","Kyoto"]],
+   16:[[0,34.6845,135.8278,"Ga Kintetsu-Nara","Nara"],[1,34.6830,135.8318,"Kofuku-ji","Nara"],[2,34.6890,135.8398,"Todai-ji","Nara"],[3,34.6893,135.8443,"Nigatsu-do","Nara"],[4,34.6813,135.8484,"Kasuga Taisha","Nara"],[5,34.6815,135.8284,"Mochi Nakatanidou","Nara"],[7,34.9665,135.7760,"Fushimi Inari, Yotsutsuji","Fushimi Inari"]],
+   17:[[1,34.6865,135.5240,"Thành Osaka","Osaka"],[2,34.6625,135.5065,"Chợ Kuromon","Osaka"],[3,34.6525,135.5063,"Shinsekai","Osaka"],[4,34.6652,135.5018,"Rikuro Ojisan","Osaka"],[5,34.6745,135.5016,"Shinsaibashi-suji","Osaka"],[6,34.6690,135.5010,"Cầu Ebisu, biển Glico","Osaka"],[7,34.6678,135.5035,"Hozenji Yokocho","Osaka"],[8,34.6686,135.5026,"Kani Doraku","Osaka"]],
+   18:[[2,35.1420,138.6630,"Phú Sĩ từ cửa sổ, Shin-Fuji","Shin-Fuji, Mishima"],[3,35.1265,138.9110,"Ga Mishima, đón xe","Shin-Fuji, Mishima"],[4,35.4978,138.7735,"Hoto Fudo","Kawaguchiko"],[5,35.5225,138.7470,"Công viên Oishi","Kawaguchiko"]],
+   19:[[1,35.5012,138.8016,"Chùa tháp Chureito","Kawaguchiko"],[2,35.4600,138.8335,"Oshino Hakkai","Kawaguchiko"],[3,35.5150,138.7600,"Ryokan, trả phòng","Kawaguchiko"],[6,35.6717,139.7650,"Ginza","Tokyo"],[7,35.6810,139.7660,"Ga Tokyo, Marunouchi","Tokyo"],[8,35.6595,139.7005,"Ngã tư Shibuya","Tokyo"],[9,35.6584,139.7022,"Shibuya Sky","Tokyo"]],
+   20:[[0,35.7445,139.6480,"Harry Potter Studio","Tokyo"],[1,35.6764,139.6993,"Đền Meiji","Tokyo"],[2,35.6716,139.7031,"Takeshita-dori","Tokyo"],[3,35.6627,139.7820,"Tsukishima","Tokyo"],[4,35.6586,139.7454,"Tháp Tokyo","Tokyo"]],
+   21:[[1,36.7538,139.6045,"Cầu Shinkyo","Nikko"],[2,36.7580,139.5988,"Đền Toshogu","Nikko"],[3,36.7505,139.6080,"Ăn trưa yuba","Nikko"],[5,36.7381,139.5022,"Thác Kegon","Nikko"],[6,36.7405,139.4910,"Hồ Chuzenji","Nikko"],[7,36.7470,139.6200,"Ga Tobu-Nikko","Nikko"],[9,35.7111,139.7963,"Asakusa: ga, Kaminarimon, Sensoji","Asakusa"]],
+   22:[[0,35.6655,139.7707,"Chợ Tsukiji","Tokyo"],[1,35.6492,139.7898,"teamLab Planets","Tokyo"],[2,35.6984,139.7731,"Akihabara","Tokyo"],[4,35.7100,139.7745,"Ameyoko, Ueno","Tokyo"]]
+  };
+  // Water and reference features drawn faintly under the pins (approximate)
+  var GW=[
+   {n:"Sông Kamo",l:[[35.0330,135.7725],[35.0200,135.7720],[35.0090,135.7718],[35.0040,135.7716],[34.9950,135.7695],[34.9880,135.7685]]},
+   {n:"Sông Katsura",l:[[35.0215,135.6640],[35.0150,135.6720],[35.0129,135.6778],[35.0080,135.6830],[34.9950,135.6950]]},
+   {n:"Kênh Dotonbori",l:[[34.6705,135.4950],[34.6690,135.4995],[34.6688,135.5013],[34.6684,135.5045],[34.6680,135.5070]]},
+   {n:"Hồ Kawaguchi",p:1,l:[[35.5100,138.7200],[35.5180,138.7300],[35.5230,138.7450],[35.5200,138.7580],[35.5120,138.7700],[35.5060,138.7820],[35.5000,138.7900],[35.4960,138.7850],[35.5020,138.7720],[35.5050,138.7600],[35.5080,138.7450],[35.5060,138.7300]]},
+   {n:"Hồ Chuzenji",p:1,l:[[36.7420,139.4930],[36.7440,139.4800],[36.7400,139.4600],[36.7350,139.4400],[36.7270,139.4250],[36.7180,139.4300],[36.7200,139.4500],[36.7260,139.4700],[36.7330,139.4880]]},
+   {n:"Sông Sumida",l:[[35.7300,139.8030],[35.7150,139.8000],[35.7000,139.7960],[35.6900,139.7870],[35.6800,139.7860],[35.6700,139.7800],[35.6600,139.7725],[35.6500,139.7700]]}
+  ];
+  var GREF=[{n:"Núi Phú Sĩ",a:35.3606,o:138.7274}];
+  function geoAreas(n){var g=GEO[n]||[],a=[];g.forEach(function(p){if(a.indexOf(p[4])<0)a.push(p[4])});return a}
+  function pinNo(n,idx){var g=GEO[n]||[];for(var i=0;i<g.length;i++)if(g[i][0]===idx)return i+1;return idx+1}
+  function geoOf(n,idx){var g=GEO[n]||[];for(var i=0;i<g.length;i++)if(g[i][0]===idx)return g[i];return null}
+  function mapHTML(n){var a=geoAreas(n);if(!a.length)return "";
+    return '<div class="dmap" data-day="'+n+'"><div class="dmap-bar">'+(a.length>1?'<div class="dmap-tabs" role="group" aria-label="Khu vực">'+a.map(function(x,i){return '<button type="button" data-area="'+esc(x)+'" aria-pressed="'+(i===0)+'">'+esc(x)+'</button>'}).join("")+'</div>':'<b class="dmap-area">'+esc(a[0])+'</b>')+
+      '<a class="dmap-gm" target="_blank" rel="noopener" href="#">Google Maps ↗</a></div><div class="dmap-svg"></div><p class="dmap-cap">Bấm vào một địa danh trong danh sách để xem vị trí.</p></div>';}
+  function drawMap(box,area,sel){var n=+box.dataset.day;var pts=(GEO[n]||[]).filter(function(p){return p[4]===area});if(!pts.length)return;
+    box.dataset.area=area;box.querySelectorAll(".dmap-tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.area===area?"true":"false")});
+    var W=640,H=360,pad=48;var la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9;pts.forEach(function(p){la0=Math.min(la0,p[1]);la1=Math.max(la1,p[1]);lo0=Math.min(lo0,p[2]);lo1=Math.max(lo1,p[2])});
+    var k=Math.cos((la0+la1)/2*Math.PI/180);var dx=Math.max((lo1-lo0)*k,0.006),dy=Math.max(la1-la0,0.004);
+    var s=Math.min((W-2*pad)/dx,(H-2*pad)/dy);var cx=(lo0+lo1)/2,cy=(la0+la1)/2;
+    function X(o){return W/2+(o-cx)*k*s}function Y(a){return H/2-(a-cy)*s}
+    var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bản đồ '+esc(area)+'"><defs><clipPath id="dmc'+n+'"><rect width="'+W+'" height="'+H+'"/></clipPath></defs><rect class="dm-bg" width="'+W+'" height="'+H+'"/><g clip-path="url(#dmc'+n+')">';
+    // grid every ~1 km (or 5 km when zoomed out)
+    var mPerPx=111320/s,step=mPerPx*W>12000?5000:(mPerPx*W>3000?1000:250),gp=step/mPerPx;
+    for(var gx=(W/2)%gp;gx<W;gx+=gp)o+='<line class="dm-grid" x1="'+gx.toFixed(1)+'" y1="0" x2="'+gx.toFixed(1)+'" y2="'+H+'"/>';
+    for(var gy=(H/2)%gp;gy<H;gy+=gp)o+='<line class="dm-grid" x1="0" y1="'+gy.toFixed(1)+'" x2="'+W+'" y2="'+gy.toFixed(1)+'"/>';
+    GW.forEach(function(w){var d=w.l.map(function(q,i){return (i?"L":"M")+X(q[1]).toFixed(1)+" "+Y(q[0]).toFixed(1)}).join("")+(w.p?"Z":"");
+      var inb=w.l.some(function(q){var x=X(q[1]),y=Y(q[0]);return x>-50&&x<W+50&&y>-50&&y<H+50});if(!inb)return;
+      o+='<path class="'+(w.p?"dm-lake":"dm-river")+'" d="'+d+'"/>';
+      var m=w.l[Math.floor(w.l.length/2)],mx=X(m[1]),my=Y(m[0]);if(mx>20&&mx<W-20&&my>14&&my<H-8)o+='<text class="dm-wl" x="'+(mx+6).toFixed(1)+'" y="'+(my-6).toFixed(1)+'">'+esc(w.n)+'</text>';});
+    o+='</g>';
+    GREF.forEach(function(r){var x=X(r.o),y=Y(r.a);if(x>=0&&x<=W&&y>=0&&y<=H){o+='<path class="dm-ref" d="M'+x+' '+(y-9)+'l8 14h-16z"/><text class="dm-wl" x="'+(x+10)+'" y="'+(y+4)+'">'+r.n+'</text>';return}
+      var ex=Math.max(14,Math.min(W-14,x)),ey=Math.max(14,Math.min(H-14,y));var km=Math.round(Math.hypot((r.o-cx)*k,(r.a-cy))*111.3);
+      if(Math.abs(x-W/2)<W*3&&Math.abs(y-H/2)<H*3)o+='<text class="dm-edge" x="'+ex+'" y="'+(ey>H/2?ey-4:ey+10)+'" text-anchor="'+(ex<60?"start":ex>W-60?"end":"middle")+'">'+r.n+' '+(y>H?"↓":y<0?"↑":x<0?"←":"→")+' ~'+km+' km</text>'});
+    var route=pts.map(function(p,i){return (i?"L":"M")+X(p[2]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join("");
+    o+='<path class="dm-route" d="'+route+'"/>';
+    pts.forEach(function(p){var x=X(p[2]).toFixed(1),y=Y(p[1]).toFixed(1),on=sel===p[0];
+      o+='<g class="dm-pin'+(on?" on":"")+'" data-i="'+p[0]+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+esc(p[3])+'">'+(on?'<circle class="dm-ping" r="10"/><circle class="dm-ping d2" r="10"/>':'')+'<circle class="dm-dot" r="'+(on?12:10)+'"/><text class="dm-num" y="4">'+pinNo(n,p[0])+'</text></g>';});
+    // label of the selected pin, kept inside the frame
+    var sp=null;pts.forEach(function(p){if(p[0]===sel)sp=p});
+    if(sp){var lx=X(sp[2]),ly=Y(sp[1]),tw=Math.min(260,sp[3].length*7.6+20),bx=Math.max(6,Math.min(W-tw-6,lx-tw/2)),by=ly-46<6?ly+20:ly-46;
+      o+='<g class="dm-lab"><rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+tw.toFixed(1)+'" height="26" rx="3"/><text x="'+(bx+tw/2).toFixed(1)+'" y="'+(by+17).toFixed(1)+'">'+esc(sp[3])+'</text></g>';}
+    // scale bar
+    var nice=[100,200,250,500,1000,2000,5000,10000,20000,50000],sm=nice[0];nice.forEach(function(v){if(v/mPerPx<=W*0.22)sm=v});var sl=sm/mPerPx;
+    o+='<g class="dm-scale" transform="translate('+(W-16-sl).toFixed(1)+' '+(H-16)+')"><path d="M0 -6V0H'+sl.toFixed(1)+'V-6"/><text x="'+(sl/2).toFixed(1)+'" y="-10">'+(sm>=1000?sm/1000+" km":sm+" m")+'</text></g><text class="dm-n" x="18" y="26">B ↑</text></svg>';
+    box.querySelector(".dmap-svg").innerHTML=o;
+    var gm=box.querySelector(".dmap-gm"),cap=box.querySelector(".dmap-cap");
+    if(sp){gm.href="https://www.google.com/maps/search/?api=1&query="+sp[1]+","+sp[2];cap.textContent=pinNo(n,sp[0])+". "+sp[3]+" · "+area}
+    else{gm.href="https://www.google.com/maps/search/?api=1&query="+cy.toFixed(4)+","+cx.toFixed(4);cap.textContent="Bấm vào một địa danh trong danh sách để xem vị trí."}
+    var card=box.closest(".daycard,.dayrow");if(card)card.querySelectorAll(".stops li[data-gi],.spot[data-gi]").forEach(function(li){li.classList.toggle("on",+li.dataset.gi===sel)});
+  }
+  function initMaps(root){root.querySelectorAll(".dmap").forEach(function(b){var n=+b.dataset.day,c={},best=null;(GEO[n]||[]).forEach(function(p){c[p[4]]=(c[p[4]]||0)+1;if(!best||c[p[4]]>c[best])best=p[4]});if(best)drawMap(b,best,null)})}
+  function pingStop(card,idx){var box=card.querySelector(".dmap");if(!box)return;var g=geoOf(+box.dataset.day,idx);if(!g)return;drawMap(box,g[4],idx);
+    var r=box.getBoundingClientRect();if(r.top<186||r.top>window.innerHeight-80){var y=window.scrollY+r.top-192;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}}
+  document.addEventListener("click",function(e){if(!e.target.closest)return;
+    var tb=e.target.closest(".dmap-tabs button");if(tb){drawMap(tb.closest(".dmap"),tb.dataset.area,null);return}
+    var pin=e.target.closest(".dm-pin");if(pin){var bx=pin.closest(".dmap");var c=bx.closest(".daycard,.dayrow");pingStop(c,+pin.dataset.i);var li=c.querySelector('.stops li[data-gi="'+pin.dataset.i+'"],.spot[data-gi="'+pin.dataset.i+'"]');if(li&&li.scrollIntoView)li.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+    if(e.target.closest("a"))return;var li2=e.target.closest(".stops li[data-gi],.spot[data-gi]");if(li2){pingStop(li2.closest(".daycard,.dayrow"),+li2.dataset.gi)}});
+  document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target;if(!t.closest)return;
+    if(t.matches(".stops li[data-gi],.spot[data-gi]")){e.preventDefault();pingStop(t.closest(".daycard,.dayrow"),+t.dataset.gi)}
+    else if(t.closest(".dm-pin")){e.preventDefault();var p=t.closest(".dm-pin");pingStop(p.closest(".daycard,.dayrow"),+p.dataset.i)}});
+  function dayHTML(d,hero){
+    var stops=d.s.map(function(x,si){var g=geoOf(d.n,si);return '<li'+(x[2]?' class="photo"':'')+(g?' data-gi="'+si+'" tabindex="0" title="Xem trên bản đồ"':'')+'><span class="tm">'+x[0]+'</span><span class="sx"><span>'+(g?'<span class="gnum">'+pinNo(d.n,si)+'</span>':'')+(x[2]?'<span class="cam">Ảnh</span>':'')+esc(x[1])+'</span>'+'</span></li>'}).join("");
+    var photos=d.s.filter(function(x){return x[2]}).length;
+    return '<article class="daycard"'+(hero===undefined?' id="ngay-'+d.n+'"':'')+'>'+(hero?'<div class="dhero"><img src="img/'+hero+'.jpg" alt=""></div>':'')+'<div class="top"><div class="date"><b>'+d.n+'</b><span>'+d.w+' · 12</span></div><div class="ttl"><h3>'+esc(d.t)+(d.tj?'<span class="jp" lang="ja">'+esc(d.tj)+'</span>':'')+'</h3><div class="meta"><span class="pill">'+d.city+'</span><span class="pill">'+d.stay+'</span><span class="pill">'+photos+' điểm chụp</span></div></div></div>'+
+      mapHTML(d.n)+'<div class="cluster">'+esc(d.cl)+'</div><ol class="stops">'+stops+'</ol>'+(d.alt?'<div class="alt">'+esc(d.alt)+'</div>':'')+'</article>';}
+  $("itin").innerHTML=IT.map(function(d){return dayHTML(d)}).join("");initMaps($("itin"));
+
+  // Overview gallery: every photo stop of the itinerary, one row per day
+  var META={
+    pontocho:{c:"Kyoto",p:"Phố Pontochō, bờ sông Kamo",w:"18:00–19:00",t:"Hẻm đá hẹp chạy dọc sông Kamo, đèn lồng bật lúc chạng vạng."},
+    togetsu:{c:"Kyoto",p:"Cầu Togetsukyō, Arashiyama",w:"10:45–11:45",t:"Sông Katsura và núi Arashiyama nhìn từ cầu, sáng sớm sương mỏng."},
+    f_nishiki:{c:"Kyoto",p:"Chợ Nishiki",w:"12:00",t:"Dãy hàng ăn vặt có mái che, ăn đi bộ từ đầu tới cuối khoảng 400 m."},
+    kasuga:{c:"Nara",p:"Đền Kasuga Taisha",w:"11:30",t:"Lối đi hai bên là đèn lồng đá phủ rêu, nai đi lại trong sân đền."},
+    f_kuromon:{c:"Osaka",p:"Chợ Kuromon",w:"11:15",t:"Quầy hải sản nướng ăn tại chỗ, cua, sò điệp, nhím biển."},
+    shinsai:{c:"Osaka",p:"Phố mái che Shinsaibashi-suji",w:"15:00–16:30",t:"Phố mua sắm có mái dài gần 600 m, nối thẳng xuống cầu Ebisu."},
+    oshino:{c:"Phú Sĩ",p:"Làng Oshino Hakkai",w:"10:00–11:00",t:"Hồ nước suối trong vắt, nhà mái tranh, Phú Sĩ phía sau khi trời quang."},
+    hpstudio:{c:"Tokyo",p:"Warner Bros. Studio Tour, Harry Potter",w:"9:30–13:30",t:"Tàu Hogwarts Express, sân ga 9¾, Đại sảnh đường và hẻm Xéo."},
+    meiji:{c:"Tokyo",p:"Đền Meiji Jingū",w:"14:30",t:"Cổng torii gỗ lớn giữa rừng cây ngay cạnh Harajuku."},
+    takeshita:{c:"Tokyo",p:"Phố Takeshita-dori, Harajuku",w:"15:15",t:"Phố thời trang trẻ, bánh crepe, đồ dễ thương."},
+    f_monja:{c:"Tokyo",p:"Phố Monja Tsukishima",w:"17:30",t:"Hơn 70 quán monjayaki trên một con phố, tự nướng tại bàn."},
+    tsukiji:{c:"Tokyo",p:"Chợ ngoài Tsukiji",w:"8:00",t:"Sạp hải sản, trứng cuộn, sò nướng. Đi sớm trước 10h."},
+    ginza:{c:"Tokyo",p:"Ginza",w:"16:45–17:15",t:"Đại lộ mua sắm, Uniqlo 12 tầng, góc phố Fujiya rực đèn khi trời tối."},
+    f_tokyobanana:{c:"Tokyo",p:"Ga Tokyo, Marunouchi",w:"17:30–18:15",t:"Gransta và Tokyo Station Ichibangai: Tokyo Banana, Royce, Kit Kat vị Nhật."},
+    dotonbori:{c:"Osaka",p:"Cầu Ebisu, kênh Dōtonbori",w:"16:50–17:20"},
+    glico:{c:"Osaka",p:"Biển Glico Running Man",w:"17:00–17:30"},
+    hozenji:{c:"Osaka",p:"Hẻm Hōzenji Yokochō",w:"17:30–19:00"},
+    usj:{c:"Osaka",p:"USJ, lâu đài Hogwarts (nếu đi USJ)",w:"16:45",t:"Lâu đài Hogwarts lúc chạng vạng, sau đó cây thông và đèn Giáng Sinh."},
+    castle:{c:"Osaka",p:"Thành Osaka",w:"9:15–10:30",t:"Chụp tháp chính từ vườn Nishinomaru, nắng sáng chiếu mặt đông nam làm mái trắng và viền vàng nổi bật."},
+    kofukuji:{c:"Nara",p:"Chùa Kōfuku-ji và đàn nai",w:"9:30"},
+    todaiji:{c:"Nara",p:"Tōdai-ji, cổng Nandaimon",w:"10:00",t:"Lấy hươu ở tiền cảnh và cổng gỗ lớn ở hậu cảnh trong cùng khung hình. Bên trong là tượng Phật lớn."},
+    nigatsudo:{c:"Nara",p:"Nigatsu-dō",w:"10:50"},
+    inari:{c:"Kyoto",p:"Fushimi Inari, Senbon Torii",w:"14:45–16:45"},
+    yotsutsuji:{c:"Kyoto",p:"Yotsutsuji, Fushimi Inari",w:"16:30"},
+    bamboo:{c:"Kyoto",p:"Rừng tre Arashiyama",w:"10:00–10:45"},
+    kix:{c:"Osaka",p:"Sân bay Kansai (KIX), nhà ga 1",w:"8:30",t:"Nhập cảnh, kích hoạt eSIM, mua thẻ ICOCA và vé JR Haruka ngay tầng đến."},
+    narita:{c:"Chiba",p:"Sân bay Narita",w:"6:55",t:"Làm thủ tục, hoàn thuế, mua quà lần cuối trước khi bay về Việt Nam."},
+    kinkaku:{c:"Kyoto",p:"Kinkaku-ji (Chùa Vàng)",w:"13:45–14:45"},
+    kiyomizu:{c:"Kyoto",p:"Kiyomizu-dera",w:"16:00–16:45"},
+    yasaka:{c:"Kyoto",p:"Yasaka (tháp và đền), Gion",w:"7:30–8:30"},
+    shinkansen:{c:"Trên tàu",p:"Phú Sĩ từ shinkansen (ghế E)",w:"10:15"},
+    owaku:{c:"Hakone",p:"Ōwakudani",w:"13:00–14:00"},
+    pirate:{c:"Hakone",p:"Thuyền hải tặc hồ Ashi",w:"14:30"},
+    hakone:{c:"Hakone",p:"Torii đền Hakone",w:"16:00–16:30"},
+    chureito:{c:"Phú Sĩ",p:"Chūreitō Pagoda",w:"8:15–9:30"},
+    oishi:{c:"Phú Sĩ",p:"Công viên Oishi",w:"14:45–16:30"},
+    omoide:{c:"Tokyo",p:"Omoide Yokochō, Shinjuku",w:"18:00"},
+    shibuyasky:{c:"Tokyo",p:"Shibuya Sky về đêm (tùy sức)",w:"20:00–21:00"},
+    shibuya:{c:"Tokyo",p:"Ngã tư Shibuya",w:"18:30–19:45"},
+    shinkyo:{c:"Nikko",p:"Cầu Shinkyō",w:"9:45"},
+    yomeimon:{c:"Nikko",p:"Đền Tōshō-gū, cổng Yōmeimon",w:"10:15",t:"Chụp cận những mảng chạm khắc trắng, vàng và xanh dưới mái cổng. Tìm tượng ba con khỉ và mèo ngủ."},
+    kegon:{c:"Nikko",p:"Thác Kegon",w:"13:45"},
+    chuzenji:{c:"Nikko",p:"Hồ Chūzenji",w:"14:30"},
+    kaminari:{c:"Tokyo",p:"Cổng Kaminarimon, Sensō-ji",w:"19:15"}
+  };
+  var EXTRA={};
+  var DAYNO={14:1,15:2,16:3,17:4,18:5,19:6,20:7,21:8,22:9,23:10};
+  var MUSTSPOT={14:[{k:"kix",tm:"8:30",must:"8:30"}],23:[{k:"narita",tm:"6:55",must:"6:55"}]};
+  var SPOTJP={"kix": "関西国際空港", "f_nishiki": "錦市場", "kiyomizu": "清水寺", "pontocho": "先斗町", "yasaka": "八坂の塔・八坂神社", "bamboo": "嵐山 竹林の小径", "togetsu": "渡月橋", "kinkaku": "金閣寺", "kofukuji": "興福寺", "todaiji": "東大寺 南大門", "nigatsudo": "二月堂", "kasuga": "春日大社", "inari": "伏見稲荷大社 千本鳥居", "castle": "大阪城", "f_kuromon": "黒門市場", "shinsai": "心斎橋筋商店街", "dotonbori": "道頓堀 戎橋", "hozenji": "法善寺横丁", "shinkansen": "新幹線から富士山", "oishi": "大石公園", "chureito": "新倉山浅間公園 忠霊塔", "oshino": "忍野八海", "ginza": "銀座", "f_tokyobanana": "東京駅・丸の内", "shibuya": "渋谷スクランブル交差点", "shibuyasky": "渋谷スカイ", "hpstudio": "ワーナー ブラザース スタジオツアー東京", "meiji": "明治神宮", "takeshita": "竹下通り", "f_monja": "月島もんじゃストリート", "shinkyo": "神橋", "yomeimon": "日光東照宮 陽明門", "kegon": "華厳の滝", "chuzenji": "中禅寺湖", "kaminari": "雷門・浅草寺", "tsukiji": "築地場外市場", "narita": "成田国際空港"};
+  function daySpots(d){return (MUSTSPOT[d.n]||[]).concat(d.s.filter(function(x){return x[3]}).map(function(x){return {k:x[3],tm:x[0],tx:x[1]}}).concat(EXTRA[d.n]||[]))}
+  var TOTAL=IT.reduce(function(a,d){return a+daySpots(d).length},0);
+  // Photo albums per place (Wikimedia Commons, free licences)
+  var ALB=/*ALB*/{}/*END*/;
+  function albList(k){return ALB[k]||[]}
+  function albSrc(id){return (window.ALBIMG&&ALBIMG[id])||("alb/"+id+".webp")}
+  var adlg=$("albDlg"),aKey=null,aIdx=0,aDay=0,aOpener=null;
+  function albShow(i){var L=albList(aKey);if(!L.length)return;aIdx=(i+L.length)%L.length;var it=L[aIdx];
+    $("albBig").src=albSrc(it[0]);$("albBig").alt=(META[aKey]||{}).p||"";
+    $("albCap").textContent=(aIdx+1)+"/"+L.length+" · Ảnh: "+(it[1]||"không rõ tác giả")+" · "+it[2]+" · Wikimedia Commons";
+    adlg.querySelectorAll(".alb-grid button").forEach(function(b,j){b.setAttribute("aria-current",j===aIdx?"true":"false");if(j===aIdx&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"})});}
+  function openAlb(k,day){var L=albList(k);if(!L.length||!adlg||typeof adlg.showModal!=="function"){if(day)openDay(day);return}
+    aOpener=document.activeElement;aKey=k;aDay=day||0;var m=META[k]||{p:k,c:""};
+    $("albTitle").textContent=m.p;$("albCount").textContent=(m.c?m.c+", ":"")+L.length+" ảnh"+(m.w?", giờ đẹp "+m.w:"");
+    $("albDay").hidden=!aDay;
+    $("albGrid").innerHTML=L.map(function(it,j){return '<button type="button" data-i="'+j+'" aria-label="Ảnh '+(j+1)+'"><img src="'+albSrc(it[0])+'" alt="" loading="lazy"></button>'}).join("");
+    adlg.querySelectorAll(".alb-grid button").forEach(function(b){b.addEventListener("click",function(){albShow(+b.dataset.i)})});
+    try{adlg.showModal()}catch(e){return}albShow(0);adlg.scrollTop=0;$("albClose").focus();}
+  if(adlg){
+    $("albPrev").addEventListener("click",function(){albShow(aIdx-1)});
+    $("albNext").addEventListener("click",function(){albShow(aIdx+1)});
+    $("albClose").addEventListener("click",function(){adlg.close()});
+    $("albDay").addEventListener("click",function(){var d=aDay;adlg.close();if(d)openDay(d)});
+    adlg.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft"){e.preventDefault();albShow(aIdx-1)}if(e.key==="ArrowRight"){e.preventDefault();albShow(aIdx+1)}});
+    adlg.addEventListener("click",function(e){if(e.target!==adlg)return;var r=adlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)adlg.close()});
+    adlg.addEventListener("close",function(){$("albGrid").innerHTML="";$("albBig").removeAttribute("src");if(aOpener&&aOpener.focus&&document.contains(aOpener)){try{aOpener.focus({preventScroll:true})}catch(e){}}});
+    var sx=null;$("albBig").addEventListener("pointerdown",function(e){sx=e.clientX});$("albBig").addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)albShow(aIdx+(dx<0?1:-1))});
+  }
+  function gq(k){var m=(typeof META==="object"&&META&&META[k])||{p:k,c:""};return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(m.p+(m.c&&m.c!=="Phú Sĩ"?" "+m.c:"")+" Japan")}
+  document.querySelectorAll("a.sthumb-a[data-k]").forEach(function(a){a.href=gq(a.dataset.k)});
+  (function(){var t=document.getElementById("mapTog"),b=document.getElementById("mapBody");if(!t||!b)return;
+    t.addEventListener("click",function(){var open=b.hidden;b.hidden=!open;t.setAttribute("aria-expanded",open?"true":"false");if(open)window.dispatchEvent(new Event("resize"))})})();
+  (function(){var el=document.getElementById("cdown");if(!el)return;var t=new Date(),d0=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),dd=Math.round((Date.UTC(2026,11,14)-d0)/864e5);
+    el.textContent=dd>1?"Còn "+dd+" ngày là đi.":dd===1?"Mai là đi rồi.":dd===0?"Hôm nay bay.":dd>=-9?"Đang trong chuyến đi.":"Chuyến đi đã xong."})();
+  function spotHTML(s,n){var m=META[s.k]||{c:"",p:s.k};var d=null;IT.forEach(function(x){if(x.n===n)d=x});var si=-1;if(d)d.s.forEach(function(x,j){if(x[3]===s.k&&si<0)si=j});var g=false;
+    return '<div class="spot'+(s.must?' spot-must':'')+'"'+(g?' data-gi="'+si+'" tabindex="0" title="Bấm để xem trên bản đồ"':'')+'><span class="hd"><span class="hdt">'+(g?'<span class="gnum">'+pinNo(n,si)+'</span>':'')+m.c+' — '+esc(m.p)+'</span></span>'+
+      '<a class="ph" href="'+gq(s.k)+'" target="_blank" rel="noopener" title="Mở '+esc(m.p)+' trên Google Maps"><img src="img/'+s.k+'.jpg" alt="'+esc(m.p)+'" width="640" height="427" loading="lazy">'+(SPOTJP[s.k]?'<span class="jpname" lang="ja">'+SPOTJP[s.k]+'</span>':'')+''+(s.must?'':'<span class="when">Giờ đẹp '+(m.w||s.tm)+'</span>')+''+'<span class="albn">Google Maps ↗</span></a>'+
+      (m.t?'<span class="cap">'+esc(m.t)+'</span>':'')+'</div>';}
+  // Check-in photos live at the end of each day card in Lịch trình
+  IT.forEach(function(d){var card=$("ngay-"+d.n);if(!card)return;var ss=daySpots(d);if(!ss.length)return;
+    var html='<div class="dc-photos"><h4>Điểm check-in ngày này<span class="jp" lang="ja"> / 撮影スポット</span></h4><div class="dayrow-grid">'+ss.map(function(x){return spotHTML(x,d.n)}).join("")+'</div></div>';
+    var top=card.querySelector(".top");if(top)top.insertAdjacentHTML("afterend",html);else card.insertAdjacentHTML("afterbegin",html)});
+  // One day at a time with ‹ › and day chips
+  var pg=0;
+  function baseOf(n){return n<=17?["kyoto","Ở Kyoto","KY","Kyoto"]:n===18?["fuji","Ở Kawaguchiko","KW","Phú Sĩ"]:n<=22?["tokyo","Ở Tokyo","TK","Tokyo"]:["fly","Bay về","NRT","Narita"]}
+  function pagerHTML(id){return '<div class="daypager" id="'+id+'"><button type="button" class="dp-prev" aria-label="Ngày trước">‹</button><div class="dp-chips" role="group" aria-label="Chọn ngày">'+IT.map(function(d,i){var bs=baseOf(d.n),prev=i?baseOf(IT[i-1].n):bs;return '<button type="button" data-pi="'+i+'" data-base="'+bs[0]+'"'+(i===0||bs[0]!==prev[0]?' class="dp-new"':'')+' title="'+bs[1]+'" aria-label="Ngày '+DAYNO[d.n]+', '+d.n+'/12, '+bs[1]+'">'+(i===0||bs[0]!==prev[0]?'<em class="st-grp">'+bs[3]+'</em>':'')+'<span class="st-line" aria-hidden="true"></span><span class="st-no"><i>'+bs[2]+'</i><b>'+DAYNO[d.n]+'</b></span><span class="st-d">'+d.n+'/12</span></button>'}).join("")+'</div><button type="button" class="dp-next" aria-label="Ngày sau">›</button></div>'}
+  $("itin").insertAdjacentHTML("beforebegin",pagerHTML("dpI"));
+  function showPage(i,scroll){pg=Math.max(0,Math.min(IT.length-1,i));
+    document.querySelectorAll("#itin .daycard").forEach(function(r,j){r.hidden=j!==pg});
+    document.querySelectorAll(".daypager").forEach(function(p){p.querySelector(".dp-prev").disabled=pg===0;p.querySelector(".dp-next").disabled=pg===IT.length-1;
+      p.querySelectorAll(".dp-chips button").forEach(function(b){var on=+b.dataset.pi===pg;b.setAttribute("aria-current",on?"true":"false");if(on){var c=b.parentNode;c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2}})});
+    if(scroll){var vis=[].slice.call(document.querySelectorAll(".daypager")).filter(function(p){return p.offsetParent})[0];if(vis){var r=vis.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.6)vis.scrollIntoView({block:"start",behavior:"smooth"})}}}
+  document.querySelectorAll(".daypager").forEach(function(p){
+    p.querySelector(".dp-prev").addEventListener("click",function(){showPage(pg-1,true)});
+    p.querySelector(".dp-next").addEventListener("click",function(){showPage(pg+1,true)});
+    p.querySelectorAll(".dp-chips button").forEach(function(b){b.addEventListener("click",function(){showPage(+b.dataset.pi,true)})});});
+  function pageFromHash(){var m=/^#(?:ngay|gday)-(\d+)$/.exec(location.hash);if(!m)return false;var i=-1;IT.forEach(function(d,j){if(d.n===+m[1])i=j});if(i<0)return false;showPage(i);var el=document.getElementById("ngay-"+m[1]);if(el)setTimeout(function(){el.scrollIntoView({block:"start"})},0);return true}
+  if(!pageFromHash())showPage(0);
+  window.addEventListener("hashchange",pageFromHash);
+
+  var dlg=$("dayDlg"),cur=0,opener=null;
+  function openDay(n){
+    if(!dlg||!dlg.open)opener=document.activeElement;
+    var i=-1;IT.forEach(function(d,j){if(d.n===n)i=j});if(i<0)return;cur=i;var d=IT[i];
+    var hs=daySpots(d);var hero=hs.length?hs[0].k:null;
+    if(!dlg||typeof dlg.showModal!=="function"){var el=$("ngay-"+n);if(el)el.scrollIntoView({behavior:"smooth"});return;}
+    $("dlgTitle").textContent="Ngày "+DAYNO[n]+" · "+n+"/12";
+    $("dlgBody").innerHTML=dayHTML(d,hero);initMaps($("dlgBody"));
+    $("dlgPrev").disabled=i===0;$("dlgNext").disabled=i===IT.length-1;
+    if(!dlg.open){try{dlg.showModal()}catch(e){var el2=$("ngay-"+n);if(el2)el2.scrollIntoView();return;}}
+    dlg.scrollTop=0;
+    var ae=document.activeElement;if(!ae||ae===document.body||ae.disabled)$(i===0?"dlgNext":"dlgPrev").focus();
+  }
+  // Check-in: each day's full schedule is always shown under its photo cards
+  function closeDlg(){if(dlg.open)dlg.close()}
+  $("dlgClose").addEventListener("click",closeDlg);
+  $("dlgPrev").addEventListener("click",function(){if(cur>0)openDay(IT[cur-1].n)});
+  $("dlgNext").addEventListener("click",function(){if(cur<IT.length-1)openDay(IT[cur+1].n)});
+  // Backdrop click: the target is the dialog itself, but only close when the point is outside its box
+  dlg.addEventListener("click",function(e){if(e.target!==dlg)return;var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg()});
+  dlg.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft"){e.preventDefault();$("dlgPrev").click()}if(e.key==="ArrowRight"){e.preventDefault();$("dlgNext").click()}});
+  dlg.addEventListener("close",function(){$("dlgBody").innerHTML="";if(opener&&opener.focus&&document.contains(opener)){try{opener.focus({preventScroll:true})}catch(e){}}opener=null});
+
+
+  // Food by area
+  var FOOD=[
+   {a:"Kyoto",s:"Tỉnh Kyoto",items:[
+    ["Matcha","must","Parfait, kem, trà matcha Uji chuẩn vị.","Nakamura Tokichi, Tsujiri Gion, Itoh Kyuemon",1500,2200,"phần","matcha"],
+    ["Yudofu","win","Đậu phụ hầm nóng kiểu chùa Kyoto, thanh và ấm bụng.","Quanh Arashiyama và Nanzen-ji",2500,4000,"set","yudofu"],
+    ["Ăn vặt chợ Nishiki","","Bạch tuộc nhỏ nhồi trứng, đậu hũ chiên, dưa muối.","Chợ Nishiki (đóng ~17h)",300,800,"món","nishiki"],
+    ["Ramen","","Ramen nước dùng đậm kiểu Kyoto.","Kyoto Ramen Koji (tầng 10 ga Kyoto), Menya Inoichi",900,1300,"tô","ramen"],
+    ["Bánh Yatsuhashi","","Bánh gạo dẻo quế nhân đậu, mua làm quà.","Otabe, Shogoin, có ở ga Kyoto",600,1200,"hộp","yatsuhashi"]]},
+   {a:"Nara",s:"Công viên Nara và phố cổ",items:[
+    ["Mochi giã tay","must","Mochi ngải cứu nhân đậu đỏ, xem giã bột tại chỗ.","Nakatanidou, phố Sanjo-dori",200,200,"cái","mochi"],
+    ["Kakinoha-zushi","","Sushi cá thu, cá hồi gói lá hồng, đặc sản Nara.","Hiraso, Izasa",1000,1800,"hộp","kakinoha"],
+    ["Kamameshi","win","Cơm nồi đất nóng, hợp bữa trưa ngày lạnh.","Shizuka (gần công viên Nara)",1300,2000,"nồi","kamameshi"]]},
+   {a:"Osaka",s:"Dotonbori, Namba, Kuromon",items:[
+    ["Takoyaki","must","Bánh bạch tuộc nướng, món biểu tượng của Osaka.","Wanaka, Kukuru, Kogaryu ở Dotonbori",600,800,"8 viên","takoyaki"],
+    ["Bánh bao 551 Horai","must","Butaman nhân thịt mọng nước, mua mang đi ăn nóng.","Tiệm chính Namba, quầy ở ga Kyoto và Shin-Osaka",250,250,"cái","butaman"],
+    ["Cheesecake Rikuro Ojisan","must","Bánh phô mai mềm xốp, ăn ngon nhất lúc vừa ra lò.","Tiệm chính gần ga Namba",1000,1000,"bánh","rikuro"],
+    ["Cua tuyết","win","Đang đúng mùa. Ăn set lẩu, nướng hoặc hấp.","Kani Doraku Dotonbori (đặt bàn), cua nướng ở chợ Kuromon",5000,12000,"người","crab"],
+    ["Hải sản chợ Kuromon","","Nhím biển, sò điệp nướng, cá ngừ, ăn tại quầy.","Chợ Kuromon, đi sớm 9–11h",2000,5000,"người","kuromon"],
+    ["Okonomiyaki","","Bánh xèo kiểu Nhật nướng trên bàn sắt.","Mizuno, Chibo ở Dotonbori",1200,2000,"phần","okonomi"],
+    ["Kushikatsu","","Xiên chiên giòn chấm sốt, nhớ không chấm hai lần.","Daruma (Shinsekai, Namba)",1500,3000,"người","kushikatsu"]]},
+   {a:"Yamanashi",s:"Hồ Kawaguchiko, chân núi Phú Sĩ",items:[
+    ["Kaiseki ryokan","must","Bữa tối nhiều món theo mùa ở ryokan, thường có lẩu và thịt bò Kai.","Tại ryokan",0,0,"","kaiseki"],
+    ["Mì Hoto","win","Mì dẹt to hầm bí đỏ và rau, món ấm người nhất chuyến.","Hoto Fudo, Kosaku",1300,1800,"nồi","hoto"],
+    ["Shingen mochi","","Mochi phủ bột đậu nành rưới mật đen, quà đặc trưng Yamanashi.","Cửa hàng quà quanh ga Kawaguchiko",600,600,"hộp","shingen"]]},
+   {a:"Tokyo",s:"Nội thành Tokyo",items:[
+    ["Monjayaki","must","Bánh bột lỏng nướng trên bàn sắt, ăn bằng xẻng nhỏ.","Phố Monja Tsukishima: Monja Kura, Kondo Honten",1500,2500,"người","monja"],
+    ["Lẩu lòng motsunabe","win","Lẩu lòng bò nước miso hoặc xì dầu, nhiều bắp cải và hẹ.","Chuỗi Hakata Motsunabe Yamaya, hoặc tìm \"もつ鍋\" trên Google Maps",2000,3500,"người","motsunabe"],
+    ["Hải sản chợ Tsukiji","","Bát cơm hải sản, trứng cuộn, sò nướng ở chợ ngoài.","Chợ ngoài Tsukiji, đi trước 11h",2000,5000,"người","tsukiji"],
+    ["Ramen, tsukemen","","Tsukemen chấm nước dùng đặc hoặc ramen yuzu thanh.","Fuunji (Shinjuku), Afuri, Ichiran",1000,1500,"tô","tsukemen"],
+    ["Tonkatsu","","Thịt heo chiên xù dày, giòn.","Maisen (Omotesando)",1800,3000,"set","tonkatsu"],
+    ["Quà ga Tokyo","","Tokyo Banana, Press Butter Sand, Kit Kat vị Nhật.","Gransta, Tokyo Station Ichibangai",1000,2000,"hộp","tokyobanana"]]},
+   {a:"Nikko",s:"Tochigi",items:[
+    ["Yuba","must","Váng đậu tươi, đặc sản Nikko, ăn kiểu sashimi hoặc nấu.","Quán quanh cầu Shinkyo",1500,2500,"set","yuba"],
+    ["Age manju","","Bánh bao chiên giòn, ăn nóng lúc dạo phố.","Phố trước ga Tobu-Nikko",250,250,"cái","agemanju"]]}
+  ];
+  var areaCur=0;
+  function rate(){return +$("rate").value||175}
+  function vndK(n){var v=Math.round(n*rate()/1000)*1000;return v.toLocaleString("vi-VN")}
+  function priceHTML(f){
+    if(!f[4])return '<div class="price">Đã gồm trong giá ryokan</div>';
+    var y=f[4]===f[5]?f[4].toLocaleString("vi-VN"):f[4].toLocaleString("vi-VN")+"–"+f[5].toLocaleString("vi-VN");
+    var v=f[4]===f[5]?vndK(f[4]):vndK(f[4])+"–"+vndK(f[5]);
+    return '<div class="price"><b>'+y+' ¥</b>'+(f[6]?' / '+f[6]:'')+'<span>≈ '+v+' ₫</span></div>';}
+  function showArea(i){if(!FOOD[i])i=0;areaCur=i;var A=FOOD[i];
+    document.querySelectorAll("#areas button").forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");b.setAttribute("tabindex",j===i?"0":"-1")});
+    $("areaNote").textContent=A.a+" · "+A.s+" · "+A.items.length+" món · giá quy đổi theo tỷ giá "+rate()+" ₫/¥ (sửa ở tab Chi tiêu)";
+    $("foods").innerHTML=A.items.map(function(f){var tg=f[1]==="must"?'<span class="tag must">Nên thử</span>':f[1]==="win"?'<span class="tag win">Mùa đông</span>':'';
+      return '<article class="food"><div class="fph"><img src="img/f_'+f[7]+'.jpg" alt="'+esc(f[0])+'" width="480" height="320" loading="lazy"></div><div class="fbody"><h4>'+esc(f[0])+tg+'</h4><p>'+esc(f[2])+'</p><div class="shop">'+esc(f[3])+'</div>'+priceHTML(f)+'</div></article>'}).join("");}
+  $("areas").innerHTML=FOOD.map(function(A,i){return '<button type="button" role="tab" data-area="'+i+'">'+A.a+'<small>'+A.s+' · '+A.items.length+' món</small></button>'}).join("");
+  document.querySelectorAll("#areas button").forEach(function(b){b.addEventListener("click",function(){showArea(+b.dataset.area)});
+    b.addEventListener("keydown",function(e){var n=FOOD.length,j=e.key==="ArrowRight"?areaCur+1:e.key==="ArrowLeft"?areaCur-1:null;if(j===null)return;e.preventDefault();j=(j+n)%n;showArea(j);var t=document.querySelector('#areas button[data-area="'+j+'"]');if(t)t.focus()})});
+  $("rate").addEventListener("input",function(){showArea(areaCur)});
+  showArea(0);
+
+  // Route map
+  (function(){
+    var GEO={"W":1000,"H":594,"p":[[26,"Kyoto Fu","M48,310L41,310L35,315L29,315L27,312L27,309L17,300L20,293L20,285L22,285L22,288L31,287L36,284L36,282L39,278L45,279L48,276L52,275L55,272L56,269L62,267L65,265L66,266L73,263L76,264L79,260L83,265L84,265L85,268L87,268L87,271L90,271L89,276L93,278L92,281L92,284L90,284L91,282L90,282L86,283L82,293L74,303L73,306L74,310L76,309L76,306L79,304L80,300L82,300L84,297L84,300L83,300L83,303L87,305L84,307L82,305L81,308L82,310L86,311L90,315L93,315L96,312L97,314L97,319L94,326L94,328L99,323L99,321L98,322L99,319L102,320L105,320L105,321L104,322L108,322L108,318L107,316L108,315L106,315L105,317L99,317L100,314L98,313L98,311L99,307L100,309L105,305L107,306L110,303L113,304L114,299L119,297L119,299L117,299L116,302L117,304L119,303L119,305L123,306L118,308L117,313L121,317L121,320L118,324L124,330L124,333L129,334L130,342L136,343L140,345L141,344L149,345L158,350L161,347L170,347L169,350L172,350L174,354L177,355L180,364L185,361L180,375L184,389L181,402L181,408L178,411L181,418L178,418L181,420L179,422L183,422L184,426L188,431L187,439L185,440L186,442L191,447L198,442L199,451L202,450L203,453L209,452L209,456L213,457L210,462L214,466L213,470L218,474L215,474L213,480L211,480L209,478L206,479L204,473L201,473L201,472L199,474L196,473L196,470L191,475L190,480L188,479L183,480L174,477L168,476L168,475L164,470L163,466L166,460L160,452L158,451L154,441L150,439L150,436L147,433L142,435L145,429L144,426L140,427L139,425L137,426L138,429L136,430L134,433L135,434L136,432L135,434L138,433L138,436L137,437L132,438L127,432L123,432L122,431L122,428L123,427L123,422L114,419L112,420L110,418L105,418L105,413L103,409L108,405L109,402L106,400L107,394L99,392L98,389L89,390L88,389L90,387L90,385L87,384L80,384L79,387L76,387L73,385L73,381L75,380L74,379L68,374L69,371L68,367L60,366L53,372L51,366L48,367L43,365L43,362L41,361L29,356L28,345L29,343L29,339L31,337L32,336L35,336L40,339L40,341L45,339L47,336L50,337L50,328L48,323L49,319L47,318L49,316L48,310Z"],[23,"Aichi Ken","M368,335L369,334L374,333L371,337L376,342L383,345L383,351L386,352L387,353L386,355L386,357L388,357L389,360L391,361L392,358L397,360L399,363L403,362L406,368L410,368L411,367L412,368L418,364L419,362L421,361L426,361L433,364L432,367L439,367L440,371L443,372L444,371L447,375L454,368L459,366L462,364L462,362L466,363L470,361L470,362L468,364L468,366L466,368L471,375L471,380L478,377L482,377L484,373L489,372L495,373L495,375L502,375L504,379L512,376L515,377L513,377L513,378L509,383L512,385L512,388L513,389L512,390L511,389L509,393L507,393L508,399L507,401L505,400L504,404L495,413L492,420L493,426L491,426L488,431L485,431L482,442L477,446L475,446L473,451L467,451L466,452L459,454L458,457L456,459L457,464L454,467L454,471L457,482L456,487L432,492L399,504L391,504L378,507L384,492L387,489L390,491L389,493L393,493L392,495L395,495L398,493L397,491L401,491L409,486L412,487L414,484L416,484L415,483L416,483L416,480L418,483L419,480L419,478L422,475L425,476L425,483L423,483L422,486L424,485L426,486L428,484L427,482L429,483L429,481L427,482L426,477L430,477L430,478L434,476L428,475L428,467L430,465L425,459L424,460L421,459L417,460L416,458L411,456L412,458L411,458L411,459L410,461L407,459L407,466L403,468L405,465L403,464L400,465L398,463L397,465L393,463L390,466L388,464L380,466L374,458L368,455L367,456L368,455L368,450L370,446L371,446L370,445L371,442L372,442L371,441L372,429L370,439L368,445L369,446L366,445L364,446L366,446L365,449L363,448L364,450L364,451L363,450L363,455L362,455L361,467L369,475L370,476L369,478L370,478L370,480L371,480L370,483L364,480L363,481L356,477L348,469L353,454L351,448L348,446L348,444L347,446L345,444L346,428L345,427L351,420L349,419L353,419L350,417L353,412L353,407L354,405L357,406L358,403L356,401L356,402L353,401L349,413L348,410L350,409L350,404L350,403L346,403L345,407L347,407L348,414L344,415L343,410L344,410L341,410L342,414L338,413L341,416L341,417L337,416L333,403L320,393L320,382L322,379L321,371L329,360L337,345L347,347L352,344L362,343L369,338L368,335ZM344,421L342,419L345,417L344,421ZM345,430L343,429L345,427L346,428L345,430ZM343,453L341,446L342,445L345,447L346,451L343,453ZM426,464L426,463L428,462L429,464L426,465L426,464ZM428,475L426,475L427,472L428,475ZM383,479L382,476L380,477L381,475L384,476L383,479ZM432,478L431,477L433,476L432,478ZM375,482L375,480L377,480L375,482ZM376,488L375,488L376,485L376,488Z"],[9,"Tochigi Ken","M869,-21L874,-19L881,-18L885,-15L891,-15L897,-11L898,-12L902,-6L907,-3L909,5L912,6L917,5L917,8L915,10L917,13L916,15L917,18L915,21L919,24L916,27L917,41L919,46L918,59L924,69L920,71L914,72L912,75L915,82L914,87L916,90L916,100L917,102L916,106L918,109L913,112L909,122L909,129L906,134L901,134L899,130L897,130L893,132L894,133L892,134L890,133L886,132L887,136L882,138L875,138L875,140L873,140L871,138L869,143L861,146L860,154L858,154L858,152L855,152L855,149L854,151L850,151L848,155L849,159L845,166L830,174L828,172L826,172L826,174L825,173L821,174L821,172L819,173L820,172L819,170L818,170L819,168L816,166L815,167L813,163L815,161L811,159L810,160L802,160L801,158L798,158L796,157L786,160L785,156L782,156L781,154L781,155L778,150L777,149L779,148L778,146L770,140L769,137L772,130L777,123L777,121L780,121L781,120L781,118L780,119L778,113L782,106L781,106L781,103L785,102L789,96L786,91L780,92L776,90L775,92L773,90L767,89L766,87L763,87L763,81L765,76L765,73L768,69L770,62L767,61L767,57L771,54L771,50L774,49L776,45L766,40L768,35L770,35L771,32L774,30L777,25L780,26L781,22L785,19L785,16L789,15L791,17L798,14L800,12L805,10L806,7L810,7L813,3L819,2L821,-2L825,-2L828,-4L834,-4L838,-9L845,-7L844,-14L847,-17L853,-20L869,-21Z"],[19,"Yamanashi Ken","M603,221L615,225L617,228L616,232L617,236L620,236L623,236L624,233L627,231L638,233L640,232L644,234L643,241L647,242L651,241L654,242L657,236L660,234L663,234L671,236L674,237L674,241L677,243L683,242L690,248L693,246L699,245L701,249L703,250L706,262L713,273L719,277L726,279L730,282L728,286L730,289L729,292L731,294L729,300L730,305L727,308L726,311L723,315L716,316L713,322L707,323L698,328L694,338L690,341L687,342L684,340L679,344L675,343L655,347L652,339L643,340L641,332L639,329L635,331L630,337L631,352L627,356L628,362L627,366L630,374L630,379L627,380L624,386L621,384L615,384L611,380L608,379L606,370L603,364L604,359L601,355L599,355L596,353L591,355L589,358L584,355L583,352L584,351L584,346L580,343L585,337L585,330L582,327L586,315L585,312L585,307L582,303L580,289L574,283L574,278L572,274L581,265L573,257L576,253L576,251L581,239L583,239L589,244L596,235L603,221Z"],[25,"Shiga Ken","M233,277L239,276L244,280L247,280L255,285L255,290L256,293L261,292L262,294L261,296L262,300L261,308L265,308L266,310L268,310L269,306L270,305L272,311L275,312L276,315L274,317L273,320L276,324L278,325L279,328L277,334L282,340L281,343L277,344L277,347L279,348L278,349L277,356L273,361L274,367L271,370L277,376L276,382L284,386L284,389L283,390L281,394L283,395L281,403L282,407L278,410L279,414L277,424L274,430L271,432L269,440L262,443L257,447L254,446L250,449L240,446L238,443L233,444L231,443L230,444L227,440L224,443L223,443L223,445L225,447L229,446L229,449L226,451L226,453L223,454L223,458L213,463L210,461L213,457L209,455L209,452L203,453L202,450L199,451L198,442L191,447L186,442L185,440L187,439L188,431L184,426L183,422L179,422L181,420L178,418L181,418L181,416L179,416L178,411L181,408L181,402L184,389L180,375L185,362L185,361L180,364L177,355L174,354L172,350L169,350L173,341L176,341L178,336L184,336L185,339L190,337L190,334L194,332L194,324L198,314L205,320L209,319L213,312L217,311L220,312L222,309L226,312L227,301L236,304L236,301L238,298L233,284L231,283L233,277Z"],[10,"Gunma Ken","M649,131L640,128L634,130L631,133L624,130L623,133L618,132L618,129L608,126L608,115L610,104L613,101L612,97L613,93L617,90L618,85L620,83L629,82L631,79L628,77L627,74L635,70L639,71L641,69L643,70L645,68L660,64L663,59L670,62L673,63L675,59L678,59L679,57L680,53L679,48L684,49L689,46L696,45L694,41L696,34L698,32L704,33L705,33L703,22L703,15L716,13L723,6L725,-2L729,0L730,5L737,10L738,17L743,19L746,18L748,21L747,23L749,25L753,22L759,25L765,25L767,28L770,27L774,29L770,35L768,35L766,40L776,45L774,49L771,50L771,54L767,57L767,61L770,62L768,69L765,73L763,85L767,89L773,90L775,92L776,90L780,92L786,91L789,96L785,102L781,103L781,106L782,106L779,111L778,114L780,115L780,119L781,118L781,120L780,121L777,121L777,123L769,137L770,140L778,146L779,148L777,149L778,150L781,155L781,154L782,156L785,156L786,160L796,157L798,158L801,158L802,160L812,159L815,161L813,163L815,167L816,166L819,168L818,170L819,170L820,172L819,173L818,171L817,172L817,175L813,175L812,177L806,172L796,176L785,176L768,163L766,163L762,168L760,167L759,165L753,164L752,165L749,165L746,162L744,163L736,158L730,157L719,175L719,184L716,185L715,189L709,188L706,191L701,190L701,193L699,195L697,197L692,196L686,199L683,201L680,208L673,209L671,207L668,208L666,213L660,218L656,217L655,213L652,213L647,209L649,205L647,197L649,195L649,191L647,188L641,187L638,181L640,179L640,181L643,182L644,181L648,179L645,175L648,173L647,171L645,171L642,164L642,158L649,155L651,153L650,143L651,140L649,131Z"],[22,"Shizuoka Ken","M578,288L580,288L580,289L582,303L585,307L585,312L586,315L582,327L585,330L585,337L580,343L584,346L584,351L583,352L584,355L589,358L591,355L596,353L599,355L601,355L604,359L603,364L606,370L608,379L611,380L615,384L621,384L624,386L627,380L630,379L630,374L627,366L628,362L627,356L631,352L630,343L631,340L631,336L639,329L641,332L643,340L652,339L655,347L675,343L679,344L684,340L687,342L694,338L703,337L709,338L708,342L711,353L709,361L704,367L704,372L706,379L713,384L713,389L727,391L721,401L722,403L721,404L722,406L720,409L721,411L725,411L725,419L722,420L724,425L730,427L731,430L733,429L733,433L730,441L732,443L730,445L725,447L725,449L722,451L721,457L718,464L715,467L716,468L713,468L712,470L709,471L708,473L707,478L705,480L704,484L705,485L704,487L706,488L706,490L701,491L702,487L700,487L700,489L698,489L699,489L695,491L692,496L690,495L689,497L683,500L682,502L679,501L679,499L678,499L677,497L674,498L673,494L671,494L671,491L673,490L673,488L671,488L668,484L665,484L665,476L667,474L668,475L668,472L671,471L671,469L669,467L670,467L667,461L669,459L667,457L668,455L670,456L668,452L671,450L667,447L668,444L673,439L669,428L670,425L671,426L670,423L672,417L673,414L673,415L680,416L683,417L688,415L690,417L691,415L690,414L691,411L693,410L690,410L690,411L687,406L684,404L680,398L667,393L658,392L658,391L656,390L658,393L648,397L637,398L634,399L631,409L628,412L627,411L627,413L626,412L626,414L625,413L625,414L624,414L625,415L623,416L625,423L627,421L625,420L626,417L628,419L628,416L631,418L627,424L601,438L597,447L596,447L596,452L597,451L598,455L592,466L590,465L592,466L592,467L579,476L575,488L574,494L578,500L581,501L579,503L574,502L552,493L552,490L551,492L537,489L525,488L508,493L500,491L500,489L499,488L499,491L473,486L456,487L457,482L454,471L454,467L457,464L456,459L458,457L459,454L466,452L467,451L473,451L475,446L477,446L482,442L485,431L488,431L491,426L493,426L492,420L495,413L504,404L505,400L507,401L508,399L507,393L509,393L511,389L512,390L513,389L512,388L512,385L509,383L513,378L513,377L516,375L520,375L522,374L522,369L524,367L528,368L530,364L536,362L541,358L545,359L546,354L551,350L554,349L556,351L558,347L565,344L567,339L564,336L565,333L562,332L562,328L562,327L568,326L568,324L569,319L565,318L566,314L565,313L568,308L565,306L569,301L573,303L573,302L576,295L576,291L578,288ZM736,413L736,411L738,412L736,413ZM578,498L577,498L578,497L578,498Z"],[8,"Ibaraki Ken","M970,23L973,21L978,30L989,32L995,36L999,36L1002,37L1001,36L1003,38L1005,38L1006,40L1008,39L1009,45L1003,47L999,55L994,73L994,79L991,83L990,88L984,97L980,114L977,115L979,116L977,117L976,125L980,125L979,127L976,127L977,131L978,131L977,132L979,137L979,141L974,146L973,152L969,153L968,163L970,177L977,197L987,222L988,221L992,228L988,232L985,230L987,236L990,239L988,233L993,231L1004,251L1014,266L1017,268L1016,269L1012,269L999,260L997,257L993,249L989,246L980,244L975,235L960,224L956,230L959,235L951,230L950,233L945,234L941,234L936,236L928,243L922,241L916,245L909,244L903,247L899,247L895,241L890,239L887,240L878,234L874,234L865,227L864,222L858,220L856,218L855,214L843,202L842,196L839,194L837,199L830,197L829,192L824,180L824,173L826,174L826,172L828,172L830,174L845,166L849,159L848,155L850,151L854,151L855,149L855,152L858,152L858,154L860,154L861,146L869,143L871,138L873,140L875,140L875,138L882,138L887,136L886,132L890,133L892,134L894,133L893,132L897,130L899,130L901,134L906,134L907,132L909,129L909,122L913,112L918,109L916,106L917,102L916,100L916,90L914,87L915,82L912,75L914,72L920,71L924,69L922,65L918,60L917,55L919,54L919,46L917,41L917,25L922,24L925,25L928,28L929,32L936,35L938,43L944,45L947,48L948,47L952,53L955,52L956,48L960,47L965,39L974,36L972,30L969,28L970,23Z"],[30,"Wakayama Ken","M130,553L138,548L150,547L152,552L152,558L153,558L154,568L155,570L157,568L160,570L163,577L163,580L160,583L154,579L150,580L147,583L149,587L145,591L145,592L140,595L138,602L133,605L133,607L132,610L136,613L138,614L141,619L140,621L141,623L145,623L148,627L148,635L145,635L143,643L142,644L143,646L145,646L145,651L150,650L152,646L156,645L163,645L168,649L175,647L176,644L183,647L185,651L184,662L190,666L193,673L197,676L198,675L199,679L204,682L204,680L206,679L210,682L206,690L204,691L204,695L206,695L205,697L204,695L198,699L200,701L200,703L200,701L200,702L199,701L199,704L198,704L196,706L197,709L199,706L199,709L202,708L201,711L198,713L195,712L195,713L190,716L194,715L196,716L188,722L187,721L182,725L179,725L175,728L172,735L175,739L173,738L173,740L170,739L169,741L167,740L167,738L171,735L171,732L169,733L168,731L165,732L164,731L162,732L161,731L160,732L158,729L158,730L152,730L147,726L146,727L140,726L140,728L137,724L127,723L127,722L123,719L123,717L122,718L121,717L116,718L116,715L112,713L111,711L110,712L109,710L107,709L106,705L108,704L107,703L108,701L107,701L107,699L105,697L100,696L97,693L99,690L98,688L101,688L102,691L103,690L105,690L104,689L105,688L105,688L106,686L106,688L108,686L108,683L105,683L104,680L101,681L101,678L96,678L95,673L94,672L91,673L87,670L81,670L81,667L78,663L76,664L73,662L69,657L68,652L66,649L61,647L55,648L51,650L52,647L51,645L55,645L56,643L53,639L56,639L56,636L61,633L58,632L58,634L55,634L54,634L56,632L53,630L56,629L57,627L60,627L62,625L67,624L65,621L67,621L67,620L70,620L71,619L68,617L68,616L66,616L64,612L59,611L56,611L55,610L57,610L58,606L60,605L61,601L66,602L63,600L64,598L62,599L62,597L67,597L70,598L76,594L72,595L74,593L72,593L72,587L70,587L71,589L69,587L66,588L65,587L64,584L66,585L67,584L65,579L59,578L58,577L63,579L62,575L56,572L52,571L54,568L53,565L54,563L59,562L58,565L60,569L63,568L64,569L66,567L67,569L76,566L76,562L79,564L83,561L89,560L91,564L92,561L97,560L98,556L108,557L110,555L119,554L123,551L126,554L126,556L130,553ZM49,565L48,564L52,564L49,565ZM43,569L41,568L42,567L46,565L43,569ZM194,631L196,629L199,630L204,628L207,625L209,624L208,625L210,632L208,634L206,632L204,632L203,640L196,637L197,639L195,639L195,641L197,641L197,642L195,643L192,641L191,636L194,631ZM58,625L57,624L59,624L58,625ZM188,644L189,648L190,650L190,647L192,649L191,652L189,651L187,654L189,650L187,648L185,648L185,646L186,641L188,642L188,644ZM66,655L66,654L67,653L66,655Z"],[21,"Gifu Ken","M385,139L388,136L391,137L390,134L402,122L404,123L407,122L409,128L416,121L418,123L421,120L425,121L426,120L428,121L426,126L427,128L434,126L435,123L440,121L443,128L452,131L454,128L460,128L461,131L465,135L473,135L473,139L478,140L481,145L483,145L484,153L483,156L477,161L472,170L471,170L472,175L474,176L474,180L467,186L468,189L467,193L471,197L475,200L477,200L477,203L475,207L474,212L471,216L466,219L465,222L462,227L458,228L454,237L451,238L447,235L438,237L436,240L435,246L434,248L431,247L429,253L431,257L438,256L441,257L440,260L441,261L447,262L448,265L451,264L456,272L456,275L458,279L464,284L466,287L463,290L461,296L465,300L470,301L469,304L471,309L476,311L480,316L479,318L480,324L478,324L474,329L481,338L477,340L471,338L471,340L475,343L476,351L472,355L468,357L469,362L462,362L462,364L459,366L454,368L447,375L444,371L443,372L440,371L439,367L432,367L433,364L426,361L421,361L415,366L408,369L405,367L403,362L399,363L397,360L392,358L391,361L389,360L388,357L386,357L386,355L387,353L386,352L383,351L383,345L376,342L371,337L374,333L369,334L369,338L362,343L352,344L347,347L337,345L329,360L321,371L322,379L320,382L320,393L316,386L316,391L311,390L309,384L302,378L301,375L300,375L300,372L297,368L294,368L293,372L285,372L282,376L280,373L277,375L271,370L274,367L273,361L277,356L278,349L279,348L277,347L277,344L281,343L282,340L277,334L279,328L278,325L276,324L273,320L274,317L276,315L275,312L272,311L270,305L269,306L268,310L266,310L265,308L261,308L262,300L261,296L262,294L261,292L256,293L254,286L258,281L257,279L262,273L261,267L263,261L266,261L271,257L281,261L289,261L293,266L296,259L303,261L308,257L312,259L316,255L318,260L321,258L327,258L329,255L332,256L336,254L337,256L340,256L342,247L346,247L347,244L345,239L345,237L344,233L339,231L340,226L333,223L333,217L329,216L331,205L336,201L334,198L338,186L336,182L341,180L342,177L345,174L345,173L350,164L347,161L344,161L340,154L342,153L347,152L349,147L348,144L353,144L354,140L354,145L360,141L366,144L370,151L368,158L371,159L373,157L377,155L378,150L381,150L384,148L385,145L383,144L385,139Z"],[27,"Osaka Fu","M103,411L105,413L105,418L110,418L112,420L114,419L124,422L122,424L123,427L122,428L122,431L123,432L127,432L132,438L137,437L138,436L138,433L135,434L136,432L135,434L134,433L136,430L138,429L137,426L139,425L140,427L144,426L145,429L142,435L146,433L149,435L150,437L150,439L153,440L155,443L158,451L160,452L166,460L163,466L162,466L160,465L160,471L158,473L159,477L154,481L155,486L151,499L150,500L154,502L155,505L151,510L150,513L154,518L154,522L156,526L156,533L152,538L155,541L151,546L138,548L126,556L123,551L119,554L110,555L108,557L98,556L97,560L92,561L91,564L89,560L83,561L79,564L76,562L76,566L72,568L67,569L66,567L64,569L63,568L60,569L58,565L59,562L57,561L63,558L65,560L67,557L78,554L83,548L89,543L91,540L95,539L95,537L95,538L96,536L97,536L100,531L101,533L102,531L101,530L104,529L103,527L104,528L103,522L105,520L103,519L105,516L104,518L105,520L105,517L105,520L106,520L107,522L114,516L116,511L110,510L109,502L111,503L112,508L113,508L113,504L115,506L116,509L117,509L117,507L118,507L117,506L119,505L117,505L119,505L118,503L115,505L113,504L112,501L116,503L115,500L112,500L112,498L114,500L114,498L115,497L116,499L117,493L113,492L112,490L112,491L112,490L111,492L113,488L111,489L111,487L110,487L112,486L112,483L111,484L109,483L116,478L116,475L118,475L115,463L112,461L111,457L112,454L111,451L113,450L116,441L113,442L113,439L111,439L115,437L119,437L119,435L115,433L111,434L110,432L107,432L105,429L102,430L99,427L100,424L101,424L101,415L97,413L100,410L103,411ZM110,490L106,489L106,488L109,487L110,490ZM107,494L105,493L104,492L105,490L109,491L107,494ZM112,498L110,496L110,495L108,496L108,494L111,493L115,494L115,496L112,498ZM111,500L109,500L108,498L111,498L111,500ZM113,513L114,511L115,513L112,518L108,515L110,512L111,512L110,514L112,515L113,513ZM107,516L109,517L108,519L106,518L107,516ZM97,534L96,533L98,530L99,531L97,534ZM80,534L82,532L84,534L81,537L84,534L86,535L80,540L78,539L80,537L79,536L76,538L75,537L80,534Z"],[20,"Nagano Ken","M629,4L632,6L636,6L639,13L640,28L645,30L646,34L657,40L657,44L655,47L658,50L653,56L656,58L658,64L645,68L643,70L641,69L639,71L637,70L632,71L627,74L628,77L631,79L629,82L620,83L618,85L617,90L613,93L612,97L613,101L609,108L608,115L608,126L618,129L618,132L623,133L624,130L626,130L631,133L634,130L640,128L647,130L650,132L651,140L650,143L651,153L649,155L642,158L642,164L645,171L647,171L648,173L645,175L648,179L644,181L643,182L640,181L640,179L638,181L641,187L647,188L649,191L649,195L647,197L649,205L647,209L652,213L655,213L656,217L660,218L660,221L665,228L663,234L660,234L657,236L654,242L651,241L645,242L643,240L644,234L640,232L638,233L627,231L624,233L623,236L617,236L616,232L617,228L616,226L603,221L596,235L589,244L583,239L581,239L576,251L576,253L573,257L581,265L572,274L574,278L574,283L578,288L576,291L576,295L573,302L573,303L569,301L565,306L568,308L565,313L566,314L565,318L569,319L568,324L568,326L562,327L562,328L562,332L565,333L564,336L567,339L565,344L558,347L556,351L554,349L551,350L546,354L545,359L541,358L536,362L530,364L528,368L524,367L522,369L522,374L520,375L516,375L515,377L512,376L504,379L502,375L495,375L495,373L489,372L484,373L482,377L478,377L471,380L471,375L466,368L468,366L468,364L470,362L468,360L468,357L472,355L476,351L475,343L471,340L471,338L477,340L481,338L474,329L478,324L480,324L479,318L480,316L476,311L471,309L469,304L470,301L465,300L461,296L463,290L466,287L462,282L458,279L456,275L456,272L451,264L448,265L447,262L441,261L440,260L441,257L438,256L431,257L429,253L431,247L434,248L435,246L436,240L438,237L447,235L451,238L454,237L458,228L462,227L465,222L466,219L471,216L474,212L475,207L477,203L477,200L475,200L471,197L467,193L468,189L467,186L474,180L474,176L472,175L471,170L472,170L477,161L483,156L484,153L483,145L481,145L478,140L473,139L473,135L476,132L476,129L481,128L482,124L484,121L484,115L486,114L487,111L491,111L493,109L493,105L489,105L490,100L496,95L500,94L499,89L502,79L500,71L501,63L500,61L502,58L514,49L514,47L521,37L519,32L520,30L519,29L520,27L524,29L529,27L535,30L537,29L544,30L544,32L547,33L547,35L544,39L545,43L542,46L548,50L549,49L550,51L553,50L556,45L561,41L569,42L576,39L577,37L581,38L584,37L586,39L587,42L590,42L591,40L590,37L591,33L590,31L591,28L595,26L599,26L607,11L618,6L624,6L629,4Z"],[24,"Mie Ken","M296,367L300,372L300,375L301,375L302,378L309,384L311,390L316,391L316,386L320,393L324,395L333,403L334,409L337,415L336,416L333,413L330,415L325,416L325,419L321,418L317,422L316,429L315,429L316,430L314,430L315,433L316,431L319,431L319,433L316,434L316,440L312,447L297,471L295,482L296,486L299,485L299,487L301,488L300,489L299,498L296,500L300,501L302,499L302,501L315,504L319,511L331,515L338,521L343,521L344,526L346,525L345,522L347,521L350,528L350,527L355,528L353,531L356,533L354,537L357,536L355,535L358,533L358,532L360,532L362,534L362,538L363,540L360,544L360,548L358,548L357,545L356,547L356,545L355,547L353,546L354,549L353,548L354,549L351,551L349,549L347,551L344,550L346,553L348,552L349,549L350,550L350,552L352,551L353,555L357,550L360,550L355,556L357,561L356,564L358,569L353,569L354,571L351,572L350,575L336,572L333,570L337,568L344,569L344,571L345,569L346,569L347,572L347,571L348,572L350,569L350,571L351,571L350,569L352,570L351,569L351,568L350,569L349,568L348,570L348,569L347,570L347,569L346,567L348,567L347,565L353,566L350,566L350,564L349,565L346,563L349,563L350,562L348,562L350,561L347,562L345,561L342,562L344,558L343,558L340,562L343,564L340,566L338,565L339,564L337,564L339,562L337,563L338,561L336,562L335,561L336,563L335,562L334,564L336,565L329,563L323,567L323,563L325,561L324,560L325,560L325,558L326,560L326,558L327,557L328,559L327,557L330,557L329,557L330,555L328,556L327,554L326,556L326,554L324,554L324,556L322,559L323,556L321,556L323,554L320,556L318,554L318,556L320,556L319,558L320,559L318,558L318,559L317,559L315,562L317,560L318,562L319,560L320,561L321,560L317,565L318,566L314,567L314,569L312,569L309,572L306,572L305,569L307,570L305,568L304,569L305,567L305,568L307,567L308,568L307,565L307,566L305,565L305,566L302,567L302,569L300,567L301,570L300,574L298,573L298,568L296,572L297,569L295,569L296,570L292,568L295,576L292,572L290,574L292,575L290,575L289,576L290,577L293,577L293,578L289,580L288,578L286,578L285,575L287,574L286,573L284,575L282,574L284,575L284,578L285,579L284,580L280,580L275,584L274,582L275,580L272,581L273,582L269,586L268,584L267,585L266,583L268,583L267,582L264,585L262,585L264,585L264,588L262,587L262,588L259,588L256,593L255,592L256,595L254,597L257,599L256,601L261,602L258,607L257,605L253,608L253,605L254,604L252,605L252,607L250,606L250,604L254,600L253,599L250,602L246,605L248,607L242,609L243,612L250,613L249,613L249,617L255,621L252,623L249,622L254,624L253,627L251,626L252,627L254,628L254,631L251,633L249,631L248,631L248,629L250,628L246,628L243,625L244,628L242,631L240,631L242,633L245,631L244,632L246,632L247,636L244,636L244,639L242,637L238,638L241,639L241,642L238,643L237,643L237,640L233,640L234,643L232,644L233,646L231,646L230,649L228,646L219,658L210,682L206,679L204,680L204,682L203,682L199,679L198,675L197,676L193,673L190,666L184,662L185,656L184,654L185,651L185,653L187,654L189,651L191,652L192,649L190,647L190,649L188,644L191,644L191,642L197,642L197,641L195,641L195,639L197,639L196,637L203,640L204,632L206,632L208,634L210,632L208,625L209,625L211,618L214,619L216,617L217,619L226,620L224,615L224,608L228,608L225,606L226,604L225,601L226,599L225,596L227,593L226,590L226,587L224,586L224,585L228,582L227,578L230,574L228,572L228,570L224,563L230,560L225,556L223,548L220,545L223,540L224,536L230,534L243,533L245,526L247,524L244,522L244,517L239,519L236,519L237,516L234,511L231,510L227,513L227,511L222,511L217,506L216,502L220,495L219,492L217,492L215,489L219,492L221,490L223,487L221,482L217,481L220,479L220,477L215,470L213,470L214,466L212,463L223,458L223,454L226,453L226,451L229,449L229,446L225,447L223,445L223,443L224,443L227,440L230,444L231,443L233,444L238,443L240,446L250,449L254,446L257,447L262,443L269,440L271,432L274,430L277,424L279,414L278,410L282,407L281,403L283,395L281,394L284,387L279,383L276,382L277,376L280,373L282,376L286,371L287,372L289,371L293,372L294,368L296,367ZM319,426L317,425L317,422L321,420L319,422L321,423L319,426ZM372,514L371,513L373,512L372,514ZM351,521L350,521L354,519L355,517L353,517L358,515L359,519L357,518L354,521L351,521ZM356,527L354,526L354,524L360,522L359,525L356,527ZM351,526L350,525L352,525L351,526ZM354,552L353,551L354,550L354,552ZM344,563L344,562L346,562L344,563ZM345,566L345,565L347,566L345,566ZM300,576L300,574L301,575L300,576Z"],[28,"Hyogo Ken","M20,285L20,293L17,300L27,309L27,312L29,315L35,315L41,310L48,310L49,316L47,318L49,319L48,323L50,328L50,337L47,336L45,339L40,341L40,339L35,336L32,336L31,337L29,339L29,343L28,345L29,356L41,361L43,362L43,365L48,367L51,366L53,372L60,366L68,367L69,371L68,374L74,379L75,380L73,381L73,385L76,387L79,387L80,384L87,384L90,385L90,387L88,389L89,390L98,389L99,392L107,394L106,400L109,402L108,405L104,407L103,411L100,410L97,413L101,415L101,424L100,424L99,427L102,430L105,429L107,432L110,432L111,434L115,433L120,436L111,439L113,439L113,442L116,441L113,450L111,451L112,454L111,457L112,461L115,463L118,475L116,475L116,478L110,482L107,486L104,486L107,485L109,482L105,483L104,486L104,483L103,482L102,484L101,482L102,480L98,476L95,476L96,478L93,479L91,478L89,479L90,481L80,482L81,483L78,483L75,486L73,485L72,486L73,488L71,488L71,489L73,488L71,489L72,492L60,494L52,497L48,496L45,493L36,493L30,488L27,487L16,478L13,480L10,478L10,473L8,475L6,472L6,473L1,471L3,469L-1,468L-8,466L-8,467L-10,467L-11,466L-14,468L-15,467L-14,465L-14,464L-17,467L-16,464L-17,468L-20,467L-18,465L-21,465L-20,466L-21,467L-23,468L-23,466L-24,465L-26,467L-25,468L-28,467L-27,469L-30,470L-30,467L-31,469L-37,465L-41,469L-42,466L-46,470L-47,464L-45,464L-47,463L-47,459L-48,460L-47,463L-49,465L-48,468L-50,471L-49,468L-53,469L-54,471L-53,472L-57,476L-60,475L-61,476L-65,471L-64,473L-68,474L-71,477L-73,473L-72,470L-69,468L-72,465L-72,461L-77,456L-81,456L-81,452L-83,451L-81,446L-81,444L-76,439L-81,433L-83,433L-83,431L-79,428L-80,424L-77,421L-81,419L-80,416L-78,412L-72,411L-72,403L-67,402L-64,390L-59,389L-57,390L-56,382L-61,380L-61,374L-58,371L-53,373L-50,371L-48,372L-48,370L-44,366L-39,363L-39,357L-41,354L-39,348L-41,345L-46,343L-45,333L-52,329L-53,317L-56,315L-54,309L-55,305L-57,304L-58,299L-63,294L-58,294L-55,292L-53,293L-52,290L-51,291L-50,291L-41,285L-36,283L-32,287L-30,285L-29,287L-29,285L-25,285L-21,289L-20,287L-18,287L-16,284L-14,284L-15,285L-15,287L-13,285L-11,286L-10,284L-8,286L-7,284L-4,283L-3,285L-1,284L1,285L2,282L2,284L3,285L8,283L12,286L15,286L14,287L15,288L17,285L20,285ZM-9,469L-10,469L-8,467L-9,469ZM97,480L97,477L98,478L97,480ZM91,481L91,478L92,478L92,480L91,481ZM95,481L93,479L95,478L95,481ZM100,481L99,479L101,480L100,481ZM17,483L15,482L16,480L17,480L16,479L19,480L17,483ZM20,482L22,483L21,485L18,483L20,482ZM84,486L84,483L90,482L90,484L88,484L90,485L84,486ZM-35,490L-40,486L-36,484L-37,486L-37,487L-34,486L-35,490ZM78,492L75,490L75,487L78,485L79,486L78,487L80,487L78,488L81,488L81,489L80,490L81,490L83,492L78,492ZM-30,492L-31,488L-29,486L-27,489L-30,492ZM-47,494L-49,493L-47,489L-46,490L-44,490L-44,488L-43,488L-43,490L-42,493L-44,494L-43,492L-45,492L-47,494ZM-39,495L-41,493L-39,490L-40,492L-39,493L-39,495ZM77,496L78,494L81,493L82,495L77,496ZM6,538L11,529L14,529L16,528L22,518L30,513L38,503L42,500L46,507L41,513L41,517L38,522L24,539L24,555L27,556L29,562L32,564L33,569L34,568L34,570L15,578L8,584L-3,586L-3,583L-8,580L-7,576L-5,576L-5,573L-7,573L-8,576L-11,574L-15,576L-13,572L-14,570L-15,570L-15,566L-16,565L-11,557L-7,559L-3,558L-0,548L6,538ZM10,593L12,589L13,591L10,593Z"],[12,"Chiba Ken","M838,197L839,194L842,196L843,202L854,212L856,218L858,220L864,222L865,227L874,234L878,234L887,240L890,239L895,241L901,247L909,244L916,245L922,241L928,243L936,236L941,234L945,234L950,233L951,230L959,235L956,230L960,224L975,235L980,244L989,246L993,249L997,257L999,260L1012,269L1019,268L1020,273L1019,278L1016,277L1013,274L998,278L993,276L984,279L963,297L950,313L944,326L940,343L941,351L944,357L942,364L943,371L939,382L937,384L934,383L931,386L929,391L927,393L927,390L925,389L923,392L921,393L921,392L916,393L914,397L909,398L907,394L906,396L903,395L895,397L892,400L892,404L888,406L889,407L881,410L872,418L868,427L869,430L868,434L863,439L856,441L853,439L848,440L846,438L846,434L844,432L835,429L834,427L834,425L845,425L846,422L849,422L850,423L851,420L850,415L843,412L846,413L847,411L845,405L849,402L848,400L846,400L846,397L848,394L846,389L845,389L844,384L846,380L853,375L853,372L852,368L849,365L850,362L849,360L838,356L845,355L844,354L848,352L846,350L848,347L850,349L851,348L848,345L849,343L858,347L856,344L860,344L858,343L861,341L859,340L858,336L859,332L861,330L866,330L867,327L869,326L869,328L867,327L867,329L871,328L869,324L872,323L873,328L875,326L873,324L875,325L875,323L876,322L879,324L877,321L879,318L881,319L879,317L881,315L883,315L881,314L883,311L885,312L884,311L885,309L887,307L891,310L892,310L890,307L894,307L890,304L896,304L889,304L889,300L892,300L894,303L893,299L895,298L893,299L893,297L892,298L890,298L892,296L889,294L889,298L877,285L873,286L873,285L876,285L875,284L873,284L874,282L872,281L872,278L872,280L868,281L867,279L867,283L866,281L864,282L863,283L866,283L861,286L865,289L860,292L859,290L858,291L859,292L858,294L857,292L854,292L854,289L856,286L856,281L859,280L861,277L858,271L858,268L855,263L857,261L856,250L858,243L856,236L846,221L844,216L845,209L840,203L838,197ZM869,282L869,281L871,281L870,281L872,283L869,282Z"],[16,"Toyama Ken","M481,14L486,20L493,22L495,25L494,32L497,37L497,46L500,50L500,55L502,57L500,61L501,63L500,71L502,79L499,89L500,94L496,95L490,100L489,105L493,105L493,109L491,111L487,111L486,114L484,115L484,121L482,124L481,128L476,129L474,135L465,135L459,128L454,128L452,131L443,128L440,121L435,123L434,126L427,128L426,126L428,121L426,120L425,121L421,120L418,123L416,121L409,128L407,122L404,123L402,122L390,134L391,137L388,136L385,139L383,144L385,145L384,148L381,150L378,150L377,155L373,157L371,159L368,158L370,151L366,144L360,141L354,145L354,140L353,144L348,144L349,147L347,152L342,153L340,154L339,145L343,142L341,133L337,130L336,127L341,124L340,122L341,121L342,115L341,111L344,102L342,98L340,99L339,88L346,78L345,75L343,75L344,72L340,68L341,66L345,65L350,60L350,57L349,55L351,52L350,49L352,45L351,43L353,41L352,39L355,36L355,29L358,26L361,24L363,20L367,19L370,22L373,17L376,18L381,17L384,19L379,23L380,26L372,36L374,42L378,45L389,54L394,55L394,56L390,57L397,60L395,58L395,55L406,60L413,58L428,60L440,50L445,36L443,31L448,24L458,19L470,18L473,16L481,14Z"],[13,"Tokyo To","M699,245L699,242L703,239L709,239L710,236L712,236L719,241L731,243L741,248L743,247L747,249L755,248L759,249L759,252L761,252L763,257L770,258L770,261L774,264L791,261L795,258L799,255L799,256L798,258L799,260L794,263L800,262L800,266L806,261L809,261L808,262L812,263L815,257L824,256L829,259L831,258L831,260L834,259L835,257L833,255L834,254L836,253L841,255L845,253L846,258L848,256L851,258L854,257L854,260L857,260L855,263L858,268L858,271L861,277L859,280L856,281L856,286L854,289L849,288L848,290L845,291L847,290L847,288L843,289L841,293L838,290L841,288L841,287L838,289L840,286L837,288L836,285L835,286L832,299L834,305L839,303L843,310L840,312L835,309L825,310L825,307L821,305L819,299L812,294L805,293L802,291L796,288L794,292L791,294L791,296L785,292L783,295L784,296L786,295L793,302L790,305L789,303L790,300L787,302L787,305L788,306L789,310L788,315L789,317L786,317L784,314L785,312L775,300L765,296L759,296L755,295L752,297L748,296L745,292L744,288L742,286L738,288L736,287L735,283L730,282L726,279L719,277L713,273L706,262L703,250L701,249L699,245ZM845,290L845,289L847,289L845,290ZM836,292L838,290L839,292L840,295L840,297L836,292ZM834,292L835,290L835,293L834,292ZM848,295L846,291L848,291L848,295ZM833,299L835,294L838,299L837,301L838,300L840,301L834,302L833,299ZM840,298L843,295L845,295L840,298ZM844,299L843,297L845,296L846,298L844,299ZM843,300L841,299L842,298L844,300L843,300ZM836,304L835,302L837,302L836,304ZM781,486L774,485L768,481L766,468L768,461L777,464L781,467L783,472L783,479L781,486ZM754,520L753,517L755,516L757,518L754,520ZM754,558L749,554L749,551L751,543L755,539L755,537L757,538L757,541L755,545L754,558ZM744,560L741,559L744,556L746,558L744,560ZM730,587L728,586L731,583L730,580L731,579L732,575L737,578L738,583L735,583L733,587L730,587ZM792,616L789,615L787,609L791,604L790,601L798,600L802,604L802,611L797,616L792,616ZM812,656L805,653L805,650L808,646L812,648L814,652L812,656Z"],[11,"Saitama Ken","M730,157L736,158L744,163L746,162L749,165L752,165L753,164L759,165L760,167L762,168L766,163L768,163L785,176L796,176L806,172L812,177L813,175L817,175L817,172L818,171L819,173L823,173L825,184L829,192L830,197L837,199L838,197L840,203L845,209L844,216L846,221L856,236L858,243L856,250L857,260L854,260L854,257L851,258L848,256L846,258L845,253L841,255L836,253L833,254L835,257L834,259L831,260L831,258L829,259L824,256L818,256L815,257L812,263L808,262L809,261L806,261L800,266L800,262L794,263L799,260L798,258L799,256L799,255L795,258L791,261L774,264L770,261L770,258L763,257L761,252L759,252L759,249L755,248L747,249L743,247L741,248L731,243L719,241L712,236L710,236L709,239L703,239L699,242L699,245L693,246L690,248L683,242L677,243L674,241L674,237L671,236L664,235L663,232L665,228L660,221L660,218L666,213L668,208L671,207L673,209L680,208L683,201L686,199L692,196L697,197L699,195L701,193L701,190L706,191L709,188L715,189L716,185L719,184L719,175L730,157Z"],[7,"Fukushima Ken","M922,-190L928,-186L934,-185L934,-186L939,-185L939,-188L943,-189L943,-187L947,-185L949,-186L954,-184L953,-178L956,-174L969,-177L970,-179L974,-176L977,-177L979,-174L982,-173L985,-174L990,-172L989,-169L990,-164L988,-161L989,-157L991,-154L994,-154L996,-150L999,-151L1007,-148L1008,-149L1009,-150L1003,-153L1004,-155L1010,-153L1017,-153L1018,-157L1017,-164L1019,-167L1018,-172L1025,-175L1028,-173L1030,-173L1033,-165L1034,-166L1033,-165L1035,-160L1039,-159L1040,-147L1043,-142L1044,-127L1046,-126L1045,-126L1049,-88L1047,-77L1048,-64L1046,-56L1048,-55L1046,-56L1046,-54L1048,-55L1046,-54L1044,-42L1044,-37L1046,-38L1045,-37L1044,-37L1043,-33L1042,-12L1039,-7L1037,2L1039,11L1037,12L1036,16L1028,24L1026,21L1024,22L1020,24L1020,26L1015,29L1011,29L1009,32L1007,36L1007,39L1006,40L1005,38L1003,38L1001,36L1002,37L999,36L995,36L989,32L978,30L974,25L974,23L973,21L971,22L970,23L969,28L972,30L974,36L965,39L960,47L956,48L955,52L952,53L948,47L947,48L944,45L938,43L936,34L929,32L928,28L924,24L921,24L916,22L917,18L916,15L917,13L915,10L917,8L917,5L912,6L909,5L907,-3L902,-6L898,-12L897,-11L891,-15L885,-15L879,-19L874,-19L867,-22L861,-20L859,-21L847,-17L844,-14L845,-7L838,-9L834,-4L828,-4L825,-2L821,-2L819,2L813,3L810,7L806,7L805,10L800,12L798,14L791,17L789,15L785,16L785,19L781,22L780,26L777,25L774,29L770,27L767,28L765,25L759,25L753,22L749,25L747,23L750,19L750,14L751,12L749,7L752,1L748,-8L748,-14L751,-24L745,-33L741,-30L736,-39L737,-42L744,-48L746,-55L745,-58L747,-60L747,-69L743,-71L741,-74L743,-75L744,-81L746,-82L747,-81L750,-83L751,-81L763,-85L766,-84L769,-86L775,-84L776,-85L777,-94L780,-95L784,-96L788,-93L795,-95L802,-93L806,-95L807,-98L803,-102L804,-108L803,-112L800,-115L801,-121L800,-123L807,-126L811,-131L813,-131L812,-135L817,-139L818,-144L832,-157L827,-165L822,-163L826,-165L832,-158L839,-160L843,-154L851,-159L856,-156L863,-157L863,-159L865,-160L868,-157L871,-147L874,-145L881,-147L883,-149L887,-145L889,-145L892,-142L895,-140L898,-141L900,-144L903,-145L915,-143L925,-156L919,-161L920,-168L919,-177L922,-183L920,-188L922,-190Z"],[17,"Ishikawa Ken","M389,-85L391,-88L395,-90L410,-93L412,-96L421,-99L422,-98L430,-98L430,-96L432,-95L433,-93L432,-90L435,-82L432,-80L427,-79L423,-80L418,-78L415,-70L415,-66L417,-62L420,-63L417,-60L420,-59L416,-53L415,-52L414,-54L414,-51L412,-50L410,-50L410,-52L402,-52L401,-51L400,-53L400,-50L399,-51L391,-47L391,-42L386,-37L386,-34L385,-33L379,-32L381,-30L379,-28L376,-27L372,-32L370,-31L367,-35L366,-34L369,-38L368,-38L366,-37L366,-36L362,-38L364,-35L361,-35L361,-36L359,-34L363,-32L363,-31L362,-32L360,-31L360,-29L354,-19L355,-18L356,-19L358,-18L357,-13L354,-13L351,-12L354,-7L352,-6L351,-5L356,-4L361,-8L366,-7L364,-6L365,-4L369,-4L368,-2L368,-0L372,0L374,-2L376,-2L379,-11L385,-12L383,-10L383,2L384,17L384,19L381,17L376,18L373,17L370,22L367,19L363,20L361,24L358,26L355,29L355,36L352,39L353,41L351,43L352,45L350,49L351,52L349,55L350,57L350,60L345,65L341,66L340,68L344,72L343,75L345,75L346,78L341,85L339,86L339,89L341,95L340,99L342,98L344,102L341,111L342,115L341,121L340,122L341,124L336,127L336,128L337,130L341,133L343,142L339,145L340,154L344,161L347,161L350,164L345,173L345,174L342,177L341,180L336,182L338,188L334,197L319,201L317,197L311,193L309,189L300,183L293,185L290,183L286,187L282,187L278,183L277,180L268,181L266,180L263,174L264,168L262,167L258,162L253,161L251,156L249,155L253,151L258,143L266,140L278,129L304,95L320,71L333,44L336,30L336,27L333,24L336,18L336,10L332,8L333,4L329,-1L328,-6L330,-10L330,-17L327,-20L325,-20L322,-18L320,-20L322,-32L325,-35L325,-39L329,-42L331,-48L329,-50L329,-56L331,-59L331,-61L334,-60L334,-64L342,-67L349,-72L358,-73L359,-71L362,-71L380,-79L383,-82L387,-83L389,-85ZM366,-8L365,-14L359,-17L359,-21L360,-22L363,-19L362,-17L365,-20L366,-18L369,-20L371,-19L369,-22L371,-20L373,-21L375,-18L379,-19L381,-24L382,-23L384,-20L382,-18L383,-15L379,-13L374,-14L371,-10L369,-11L366,-8Z"],[18,"Fukui Ken","M249,155L251,156L253,161L258,162L262,167L264,168L263,173L264,177L268,181L277,180L280,186L284,187L290,183L293,185L300,183L309,189L311,193L317,197L319,201L334,198L336,201L331,205L329,216L333,217L334,224L340,226L339,231L344,233L345,237L346,246L342,247L340,256L337,256L336,254L332,256L329,255L327,258L321,258L318,260L316,255L312,259L308,257L303,261L296,259L293,266L289,261L281,261L271,257L266,261L263,261L261,267L262,273L257,279L258,281L255,285L247,280L244,280L239,276L233,277L231,283L233,284L238,298L236,301L236,304L227,301L226,312L222,309L220,312L217,311L213,312L209,319L205,320L198,314L194,324L194,332L190,334L190,337L185,339L184,336L178,336L176,341L173,341L170,347L161,347L158,350L149,345L141,344L140,345L136,343L130,342L129,334L124,333L124,330L118,324L121,320L121,316L117,313L119,307L123,306L120,312L122,311L122,313L123,312L124,313L125,313L127,311L124,309L125,307L128,307L126,317L131,320L134,318L135,320L138,319L145,314L147,310L152,308L151,310L153,313L151,311L146,313L148,314L149,316L146,320L141,319L138,320L143,322L145,321L147,322L150,322L152,319L154,320L158,319L161,321L162,319L166,318L167,312L169,310L164,311L164,312L161,314L161,309L157,309L156,308L161,304L166,304L168,309L170,308L169,306L174,309L173,310L175,313L176,311L177,312L177,310L181,310L175,303L177,302L182,305L184,301L184,299L184,297L182,297L182,296L180,297L179,295L181,293L179,292L179,291L180,291L179,290L178,291L177,289L183,290L182,291L185,292L186,295L189,294L190,295L191,292L193,292L193,294L195,295L198,294L200,290L202,293L205,291L206,289L204,286L202,286L204,278L203,274L202,277L201,276L201,273L211,264L215,269L212,267L215,276L216,278L215,278L212,281L215,283L216,285L221,284L221,281L220,281L223,280L221,276L224,275L225,272L224,269L223,269L225,266L225,261L220,251L207,238L208,228L201,219L202,216L210,208L213,196L216,193L217,189L224,183L227,176L227,173L227,176L230,176L230,173L228,174L231,169L229,164L237,163L249,155Z"],[29,"Nara Ken","M160,465L162,466L163,466L164,470L168,475L168,476L174,477L183,480L188,479L190,480L191,475L196,470L196,473L199,474L201,472L201,473L204,473L206,479L209,478L211,480L213,480L215,474L218,474L220,479L217,481L221,482L223,487L221,490L219,492L215,489L217,492L219,492L220,495L216,502L217,506L222,511L227,511L227,513L231,510L234,511L237,516L236,519L239,519L244,517L244,522L247,524L245,526L243,533L230,534L224,536L223,540L220,545L223,548L225,556L230,560L224,563L228,570L228,572L230,574L227,578L228,582L224,585L224,586L226,587L226,590L227,593L225,596L226,599L225,601L226,604L225,606L228,608L224,608L224,615L226,620L217,619L216,617L214,619L211,618L206,627L199,630L196,629L191,636L191,640L193,642L191,642L191,644L186,642L185,648L187,648L189,650L187,654L185,653L183,647L176,644L175,647L168,649L163,645L156,645L152,646L150,650L145,651L145,646L143,646L142,644L143,643L145,635L148,635L148,627L145,623L141,623L140,621L141,619L138,614L136,613L132,610L133,607L133,605L138,602L140,595L145,592L145,591L149,587L147,583L150,580L154,579L160,583L163,578L161,571L157,568L155,570L154,568L153,558L152,558L152,552L150,547L154,543L155,541L152,538L156,533L156,526L154,522L154,518L150,513L151,510L155,505L154,502L150,500L151,499L155,486L154,481L159,477L158,473L160,471L160,465Z"],[31,"Tottori Ken","M-63,294L-58,299L-57,304L-55,305L-54,309L-56,315L-53,317L-52,329L-45,333L-46,343L-41,345L-39,348L-41,354L-39,357L-39,363L-44,366L-48,370L-48,372L-50,371L-53,373L-58,371L-59,368L-63,370L-63,372L-69,375L-72,379L-78,380L-82,377L-89,381L-93,381L-93,384L-96,385L-99,380L-98,373L-99,372L-101,373L-102,371L-100,367L-102,365L-102,363L-106,362L-109,358L-113,359L-115,358L-117,359L-123,357L-125,356L-123,352L-123,348L-130,349L-134,352L-136,352L-138,357L-148,360L-147,364L-151,369L-153,369L-155,368L-159,360L-161,360L-167,355L-170,355L-175,353L-179,355L-183,351L-192,349L-195,356L-198,370L-203,372L-205,371L-207,373L-205,376L-204,383L-208,381L-217,385L-224,382L-226,383L-226,386L-223,392L-225,397L-230,397L-233,400L-235,398L-238,401L-242,399L-244,401L-243,405L-247,408L-251,404L-253,404L-254,406L-256,405L-262,406L-265,405L-268,407L-269,406L-267,391L-259,385L-261,379L-264,377L-266,379L-266,375L-249,367L-246,367L-240,365L-242,360L-241,358L-243,355L-243,349L-240,345L-238,343L-239,341L-238,337L-241,331L-246,329L-255,322L-259,312L-255,308L-248,307L-251,310L-248,314L-250,314L-248,318L-240,324L-226,327L-221,326L-217,319L-212,317L-209,314L-197,311L-193,311L-180,316L-163,318L-136,315L-132,314L-132,312L-125,313L-124,310L-122,313L-112,313L-84,307L-76,302L-76,299L-69,299L-68,296L-65,297L-63,296L-63,294Z"],[36,"Tokushima Ken","M-26,581L-26,576L-23,574L-22,578L-23,577L-26,581ZM-21,587L-27,583L-24,581L-23,582L-24,582L-23,583L-21,582L-22,578L-18,576L-21,587ZM-52,583L-46,582L-41,579L-30,580L-30,577L-28,576L-27,576L-28,583L-21,588L-18,588L-24,601L-24,608L-26,612L-24,612L-24,615L-27,614L-26,615L-27,618L-26,618L-27,619L-25,621L-27,623L-26,625L-23,626L-24,626L-24,629L-23,627L-22,628L-20,626L-21,624L-19,623L-14,633L-9,635L-7,640L-13,650L-13,649L-14,650L-16,649L-15,651L-19,651L-20,654L-17,653L-18,657L-11,655L-6,656L-5,657L-10,658L-12,660L-8,659L-5,660L-2,658L-0,659L-18,669L-18,670L-22,669L-25,672L-25,673L-26,672L-28,672L-28,674L-30,674L-29,676L-31,680L-32,680L-32,677L-33,679L-34,679L-35,683L-39,686L-52,694L-55,694L-56,696L-58,695L-59,696L-62,700L-65,702L-60,702L-64,706L-64,709L-70,710L-65,711L-71,711L-73,712L-74,715L-72,716L-73,718L-78,715L-85,717L-88,714L-93,715L-94,710L-96,708L-96,706L-99,705L-100,701L-94,697L-96,695L-96,690L-100,690L-105,688L-115,689L-113,684L-114,681L-116,676L-115,670L-119,664L-120,660L-126,662L-128,658L-132,659L-133,660L-135,666L-138,666L-139,668L-143,665L-146,665L-152,657L-157,659L-162,658L-167,659L-169,656L-175,656L-181,652L-182,649L-179,647L-179,644L-177,642L-177,640L-179,640L-176,636L-176,633L-178,631L-178,629L-179,629L-178,625L-178,623L-172,621L-170,616L-162,609L-160,609L-159,611L-156,610L-155,606L-153,605L-143,603L-141,605L-138,602L-135,602L-134,606L-130,610L-126,610L-123,607L-121,607L-117,601L-115,602L-112,600L-110,602L-105,601L-102,598L-103,594L-101,591L-96,589L-92,590L-82,588L-79,589L-76,588L-75,591L-73,589L-68,590L-67,587L-61,591L-58,591L-56,593L-53,590L-54,588L-52,586L-52,583ZM-13,654L-13,652L-12,652L-13,654ZM-16,655L-15,652L-14,654L-16,655ZM10,658L10,656L12,655L11,657L10,658Z"],[15,"Niigata Ken","M800,-308L808,-302L812,-302L815,-300L824,-299L829,-297L829,-294L827,-293L828,-282L826,-278L826,-275L827,-274L829,-276L830,-271L834,-268L840,-266L845,-268L846,-265L850,-265L855,-257L858,-255L858,-251L854,-248L852,-242L843,-238L839,-234L835,-235L834,-234L827,-237L825,-236L822,-230L824,-218L822,-217L820,-211L824,-210L823,-208L824,-206L822,-204L818,-202L817,-194L816,-194L815,-192L815,-184L812,-178L813,-173L818,-167L822,-163L827,-165L832,-157L818,-144L817,-139L812,-135L813,-131L811,-131L807,-126L800,-123L801,-121L800,-115L803,-112L804,-108L803,-102L807,-98L806,-95L802,-93L795,-95L788,-93L784,-96L780,-95L777,-94L776,-85L775,-84L769,-86L766,-84L763,-85L755,-82L746,-82L743,-77L743,-75L741,-74L743,-71L747,-69L747,-60L745,-58L746,-55L744,-48L737,-42L736,-39L741,-30L745,-33L751,-24L748,-14L748,-8L752,1L749,7L751,12L748,22L747,22L748,21L746,18L743,19L738,17L737,10L730,5L729,0L725,-2L723,6L716,13L703,15L703,22L705,33L704,33L698,32L696,34L694,41L696,45L689,46L684,49L679,48L680,53L678,59L675,59L673,63L670,62L663,59L660,64L659,64L658,64L656,58L653,56L658,50L655,47L657,44L657,40L646,34L645,30L640,28L639,13L636,6L632,6L627,4L624,6L618,6L607,11L599,26L595,26L591,28L590,31L591,33L590,37L591,40L590,42L587,42L586,39L584,37L581,38L577,37L576,39L569,42L561,41L556,45L553,50L550,51L549,49L548,50L542,46L545,43L544,39L547,35L547,33L544,32L544,30L537,29L535,30L529,27L524,29L520,27L519,29L520,30L519,32L521,37L514,47L514,49L502,58L500,55L500,50L497,46L497,37L494,32L495,25L493,22L486,20L481,14L497,10L514,2L515,3L515,1L526,-2L541,-13L545,-13L550,-16L559,-25L567,-23L578,-25L583,-27L584,-32L583,-27L584,-29L584,-28L591,-33L600,-41L614,-56L634,-67L642,-80L645,-89L646,-89L655,-101L660,-104L666,-114L671,-127L673,-139L678,-151L682,-157L687,-162L720,-184L720,-185L734,-188L747,-194L746,-195L749,-196L761,-205L770,-216L780,-231L780,-234L779,-233L783,-244L782,-245L785,-276L795,-298L799,-305L800,-308Z"],[14,"Kanagawa Ken","M730,282L735,283L736,287L738,288L742,286L744,288L745,292L750,297L755,295L759,296L765,296L775,300L785,312L784,314L786,317L789,317L788,315L789,310L788,306L787,305L787,302L790,300L789,303L790,305L793,302L786,295L784,296L783,295L785,292L791,296L791,294L794,292L796,288L812,294L819,299L821,305L825,307L825,310L835,309L840,312L841,315L838,316L834,311L836,315L834,316L834,313L831,315L833,316L831,318L831,315L829,314L830,318L828,319L827,317L829,316L827,317L828,319L824,321L825,320L823,319L824,321L822,323L820,324L820,322L816,323L814,325L815,325L814,328L816,327L817,329L819,328L818,330L821,328L820,330L821,329L822,330L821,332L823,330L823,330L820,338L817,336L814,336L813,337L816,338L812,339L814,340L813,341L814,342L816,340L817,341L816,343L818,344L817,345L818,350L812,352L814,354L814,352L818,353L816,357L815,356L814,360L815,359L818,362L819,359L820,359L822,361L820,361L823,365L830,366L833,368L830,371L828,370L830,373L827,375L829,377L823,378L818,382L819,388L822,389L821,392L820,390L818,392L810,391L811,389L809,389L812,388L810,387L813,387L811,385L811,381L808,380L810,377L812,378L813,376L809,375L807,370L804,368L804,366L803,366L803,360L800,360L799,357L798,357L796,358L790,357L788,359L788,356L781,355L763,356L749,360L733,371L731,384L733,386L732,389L735,391L730,389L725,391L713,389L713,384L706,379L704,372L704,367L709,361L711,353L708,342L709,338L703,337L694,338L695,336L697,334L696,331L698,328L707,323L713,322L716,316L723,315L727,310L727,308L730,305L729,300L731,294L729,292L730,289L728,286L730,282ZM833,321L831,319L835,317L838,317L833,321ZM827,321L831,319L832,322L827,325L825,322L827,321ZM817,325L815,324L816,323L817,323L817,325ZM824,328L820,325L824,323L824,325L822,326L825,326L825,327L824,328ZM816,328L814,327L815,326L816,328ZM821,338L822,336L824,336L821,338ZM817,360L816,359L817,357L817,360Z"]],"lon0":134.75,"lat1":37.05,"K":0.8131007610470277,"S":204.97664576288238};
+    var K=GEO.K,S=GEO.S,LON0=GEO.lon0,LAT1=GEO.lat1;
+    function P(lo,la){return [((lo-LON0)*K*S).toFixed(1),((LAT1-la)*S).toFixed(1)]}
+    var VISIT=[27,29,26,19,13,9,12],PASS=[25,21,23,22,14];
+    var PN={27:"Osaka",29:"Nara",26:"Kyoto",14:"Kanagawa",19:"Yamanashi",13:"Tokyo",9:"Tochigi",12:"Chiba",22:"Shizuoka",23:"Aichi",25:"Shiga",21:"Gifu"};
+    var PNPOS={27:[135.42,34.50],29:[135.86,34.40],26:[135.45,35.30],14:[139.38,35.42],19:[138.55,35.72],13:[139.30,35.83],9:[139.85,36.55],12:[140.25,35.50],22:[138.15,35.05],23:[137.15,34.95],25:[136.05,35.20],21:[137.0,35.7]};
+    var C=["#D61C4E","#F77E21","#D9A400","#E8577A","#1D7D9E","#C2560E","#3FA3C4","#0F5A73","#F2A33A","#9E1238"];
+    var LEGS=[
+      {d:1,t:"KIX → Kyoto, chiều nội thành",k:"Haruka 80 phút về Kyoto gửi đồ, chiều Nishiki, Gion, Kiyomizu",s:[[[135.24,34.43],[135.42,34.60],[135.50,34.73],[135.76,35.0]]]},
+      {d:2,t:"Kyoto ⇄ Arashiyama, Kinkaku-ji",k:"10 km mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.67,35.015]]],dash:1},
+      {d:3,t:"Kyoto ⇄ Nara, Fushimi Inari",k:"45 km mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.80,34.85],[135.84,34.685],[135.77,34.967],[135.76,35.0]]],dash:1},
+      {d:4,t:"Kyoto ⇄ Osaka",k:"45 km · JR 30 phút mỗi chiều · đi về trong ngày",s:[[[135.76,35.0],[135.62,34.86],[135.50,34.73],[135.50,34.665]]],dash:1},
+      {d:5,t:"Kyoto → Mishima → Kawaguchiko",k:"330 km shinkansen 2 tiếng + xe limousine 1 tiếng 15",s:[[[135.76,35.0],[136.29,35.31],[136.88,35.17],[137.73,34.70],[138.39,34.97],[138.66,35.14],[138.91,35.13],[138.93,35.30],[138.76,35.50]]]},
+      {d:6,t:"Kawaguchiko → Tokyo",k:"110 km · xe limousine 2 tiếng, thẳng tới khách sạn · tối Ginza, ga Tokyo, Shibuya",s:[[[138.76,35.50],[138.94,35.61],[139.32,35.66],[139.70,35.69]]]},
+      {d:7,t:"Tokyo nội thành",k:"Đi tàu điện trong thành phố",s:[]},
+      {d:8,t:"Tokyo ⇄ Nikko, hồ Chuzenji",k:"140 km mỗi chiều · đi về trong ngày",s:[[[139.80,35.71],[139.75,36.05],[139.60,36.75],[139.48,36.74]]],dash:1},
+      {d:9,t:"Ngày tự do ở Tokyo",k:"Tsukiji, teamLab, Akihabara, Ueno, hoặc Hakone đi về",s:[]},
+      {d:10,t:"Tokyo → Narita, bay 8:55",k:"65 km · tàu Keisei khoảng 1 tiếng đến 1 tiếng 20 phút",s:[[[139.80,35.71],[140.39,35.77]]]}
+    ];
+    var PTS=[["KIX",135.24,34.43,0,"r"],["Osaka",135.50,34.665,0,"r"],["Nara",135.84,34.685,0,"r"],["Kyoto",135.76,35.0,1,"r"],["Arashiyama",135.67,35.015,0,"l",1],["Mishima",138.91,35.13,0,"r",1],["Kawaguchiko",138.76,35.50,1,"l"],["Tokyo",139.70,35.69,1,"l"],["Nikko",139.60,36.75,0,"r"],["Hồ Chuzenji",139.48,36.74,0,"l",1],["Narita",140.39,35.77,0,"r"]];
+    var BAD={1:[135.33,34.52],2:[135.86,34.80],3:[135.63,35.08],4:[135.62,34.94],5:[137.73,34.70],6:[139.05,35.66],7:[139.62,35.60],8:[139.70,36.30],9:[139.80,35.57],10:[140.10,35.74]};
+    var svg=$("routeMap"),W=GEO.W,H=GEO.H,FULL=[0,0,W,H],VB=FULL.slice(),goal=FULL.slice(),sel=0,MINW=70;
+    var mq=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):null;
+    function reduce(){return !!(mq&&mq.matches)}
+    // Static layer (sea + prefectures, non-scaling strokes) is built once; only the overlay is redrawn on zoom
+    var base='<rect class="sea" x="-2000" y="-2000" width="'+(W+4000)+'" height="'+(H+4000)+'"/>';
+    GEO.p.forEach(function(x){var cl=VISIT.indexOf(x[0])>=0?"pref visit":PASS.indexOf(x[0])>=0?"pref pass":"pref";base+='<path class="'+cl+'" d="'+x[2]+'"/>'});
+    svg.innerHTML='<g class="base">'+base+'</g><g class="ovl"></g>';
+    var ovl=svg.lastChild,lz=-1,ls=-1,LIGHT=["#D9A400","#F2A33A","#3FA3C4"]; // leg colours too light for white badge text
+    function draw(){var z=W/VB[2];function u(n){return +(n/z).toFixed(2)}
+      svg.setAttribute("viewBox",VB.map(function(n){return n.toFixed(1)}).join(" "));
+      if(Math.abs(z-lz)<1e-6&&sel===ls)return; // pure pan: sizes unchanged, keep the overlay
+      lz=z;ls=sel;var g='';
+      Object.keys(PNPOS).forEach(function(id){var q=P(PNPOS[id][0],PNPOS[id][1]);g+='<text class="pname" style="font-size:'+u(11)+'px" x="'+q[0]+'" y="'+q[1]+'" text-anchor="middle">'+PN[id]+'</text>'});
+      var fj=P(138.73,35.36),fx=+fj[0],fy=+fj[1];g+='<path class="fuji" style="stroke-width:'+u(1.2)+'px" d="M'+(fx-u(11))+','+(fy+u(8))+'L'+fx+','+(fy-u(10))+'L'+(fx+u(11))+','+(fy+u(8))+'Z"/><text class="lbl small" style="font-size:'+u(11)+'px;stroke-width:'+u(4)+'px" x="'+fx+'" y="'+(fy+u(22))+'" text-anchor="middle">Phú Sĩ</text>';
+      LEGS.forEach(function(L){L.s.forEach(function(seg){g+='<polyline class="leg'+(L.dash?' dash':'')+(sel&&sel!==L.d?' dim':'')+'" data-d="'+L.d+'" stroke="'+C[L.d-1]+'" style="stroke-width:'+u(4)+'px'+(L.dash?';stroke-dasharray:'+u(2)+' '+u(7):'')+'" points="'+seg.map(function(c){return P(c[0],c[1]).join(",")}).join(" ")+'"/>'})});
+      PTS.forEach(function(t){var q=P(t[1],t[2]);var x=+q[0],y=+q[1];
+        g+=t[3]?'<circle class="bed" style="stroke-width:'+u(2)+'px" cx="'+x+'" cy="'+y+'" r="'+u(7)+'"/>':'<circle class="pt'+(t[5]?' small':'')+'" style="stroke-width:'+u(t[5]?1.5:2)+'px" cx="'+x+'" cy="'+y+'" r="'+u(t[5]?4:5.5)+'"/>';
+        var dx=t[4]==="r"?u(11):t[4]==="l"?-u(11):0,dy=t[4]==="b"?u(22):u(4),an=t[4]==="r"?"start":t[4]==="l"?"end":"middle";
+        g+='<text class="lbl'+(t[5]?' small':'')+'" style="font-size:'+u(t[5]?11:13)+'px;stroke-width:'+u(4)+'px" x="'+(x+dx)+'" y="'+(y+dy)+'" text-anchor="'+an+'">'+t[0]+'</text>';});
+      Object.keys(BAD).forEach(function(d){var q=P(BAD[d][0],BAD[d][1]);g+='<g class="badge'+(sel&&sel!==+d?' dim':'')+'" data-d="'+d+'"><circle style="stroke-width:'+u(2)+'px" cx="'+q[0]+'" cy="'+q[1]+'" r="'+u(10)+'" fill="'+C[d-1]+'"/><text style="font-size:'+u(11)+'px'+(LIGHT.indexOf(C[d-1])>=0?';fill:#10303C':'')+'" x="'+q[0]+'" y="'+(+q[1]+u(4))+'" text-anchor="middle">'+d+'</text></g>'});
+      ovl.innerHTML=g;}
+    // Keep the zoom between MINW and the whole map, and never let the view leave the map (15% slack)
+    function clamp(b){var w=Math.max(MINW,Math.min(W,b[2])),h=w*H/W,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,x=cx-w/2,y=cy-h/2,px=w*.15,py=h*.15;
+      if(w>=W-.01)return FULL.slice();
+      return [Math.max(-px,Math.min(W-w+px,x)),Math.max(-py,Math.min(H-h+py,y)),w,h];}
+    var anim=0;
+    function stop(){cancelAnimationFrame(anim);anim=0}
+    function setNow(b){stop();VB=clamp(b);goal=VB.slice();draw()}
+    function go(t){t=clamp(t);goal=t.slice();stop();
+      if(reduce())return setNow(t);
+      var a=VB.slice(),t0=performance.now(),D=380;
+      (function step(now){var k=Math.max(0,Math.min(1,(now-t0)/D));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(var i=0;i<4;i++)VB[i]=a[i]+(t[i]-a[i])*k;draw();anim=k<1?requestAnimationFrame(step):0})(t0);}
+    function box(cx,cy,w){w=Math.max(MINW,Math.min(W,w));var hh=w*H/W;return [cx-w/2,cy-hh/2,w,hh]}
+    function fit(coords){var xs=[],ys=[];coords.forEach(function(c){var q=P(c[0],c[1]);xs.push(+q[0]);ys.push(+q[1])});
+      var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+      var w=Math.max(x1-x0,(y1-y0)*W/H)*1.5+60;return box((x0+x1)/2,(y0+y1)/2,Math.max(w,150));}
+    function focus(d){sel=d;var L=null;LEGS.forEach(function(x){if(x.d===d)L=x});if(!d||!L)return go(FULL);
+      var cs=[];L.s.forEach(function(s){cs=cs.concat(s)});if(BAD[d])cs.push(BAD[d]);
+      if(!L.s.length)cs=[[139.70,35.69],[139.80,35.71],[139.65,35.66]].concat(BAD[d]?[BAD[d]]:[]);go(fit(cs));}
+    // Zoom by factor f keeping map point (mx,my) fixed; buttons/keys build on the animation target so fast clicks add up
+    function zoomAt(f,mx,my,now){var b=now?VB:goal,w=Math.max(MINW,Math.min(W,b[2]*f)),r=w/b[2];
+      var nb=[mx-(mx-b[0])*r,my-(my-b[1])*r,w,w*H/W];if(now)setNow(nb);else go(nb);}
+    function zoom(f){zoomAt(f,goal[0]+goal[2]/2,goal[1]+goal[3]/2)}
+    function pan(fx,fy){go([goal[0]+goal[2]*fx,goal[1]+goal[3]*fy,goal[2],goal[3]])}
+    draw();
+    $("mapZoomIn").addEventListener("click",function(){zoom(.6)});
+    $("mapZoomOut").addEventListener("click",function(){zoom(1/.6)});
+    $("mapReset").addEventListener("click",function(){setSel(0)});
+    function rect(){return svg.getBoundingClientRect()}
+    function toMap(cx,cy,r){r=r||rect();return [VB[0]+(cx-r.left)/r.width*VB[2],VB[1]+(cy-r.top)/r.height*VB[3]]}
+    // Pointer: one finger/mouse pans (5px threshold, so a tap on a badge still counts as a click), two fingers pinch
+    var ptrs={},drag=null,pinch=null,moved=false,raf=0,pend=null;
+    function ids(){return Object.keys(ptrs)}
+    function later(b){pend=b;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(pend)setNow(pend);pend=null})}
+    function startPinch(){var k=ids(),a=ptrs[k[0]],b=ptrs[k[1]];
+      pinch={d:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m:toMap((a.x+b.x)/2,(a.y+b.y)/2),v:VB.slice()};drag=null;}
+    svg.addEventListener("pointerdown",function(ev){
+      if(ev.pointerType==="mouse"&&ev.button!==0)return;
+      if(ev.pointerType=="mouse"){ptrs={};pinch=null;ev.preventDefault()} // no text-selection autoscroll while dragging
+      if(!ids().length)moved=false;
+      stop();goal=VB.slice();
+      ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};try{svg.setPointerCapture(ev.pointerId)}catch(e){}
+      if(ids().length===2){startPinch();moved=true}
+      else if(ids().length===1)drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,v:VB.slice()};
+    });
+    svg.addEventListener("pointermove",function(ev){var p=ptrs[ev.pointerId];if(!p)return;p.x=ev.clientX;p.y=ev.clientY;
+      var r=rect();if(!r.width)return;
+      if(pinch&&ids().length>=2){var k=ids(),a=ptrs[k[0]],b=ptrs[k[1]],d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y));
+        var w=Math.max(MINW,Math.min(W,pinch.v[2]*pinch.d/d)),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+        later([pinch.m[0]-(mx-r.left)/r.width*w,pinch.m[1]-(my-r.top)/r.height*w*H/W,w,w*H/W]);return;}
+      if(!drag||drag.id!==ev.pointerId)return;
+      var dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+      if(!moved){if(Math.abs(dx)+Math.abs(dy)<5)return;moved=true;svg.classList.add("grab")}
+      var s=drag.v[2]/r.width;later([drag.v[0]-dx*s,drag.v[1]-dy*s,drag.v[2],drag.v[3]]);
+    });
+    function end(ev){if(!ptrs[ev.pointerId])return;delete ptrs[ev.pointerId];var k=ids();
+      if(k.length<2)pinch=null;
+      if(k.length===1){var q=ptrs[k[0]];drag={id:+k[0],x:q.x,y:q.y,v:(pend||VB).slice()}}
+      if(!k.length){drag=null;svg.classList.remove("grab")}}
+    svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);svg.addEventListener("lostpointercapture",end);
+    // Tap a day badge or a route line on the map = pick that day (ignored right after a drag/pinch)
+    svg.addEventListener("click",function(ev){if(moved){moved=false;return}
+      // With pointer capture the click lands on the <svg>; look up what is actually under the pointer
+      var t=(ev.target===svg&&document.elementFromPoint)?document.elementFromPoint(ev.clientX,ev.clientY):ev.target,d=0;while(t&&t!==svg){if(t.getAttribute&&t.getAttribute("data-d")){d=+t.getAttribute("data-d");break}t=t.parentNode}
+      if(d)setSel(sel===d?0:d);});
+    // Wheel zooms only with Ctrl/⌘ (incl. trackpad pinch) or while the map has keyboard (Tab) focus, so page scroll is not hijacked
+    function kbFocus(){if(document.activeElement!==svg)return false;try{return svg.matches(":focus-visible")}catch(e){return true}}
+    svg.addEventListener("wheel",function(ev){var mod=ev.ctrlKey||ev.metaKey;if(!mod&&!kbFocus())return;
+      var f=Math.exp(Math.max(-1,Math.min(1,ev.deltaY*(ev.deltaMode===1?.05:.0025))));
+      if(!mod&&((f>1&&VB[2]>=W-.01)||(f<1&&VB[2]<=MINW+.01)))return;
+      ev.preventDefault();var m=toMap(ev.clientX,ev.clientY);zoomAt(f,m[0],m[1],true);},{passive:false});
+    svg.setAttribute("tabindex","0");svg.setAttribute("aria-keyshortcuts","+ - 0 ArrowUp ArrowDown ArrowLeft ArrowRight");
+    svg.addEventListener("keydown",function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey)return;var k=ev.key;
+      if(k==="+"||k==="=")zoom(.6);else if(k==="-"||k==="_")zoom(1/.6);else if(k==="0")setSel(0);
+      else if(k==="ArrowLeft")pan(-.2,0);else if(k==="ArrowRight")pan(.2,0);else if(k==="ArrowUp")pan(0,-.2);else if(k==="ArrowDown")pan(0,.2);
+      else return;ev.preventDefault();});
+    if(mq){var onMq=function(){if(reduce()&&anim)setNow(goal)};if(mq.addEventListener)mq.addEventListener("change",onMq);else if(mq.addListener)mq.addListener(onMq)}
+    $("mapLegend").innerHTML='<button type="button" data-md="0" aria-pressed="true"><b style="background:var(--ink)">∗</b><span>Cả chuyến<small>14–23/12 · khoảng 1.200 km</small></span></button>'+
+      LEGS.map(function(L){return '<button type="button" data-md="'+L.d+'" aria-pressed="false"><b style="background:'+C[L.d-1]+'">'+L.d+'</b><span>'+L.t+'<small>'+(13+L.d)+'/12 · '+L.k+'</small></span></button>'}).join("");
+    function setSel(d){document.querySelectorAll("#mapLegend button").forEach(function(x){x.setAttribute("aria-pressed",+x.dataset.md===d?"true":"false")});focus(d);}
+    var lgBox=$("mapLegend"),lgBtns=[].slice.call(lgBox.querySelectorAll("button"));
+    function lgSync(){var i=0;lgBtns.forEach(function(x,j){if(x.getAttribute("aria-pressed")==="true")i=j});$("legPrev").disabled=i===0;$("legNext").disabled=i===lgBtns.length-1;
+      var b=lgBtns[i],l=b.offsetLeft-lgBox.offsetLeft,r=l+b.offsetWidth;if(l<lgBox.scrollLeft||r>lgBox.scrollLeft+lgBox.clientWidth)lgBox.scrollLeft=l-(lgBox.clientWidth-b.offsetWidth)/2;return i}
+    lgBtns.forEach(function(b){b.addEventListener("click",function(){setSel(+b.dataset.md);lgSync()})});
+    $("legPrev").addEventListener("click",function(){var i=lgSync();if(i>0)lgBtns[i-1].click()});
+    $("legNext").addEventListener("click",function(){var i=lgSync();if(i<lgBtns.length-1)lgBtns[i+1].click()});
+    lgSync();
+  })();
+  var CR=[
+    ["Pontochō","Sergiy Galyonkin","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Pontocho_Alley_at_night,_Kyoto_(52409059926).jpg"],
+    ["Togetsukyō","DimiTalen","CC0","https://commons.wikimedia.org/wiki/File:View_of_the_Katsura_River_and_the_Arashiyama_mountains_from_Togetsukyo_Bridge,_Kyoto,_2016.jpg"],
+    ["Kasuga Taisha","Zairon","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Nara_Kasuga-taisha_Lanterns_%26_Deer_05.jpg"],
+    ["Shinsaibashi-suji","そらみみ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_Shopping_Street_20190201.jpg"],
+    ["Oshino Hakkai","MaedaAkihiko","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Oshino-Hakkai-Nakaike.jpg"],
+    ["Meiji Jingū","Zairon","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg"],
+    ["Takeshita-dori","Syced","CC0","https://commons.wikimedia.org/wiki/File:Takeshita_Street.jpg"],
+    ["Harry Potter Studio Tokyo","Jeremy Thompson","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter_-_53408131300.jpg"],
+    ["Ginza","Basile Morin","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg"],
+    ["Sannenzaka","Andrea Schaffer","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sannenzaka_street,_Kyoto_(3811257874).jpg"],
+    ["Chợ ngoài Tsukiji","Aimaimyi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-04.jpg"],["Dōtonbori","Martin Falbisoner","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg"],
+    ["Hogwarts, USJ","Csiiiyu","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan-Harry_Potter.jpg"],
+    ["Thành Osaka","alisdair","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Osaka_Castle,_Main_Tower_(2850633888).jpg"],
+    ["Tōdai-ji","Christophe95","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Deer_in_front_of_Nandaimon_at_Todaiji.jpg"],
+    ["Fushimi Inari","Luka Peternel","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fushimi-Inari-Shrine-Senbon-Torii-2018-Luka-Peternel.jpg"],
+    ["Arashiyama","Basile Morin","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg"],
+    ["Kinkaku-ji","Nacaru","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_2024.jpg"],
+    ["Tháp Yasaka","Basile Morin","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg"],
+    ["Chūreitō","Supanut Arunoprayote","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_20241022.jpg"],
+    ["Công viên Oishi","Alpsdake","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Oishi_Park.jpg"],
+    ["Shibuya","Benh LIEU SONG","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"],
+    ["Yōmeimon","Jpatokal","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Nikko_Toshogu_Yomeimon_Gate_2024.jpg"],
+    ["Hồ Chūzenji","そらみみ","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Lake_Chuzenjiko_and_snowpack_1.JPG"],
+    ["Kaminarimon","KimonBerlin","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Kaminarimon,_Sensoji_(2521999969).jpg"],
+    ["Biển Glico","Tokumeigakarinoaoshima","CC0","https://commons.wikimedia.org/wiki/File:Glico_signs_in_Dotonbori_at_night,18th_August_2014.JPG"],
+    ["Hōzenji Yokochō","Choi2451","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hozenji_Yokocho_at_night.jpg"],
+    ["Sân bay Kansai","Bjoertvedt","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Kansai_International_Airport_Terminal_1_Interior1_2014.jpg"],
+    ["Sân bay Narita","Wikimedia Commons","CC BY 2.5","https://commons.wikimedia.org/wiki/File:Narita_International_Airport,_Terminal_1.JPG"],
+    ["Kōfuku-ji","Daderot","CC0","https://commons.wikimedia.org/wiki/File:Five-storied_Pagoda_-_Kofukuji_-_Nara,_Japan_-_DSC07535.jpg"],
+    ["Nigatsu-dō","そらみみ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Way_heading_for_Nigatsudo_Hall_in_Todaiji_Temple.jpg"],
+    ["Yotsutsuji","josef knecht","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto,_Panorama,_Kyoto_Prefecture,_Japan_-_panoramio.jpg"],
+    ["Kiyomizu-dera","Martin Falbisoner","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg"],
+    ["Đền Yasaka","ccfarmer","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Paper_lanterns_Yasaka-shrine,_Kyoto_-_panoramio.jpg"],
+    ["Phú Sĩ từ shinkansen","Masgatotkaca","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Mount_Fuji_seen_from_tokaido_shinkansen_along_Fuji_river.jpg"],
+    ["Phú Sĩ hoàng hôn","Moyan Brenn","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Japan_(16230424045).jpg"],
+    ["Omoide Yokochō","Grendelkhan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Entrance_to_Omoide_Yokocho.jpg"],
+    ["Shibuya Sky","Stephen Kelly","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"],
+    ["Marunouchi","Dick Thomas Johnson","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Marunouchi_Illumination_2022_(52646781419).jpg"],
+    ["Cầu Shinkyō","BluKyubi","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shinkyo_bridge_of_Nikko_-_January_2024.jpg"],
+    ["Thác Kegon","Uraomote yamaneko","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Lake_chuzenji_and_kegon_waterfall.jpg"],
+    ["Takoyaki","heiwa4126","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Takoyaki_by_yomi955.jpg"],
+    ["551 Horai","アイス","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hourai_butaman.jpg"],
+    ["Cheesecake","Ocdp","CC0","https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg"],
+    ["Cua tuyết","さかおり","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Boiled_Echizen_crab_(snow_crab)_male_and_female.jpg"],
+    ["Chợ Kuromon","Mr.ちゅらさん","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Osaka_Kuromon_Ichiba_Market_2017-12_(1).jpg"],
+    ["Okonomiyaki","Joli Rumi","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Okonomiyaki_-a_Japanese_savory_pancake_in_Osaka,_Japan.jpg"],
+    ["Kushikatsu","Ajay Suresh","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Kushikatsu_-_Shinsekai_(28289215848).jpg"],
+    ["Nakatanidou","marufish","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Sanjodori_Nakatanido.jpg"],
+    ["Kakinoha-zushi","ZhengZhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kakinoha_(persimmon_leaf)_sushi_in_Nara.jpg"],
+    ["Kamameshi","妖精書士","CC0","https://commons.wikimedia.org/wiki/File:Gomoku_kamameshi_(Kamameshi-Haru).jpg"],
+    ["Matcha parfait","Misaochan2","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Matcha_parfait_at_dessert_parlour_in_Brisbane.jpg"],
+    ["Yudofu","ZhengZhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Yudofu_meal_set_in_Kyoto.jpg"],
+    ["Chợ Nishiki","Pitan","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Nishiki_ichiba_kyoto.jpg"],
+    ["Ramen Kyoto","Kansai explorer","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kyoto-Shinpuku.jpg"],
+    ["Yatsuhashi","Ocdp","CC0","https://commons.wikimedia.org/wiki/File:Yatsuhashi_002.jpg"],
+    ["Kaiseki","Tomo","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ikaho_dinner_01.jpg"],
+    ["Hoto","Jun","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Houtou.jpg"],
+    ["Shingen mochi","T.Tseng","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Mizu_Shingen_Mochi,_black_syrup_(27871976812).jpg"],
+    ["Monjayaki","Syohei Arai","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Monjayaki-2006-06-25.jpg"],
+    ["Motsunabe","Hykw-a4","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Motsunabe.jpg"],
+    ["Kaisendon","pxfuel","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kaisendon_001.jpg"],
+    ["Tsukemen","Andy Li","CC0","https://commons.wikimedia.org/wiki/File:Tsukemen_(Dipping_Ramen)_-_Goemon_Ramen_Bar_2023-07-16.jpg"],
+    ["Tonkatsu","Minseong Kim","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg"],
+    ["Tokyo Banana","広瀬川","Public domain","https://commons.wikimedia.org/wiki/File:Tokyo_Banana.JPG"],
+    ["Yuba","Kakidai","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tofu_skin_(Yuba).JPG"],
+    ["Age manju","Blue Lotus","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Age_manju_at_Takemura,_Kanda,_Tokyo.jpg"]];
+  $("credits").innerHTML=CR.map(function(c){return '<li>'+c[0]+': <a href="'+c[3]+'" target="_blank" rel="noopener">'+esc(c[1])+'</a>, '+c[2]+' (đã cắt khung)</li>'}).join("");
+})();
+</script>
+
+</body></html>
