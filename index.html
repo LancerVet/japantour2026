@@ -592,6 +592,43 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 .gdet .daycard .dmap{margin:4px 20px 12px}
 @media (max-width:640px){.gdet .daycard .dmap{margin-inline:16px}}
 @media (prefers-reduced-motion:reduce){#gallery .dr-btn .chev{transition:none}}
+
+/* Đã chi */
+.spent{--sp:var(--accent);background:color-mix(in srgb,var(--sp) 9%,var(--surface));border-color:color-mix(in srgb,var(--sp) 30%,var(--line));border-left:4px solid var(--sp);display:grid;gap:14px}
+.sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.sp-tot{font-size:1.5rem;font-weight:700;color:var(--sp);font-variant-numeric:tabular-nums}
+.sp-tot small{display:block;font-size:.78rem;font-weight:500;color:var(--muted)}
+.sp-cats{display:flex;flex-wrap:wrap;gap:6px}
+.sp-cats span{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sp-form{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
+.sp-form select,.sp-form input[type=text]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);max-width:100%}
+.sp-form input[type=text]{width:160px}
+.sp-form select:focus-visible,.sp-form input[type=text]:focus-visible{outline:2px solid var(--sp);outline-offset:0}
+.sp-pic{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px dashed color-mix(in srgb,var(--sp) 55%,var(--line));border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font-size:.88rem;max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-pic input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.sp-pic:focus-within{outline:2px solid var(--sp);outline-offset:1px}
+.sp-pic.has{border-style:solid;color:var(--sp);font-weight:600}
+.sp-add{font:inherit;font-weight:700;padding:7px 18px;border:0;border-radius:var(--r-sm);background:var(--sp);color:#fff;cursor:pointer}
+.sp-add:disabled{opacity:.55;cursor:wait}
+.sp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sp-list li{display:grid;grid-template-columns:56px 1fr auto auto;gap:10px;align-items:center;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm)}
+.sp-th{width:56px;height:56px;border-radius:var(--r-sm);overflow:hidden;background:var(--soft);display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--muted);font-size:1.3rem}
+.sp-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-th[disabled]{cursor:default}
+.sp-meta{min-width:0;display:grid;gap:2px}
+.sp-cat{font-weight:700;font-size:.92rem}
+.sp-cat i{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.sp-sub{font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sp-amt small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+.sp-del{font:inherit;font-size:.8rem;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:var(--r-sm);padding:4px 8px;cursor:pointer;min-width:34px}
+.sp-del.arm{background:var(--sp);border-color:var(--sp);color:#fff}
+.sp-empty{padding:14px;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line);border-radius:var(--r-sm)}
+#spDlg{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:90vh}
+#spDlg::backdrop{background:rgba(0,0,0,.75)}
+#spDlg img{display:block;max-width:min(92vw,900px);max-height:86vh;border-radius:var(--r-sm)}
+#spDlg button{position:absolute;top:8px;right:8px;font:inherit;font-size:1.2rem;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+@media (max-width:560px){.sp-list li{grid-template-columns:48px 1fr auto;gap:8px}.sp-th{width:48px;height:48px}.sp-del{grid-column:3;grid-row:1}.sp-amt{grid-column:2/4;grid-row:2;text-align:left}.sp-amt small{display:inline;margin-left:6px}.sp-form .field input,.sp-form select{width:100%}.sp-form .field{flex:1 1 40%}}
 </style>
 
 <div class="wrap">
@@ -606,6 +643,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 
 
 
+<dialog id="spDlg" aria-label="Ảnh hóa đơn"><img id="spDlgImg" alt="Ảnh hóa đơn"><button type="button" id="spDlgX" aria-label="Đóng">×</button></dialog>
 <dialog id="albDlg" aria-labelledby="albTitle">
   <div class="dlg-bar"><span class="alb-ttl"><b id="albTitle"></b><small id="albCount"></small></span>
     <div class="dlg-nav"><button type="button" id="albDay">Xem ngày này</button><button type="button" id="albClose" aria-label="Đóng">✕</button></div></div>
@@ -622,6 +660,23 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 
 <!-- BUDGET -->
 <section id="chi-tieu" class="panel" role="tabpanel">
+  <div class="card spent" id="spentCard">
+    <div class="sp-head">
+      <h3>Đã chi<span class="jp" lang="ja"> / 支出済み</span></h3>
+      <div class="sp-tot" id="spTot">0 ₫<small>chưa có khoản nào</small></div>
+    </div>
+    <div class="sp-cats" id="spCats"></div>
+    <form class="sp-form" id="spForm" autocomplete="off">
+      <label class="field"><span class="label">Hạng mục</span><select id="spCat"><option value="an">Ăn uống</option><option value="di">Di chuyển</option><option value="mua">Mua sắm</option><option value="ks">Khách sạn</option></select></label>
+      <label class="field"><span class="label">Số tiền</span><input id="spAmt" type="number" inputmode="decimal" min="0" step="any" required placeholder="0"></label>
+      <label class="field"><span class="label">Tiền tệ</span><select id="spCur"><option value="JPY">¥ Yên</option><option value="VND">₫ VND</option><option value="USD">$ USD</option></select></label>
+      <label class="field"><span class="label">Ghi chú</span><input id="spNote" type="text" maxlength="60" placeholder="Không bắt buộc"></label>
+      <label class="sp-pic" id="spPic"><input id="spImg" type="file" accept="image/*" aria-label="Ảnh hóa đơn"><span id="spPicTx">📷 Ảnh hóa đơn</span></label>
+      <button class="sp-add" id="spAdd" type="submit">Thêm</button>
+    </form>
+    <ul class="sp-list" id="spList"></ul>
+    <p class="muted small" id="spStatus"></p>
+  </div>
   <div class="card" style="display:grid;gap:20px">
     <div class="controls">
       <div class="field"><span class="label">Mức chi</span>
@@ -633,6 +688,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
       </div>
       <label class="field" for="ppl"><span class="label">Số người</span><input id="ppl" type="number" min="1" max="10" value="4"></label>
       <label class="field" for="rate"><span class="label">1 ¥ = ? ₫</span><input id="rate" type="number" min="100" max="300" step="1" value="175"></label>
+      <label class="field" for="usdRate"><span class="label">1 $ = ? ₫</span><input id="usdRate" type="number" min="15000" max="40000" step="100" value="26300"></label>
     </div>
     <div class="totals">
       <div class="total main"><div class="label">Mỗi người</div><div class="big" id="perY">–</div><div class="sub" id="perV">–</div></div>
@@ -1492,4 +1548,93 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   if(mq&&mq.addEventListener)mq.addEventListener("change",paint);
   paint();
 })();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var CAT={an:["Ăn uống","var(--c-an)"],di:["Di chuyển","var(--c-di)"],mua:["Mua sắm","var(--c-ve)"],ks:["Khách sạn","var(--c-luu)"]};
+  var SYM={JPY:"¥",VND:"₫",USD:"$"},LK="spent.v1";
+  var items=[],mode="local",col=null,assets=null,busy=false;
+  function yen(){return +$("rate").value||175}
+  function usd(){return +$("usdRate").value||26300}
+  function toVnd(it){return it.cur==="JPY"?it.amt*yen():it.cur==="USD"?it.amt*usd():it.amt}
+  function fmt(n,cur){var d=cur==="USD"?2:0;var v=(+n).toLocaleString("vi-VN",{maximumFractionDigits:d});return cur==="USD"?"$"+v:cur==="JPY"?"¥"+v:v+" ₫"}
+  function vndShort(n){return n>=1e6?(n/1e6).toLocaleString("vi-VN",{maximumFractionDigits:2})+" triệu ₫":Math.round(n).toLocaleString("vi-VN")+" ₫"}
+  function status(t){$("spStatus").textContent=t}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function srcOf(it){if(typeof it.img==="string"&&/^[0-9a-f]{32}$/.test(it.img))return "/_blob/"+it.img;if(typeof it.thumb==="string"&&it.thumb.indexOf("data:image/")===0)return it.thumb;return ""}
+  function clean(x){var c=CAT[x.cat]?x.cat:"an",cur=SYM[x.cur]?x.cur:"JPY",a=+x.amt;return {id:String(x.id||""),cat:c,cur:cur,amt:isFinite(a)&&a>0?a:0,note:typeof x.note==="string"?x.note.slice(0,60):"",ts:+x.ts||0,img:x.img||null,thumb:x.thumb||null}}
+  function render(){
+    var L=$("spList");L.textContent="";
+    var list=items.map(clean).filter(function(x){return x.amt>0}).sort(function(a,b){return b.ts-a.ts});
+    var tot=0,byCat={},byCur={};
+    list.forEach(function(it){var v=toVnd(it);tot+=v;byCat[it.cat]=(byCat[it.cat]||0)+v;byCur[it.cur]=(byCur[it.cur]||0)+it.amt});
+    var T=$("spTot");T.textContent=vndShort(tot);var sm=el("small",null,list.length?list.length+" khoản · "+Object.keys(byCur).map(function(c){return fmt(byCur[c],c)}).join(" + "):"chưa có khoản nào");T.appendChild(sm);
+    var C=$("spCats");C.textContent="";Object.keys(CAT).forEach(function(k){if(!byCat[k])return;var sp=el("span",null,CAT[k][0]+" "+vndShort(byCat[k]));sp.style.borderColor=CAT[k][1];C.appendChild(sp)});
+    if(!list.length){L.appendChild(el("li","sp-empty","Chưa có khoản chi nào. Nhập số tiền và bấm Thêm."));L.lastChild.style.display="block";return}
+    list.forEach(function(it){
+      var li=el("li"),src=srcOf(it);
+      var th=el("button","sp-th");th.type="button";
+      if(src){var im=new Image();im.alt="Hóa đơn";im.loading="lazy";im.src=src;im.onerror=function(){th.textContent="🧾";th.disabled=true};th.appendChild(im);th.setAttribute("aria-label","Xem ảnh hóa đơn");th.onclick=function(){openDlg(src)}}
+      else{th.textContent="🧾";th.disabled=true;th.setAttribute("aria-label","Không có ảnh hóa đơn")}
+      var m=el("div","sp-meta"),c=el("div","sp-cat"),dot=el("i");dot.style.background=CAT[it.cat][1];c.appendChild(dot);c.appendChild(document.createTextNode(CAT[it.cat][0]));
+      var d=new Date(it.ts),when=it.ts?("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2):"";
+      m.appendChild(c);m.appendChild(el("div","sp-sub",[when,it.note].filter(Boolean).join(" · ")));
+      var a=el("div","sp-amt",fmt(it.amt,it.cur));if(it.cur!=="VND")a.appendChild(el("small",null,"≈ "+vndShort(toVnd(it))));
+      var del=el("button","sp-del","×");del.type="button";del.setAttribute("aria-label","Xóa khoản này");var tm;
+      del.onclick=function(){if(!del.classList.contains("arm")){del.classList.add("arm");del.textContent="Xóa?";tm=setTimeout(function(){del.classList.remove("arm");del.textContent="×"},3000);return}clearTimeout(tm);remove(it)};
+      li.appendChild(th);li.appendChild(m);li.appendChild(a);li.appendChild(del);L.appendChild(li)});
+  }
+  function openDlg(src){var D=$("spDlg");$("spDlgImg").src=src;try{D.showModal()}catch(e){D.setAttribute("open","")}}
+  $("spDlgX").onclick=function(){$("spDlg").close()};
+  $("spDlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+  // local storage (website, or no shared store)
+  function loadLocal(){try{var v=JSON.parse(localStorage.getItem(LK)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+  function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(items));return true}catch(e){status("Bộ nhớ trình duyệt đã đầy, thử thêm khoản không kèm ảnh.");return false}}
+  // shrink image to JPEG blob
+  function shrink(file,max,q){return new Promise(function(ok,no){
+    function draw(img,w,h){var k=Math.min(1,max/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(function(b){b?ok(b):no(new Error("toBlob"))},"image/jpeg",q)}
+    if(window.createImageBitmap){createImageBitmap(file).then(function(b){draw(b,b.width,b.height)},fallback)}else fallback();
+    function fallback(){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){draw(im,im.naturalWidth,im.naturalHeight)};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)}
+  })}
+  function toData(b){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=no;fr.readAsDataURL(b)})}
+  $("spImg").addEventListener("change",function(){var f=this.files&&this.files[0];$("spPicTx").textContent=f?"✓ "+(f.name||"Đã chọn ảnh"):"📷 Ảnh hóa đơn";$("spPic").classList.toggle("has",!!f)});
+  $("spForm").addEventListener("submit",function(e){
+    e.preventDefault();if(busy)return;
+    var amt=parseFloat($("spAmt").value);if(!(amt>0)){$("spAmt").focus();return}
+    var rec={cat:$("spCat").value,amt:amt,cur:$("spCur").value,note:$("spNote").value.trim().slice(0,60),ts:Date.now(),img:null,thumb:null};
+    var f=$("spImg").files&&$("spImg").files[0];busy=true;$("spAdd").disabled=true;$("spAdd").textContent="Đang lưu…";
+    var p=Promise.resolve();
+    if(f){p=(mode==="db"&&assets)?shrink(f,1600,.82).then(function(b){return assets.upload(b,{type:"image/jpeg"})}).then(function(r){rec.img=r.id})
+          :shrink(f,mode==="db"?360:640,mode==="db"?.6:.72).then(toData).then(function(d){rec.thumb=d})}
+    p.catch(function(){status("Không xử lý được ảnh, đã lưu khoản chi không kèm ảnh.")}).then(function(){
+      if(mode==="db")return col.add(rec).then(function(){status("Đã lưu, cả nhóm đều thấy.")});
+      rec.id="l"+rec.ts;items.push(rec);if(!saveLocal()){items.pop();throw new Error("quota")}render();status("Đã lưu trên thiết bị này.")
+    }).then(function(){$("spForm").reset();$("spPicTx").textContent="📷 Ảnh hóa đơn";$("spPic").classList.remove("has")},function(err){if(mode==="db")status("Chưa lưu được: "+((err&&err.code)||"lỗi kết nối")+".")})
+    .then(function(){busy=false;$("spAdd").disabled=false;$("spAdd").textContent="Thêm"});
+  });
+  function remove(it){
+    if(mode==="db"){col.doc(it.id).delete().catch(function(e){status("Chưa xóa được: "+((e&&e.code)||"lỗi")+".")});if(assets&&it.img){assets.delete(it.img).catch(function(){})}return}
+    items=items.filter(function(x){return x.id!==it.id});saveLocal();render();
+  }
+  $("rate").addEventListener("input",render);$("usdRate").addEventListener("input",render);
+  try{var u=localStorage.getItem("usdRate");if(u)$("usdRate").value=u}catch(e){}
+  $("usdRate").addEventListener("change",function(){try{localStorage.setItem("usdRate",this.value)}catch(e){}});
+  items=loadLocal();render();status("Lưu trên thiết bị này.");
+  // shared store when opened as the Claude artifact
+  if(window.claude&&typeof claude.use==="function"){
+    claude.use("db").then(function(db){
+      if(!db)return;
+      col=db.collection("spent");
+      claude.use("assets").then(function(a){assets=a}).catch(function(){});
+      var t=setTimeout(function(){status("Chưa kết nối được dữ liệu chung của nhóm, dữ liệu có thể chưa mới nhất.")},10000);
+      col.onSnapshot(function(snap){
+        if(!snap.metadata.fromCache)clearTimeout(t);
+        mode="db";items=snap.docs.map(function(d){var x=d.data()||{};return Object.assign({},x,{id:d.id})});render();
+        if(!snap.metadata.fromCache)status("Đồng bộ cho cả nhóm.");
+      },function(e){clearTimeout(t);status("Không đọc được dữ liệu chung ("+((e&&e.code)||"lỗi")+"), đang dùng bộ nhớ trên thiết bị.");mode="local";items=loadLocal();render()});
+    }).catch(function(){});
+  }
+})();
+
 </script>
