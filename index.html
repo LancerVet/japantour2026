@@ -608,6 +608,10 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 @media (max-width:640px){.gdet .daycard .dmap{margin-inline:16px}}
 @media (prefers-reduced-motion:reduce){#gallery .dr-btn .chev{transition:none}}
 
+.cur-jpy{color:#D9620B}.cur-vnd{color:#B08300}.cur-usd{color:#1D6FB8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cur-jpy{color:#F78F3E}:root:not([data-theme="light"]) .cur-vnd{color:#FAC213}:root:not([data-theme="light"]) .cur-usd{color:#5FA8F0}}
+:root[data-theme="dark"] .cur-jpy{color:#F78F3E}:root[data-theme="dark"] .cur-vnd{color:#FAC213}:root[data-theme="dark"] .cur-usd{color:#5FA8F0}
+.sp-tot>.cur-c{color:inherit}
 /* PIN lock */
 #chi-tieu.locked>:not(.pin-lock){display:none!important}
 .pin-lock{display:none;max-width:360px;margin:24px auto;text-align:center;gap:14px;justify-items:center}
@@ -1692,4 +1696,19 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   document.getElementById("pinRelock").addEventListener("click",function(){try{sessionStorage.removeItem(K)}catch(e){}v="";draw();sec.classList.add("locked")});
 })();
 
+(function(){
+  var root=document.getElementById("chi-tieu");if(!root)return;
+  var RE=/(US\$\s?\d[\d.,]*|\$\s?\d[\d.,]*|¥\s?\d[\d.,]*|\d[\d.,]*k?\s?¥|(?:≈\s?)?\d[\d.,]*(?:\s?(?:triệu|nghìn|tỷ))?\s?₫(?!\/))/g;
+  function cls(t){return /₫/.test(t)?"cur-vnd":/¥/.test(t)?"cur-jpy":"cur-usd"}
+  function walk(n){
+    if(n.nodeType===1){if(/^(SCRIPT|STYLE|INPUT|SELECT|OPTION|TEXTAREA|BUTTON)$/.test(n.tagName)||n.classList.contains("cur-c")||n.classList.contains("pin-lock")||n.classList.contains("label"))return;[].slice.call(n.childNodes).forEach(walk);return}
+    if(n.nodeType!==3)return;var t=n.nodeValue;RE.lastIndex=0;if(!RE.test(t))return;RE.lastIndex=0;
+    var f=document.createDocumentFragment(),last=0,m;
+    while((m=RE.exec(t))){if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));var sp=document.createElement("span");sp.className="cur-c "+cls(m[0]);sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}
+    if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)}
+  var busy=false,q=0;
+  function run(){q=0;busy=true;walk(root);mo.takeRecords();busy=false}
+  var mo=new MutationObserver(function(){if(!busy&&!q)q=requestAnimationFrame(run)});
+  run();mo.observe(root,{childList:true,subtree:true,characterData:true});
+})();
 </script>
