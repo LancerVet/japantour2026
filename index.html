@@ -157,6 +157,12 @@ section{padding-top:24px;display:grid;gap:18px}
 .stops .tm{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
 .stops li.photo .tm{color:var(--accent)}
 .stops .cam{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.lodge{margin:0 20px 12px;padding:12px 14px;border-radius:var(--r-sm,10px);border:1px solid color-mix(in srgb,var(--c-luu) 35%,var(--line));border-left:4px solid var(--c-luu);background:color-mix(in srgb,var(--c-luu) 7%,var(--surface));display:grid;gap:5px;font-size:.86rem}
+.lg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lg-h b{font-size:.98rem}
+.lg-t{font-size:.74rem;font-weight:700;color:var(--c-luu);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+.lg-r{display:grid;grid-template-columns:84px 1fr;gap:8px}.lg-r>span:first-child{color:var(--muted)}
+.lg-r a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c-luu) 60%,transparent);text-underline-offset:2px;overflow-wrap:anywhere}
+.lg-n{color:var(--muted);font-size:.8rem}
 .cluster{margin:0 20px 16px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:.85rem}
 .alt{margin:0 20px 18px;padding:12px 14px;border-left:3px solid var(--c-ve);background:color-mix(in srgb,var(--c-ve) 10%,transparent);border-radius:0 10px 10px 0;font-size:.88rem}
 
@@ -318,7 +324,7 @@ dialog#dayDlg::backdrop{background:rgba(8,12,24,.55)}
   .ticks>div:last-child{display:none}
   .daycard .top{padding:16px 16px 10px}
   .stops{padding:0 16px 14px}
-  .cluster,.alt{margin-inline:16px}
+  .cluster,.alt,.lodge{margin-inline:16px}
 }
 @media (prefers-reduced-motion:no-preference){.cat .bar i,.day .stack i{transition:width .35s ease}}
 /* v10: rail-signage identity. Teal = the line, crimson = act/photo time, yellow = highlight */
@@ -800,7 +806,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     <tbody>
       <tr><td><b>Frame View Mt.Fuji -west-</b>, Kawaguchiko, 1 đêm 17/12</td><td><span class="urg ok">Đã đặt</span></td><td>Đã đặt qua Booking.com, US$162,78. Nhận phòng 16:00–23:30, trả phòng trước 10:00 ngày 18/12. Phòng tự phục vụ, không có bữa tối, ăn tối ngoài thị trấn.</td></tr>
       <tr><td><b>Vé Tokyo Disneyland</b>, 21/12</td><td><span class="urg now">Ngay</span></td><td>Vé 1-Day Passport theo ngày trên web/app Tokyo Disney Resort, không mua ở cổng. Sát Giáng sinh dễ hết vé, khoảng 9.400–10.900 ¥. Premier Access mua trong app ngay khi vào công viên.</td></tr>
-      <tr><td><b>Khách sạn</b> Kyoto 3 đêm (14–16/12), Tokyo 5 đêm (18–22/12)</td><td><span class="urg now">Ngay</span></td><td>Ở sát ga Kyoto để đi Fushimi Inari, Arashiyama, USJ thuận nhất. Tokyo nên ở gần ga Tokyo hoặc Shinjuku; báo trước khách sạn sẽ nhận vali takkyubin gửi từ Kyoto trước ngày nhận phòng 18/12. Sáng 14/12 tới khoảng 11:45, hỏi trước khách sạn cho gửi vali trước giờ nhận phòng.</td></tr>
+      <tr><td><b>Khách sạn</b> Kyoto 3 đêm (14–16/12) đã đặt Gion Crystal Hotel, còn Tokyo 5 đêm (18–22/12)</td><td><span class="urg now">Ngay</span></td><td>Kyoto đã đặt Gion Crystal Hotel qua Agoda (2 phòng, 6.936.354 ₫, thanh toán trước 10/12, hủy miễn phí trước 12/12). Tokyo nên ở gần ga Tokyo hoặc Shinjuku; báo trước khách sạn sẽ nhận vali takkyubin gửi từ Kyoto trước ngày nhận phòng 18/12. Sáng 14/12 tới khoảng 11:45, hỏi trước khách sạn cho gửi vali trước giờ nhận phòng.</td></tr>
       <tr><td><b>Thuê kimono</b>, 15/12, 4 người</td><td><span class="urg now">Ngay</span></td><td>Đặt online tiệm ở Gion, khung sớm nhất khoảng 7:00 (8:30 khu Gion đã đông), trả đồ khoảng 12:15 ở chính tiệm đó, gói có làm tóc. Khoảng 4.000–6.000 ¥/người, thêm áo khoác haori cho tháng 12.</td></tr>
       <tr><td><b>Vé USJ + Express Pass có giờ vào Super Nintendo World</b>, 16/12</td><td><span class="urg now">Ngay</span></td><td>Từ Kyoto tới nơi không kịp xếp hàng lấy lượt vào Nintendo, nên mua gói Express Pass kèm giờ vào Nintendo cố định (hiện còn khung 12:00–17:00, chọn khung sớm nhất). Vé 1 ngày khoảng 8.600–10.900 ¥, Express Pass khoảng 10.000–20.000 ¥, bán theo ngày, dễ hết sát lễ.</td></tr>
       <tr><td><b>Shibuya Sky</b> slot 16:00, 22/12</td><td><span class="urg now">Ngay</span></td><td>Slot quanh hoàng hôn bán hết sớm, mở bán khoảng 4 tuần trước. Vào 16:00 rồi ngồi sân thượng ở lại đến khi trời tối. Đặt online rẻ hơn mua tại quầy, khoảng 2.500 ¥/người.</td></tr>
@@ -977,13 +983,13 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
      cl:"Arashiyama nằm phía tây Kyoto, đi JR Sagano thẳng từ ga Kyoto 15 phút nên hợp buổi chiều ngày đầu. Đi một mạch theo thứ tự Tenryuji → rừng tre → cầu Togetsukyo, các điểm liền nhau nhưng đường khá dài và có dốc, mang giày êm.",
      s:[["8:30","Đáp KIX sau chuyến bay đêm. Nhập cảnh, kích hoạt eSIM, mua thẻ ICOCA và vé JR Haruka."],
         ["10:15","JR Haruka từ KIX thẳng về ga Kyoto (khoảng 80 phút, khoảng 2.200 ¥ với vé giảm giá ICOCA & Haruka)."],
-        ["11:45","Về khách sạn gần ga Kyoto, gửi vali ở lễ tân (nhận phòng chính thức thường từ 15:00)."],
-        ["12:15","Ăn trưa trong ga Kyoto (khu Porta, The Cube hoặc Kyoto Ramen Koji tầng 10)."],
-        ["13:15","JR Sagano line từ ga Kyoto đến Saga-Arashiyama (15 phút, 240 ¥), đi bộ 10 phút tới chùa Tenryuji."],
+        ["11:45","Ăn trưa trong ga Kyoto (khu Porta, The Cube hoặc Kyoto Ramen Koji tầng 10)."],
+        ["12:45","Taxi từ ga Kyoto về Gion Crystal Hotel (khoảng 15 phút, khoảng 1.500–2.000 ¥/xe), gửi vali ở lễ tân (nhận phòng từ 16:00)."],
+        ["13:15","Taxi từ Gion đi Arashiyama (khoảng 30 phút, khoảng 4.000 ¥/xe, 4 người đi taxi tiện nhất), xuống ngay chùa Tenryuji."],
         ["13:45","Chùa Tenryuji: mua vé ở cổng vào (vườn 500 ¥), dạo vườn hồ Sogenchi, ra cổng bắc là vào thẳng rừng tre."],
         ["14:45","Rừng tre Arashiyama, đi chậm hết lối đi.",1,"bamboo"],
         ["15:30","Đi bộ xuống phố chính, ra cầu Togetsukyo và bờ sông Katsura lúc hoàng hôn (mặt trời lặn khoảng 16:45).",1,"togetsu"],
-        ["17:15","JR Sagano về ga Kyoto, nhận phòng, tắm và nghỉ."],
+        ["17:15","JR Sagano về ga Kyoto rồi taxi, hoặc taxi thẳng về Gion Crystal Hotel (khoảng 30 phút), nhận phòng, tắm và nghỉ."],
         ["18:30","Ăn tối gần ga, rồi chọn thêm một hoạt động buổi tối nhẹ nhàng bên dưới nếu còn sức. Ngủ sớm vì mai thuê kimono từ 7:00."]],
      alt:"Tối tùy sức, chọn 1–2 việc, đều gần khách sạn: (1) Đài ngắm tháp Kyoto đối diện ga, mở đến 21:00, khoảng 900 ¥, nhìn toàn thành phố về đêm. (2) Cầu thang lớn trong ga Kyoto: 171 bậc chiếu đèn LED theo chủ đề Giáng sinh, lên tầng thượng Skyway và vườn trên mái xem ga từ trên cao, miễn phí. (3) Izakaya hoặc ramen ở Kyoto Ramen Koji, khu Porta dưới ga. (4) Còn khỏe thì đi tàu điện ngầm 10 phút ra Kawaramachi, dạo bờ sông Kamo và hẻm Kiyamachi, Pontocho lên đèn (tối 15/12 sẽ quay lại Pontocho ăn tối). (5) Mua đồ ăn vặt, nước, thuốc ở Bic Camera và Yodobashi sát ga."},
     {n:15,w:"T3",t:"Sáng kimono Gion, tháp Yasaka, Kiyomizu; tối Fushimi Inari",tj:"朝は着物で祇園・八坂の塔・清水寺、夕方は伏見稲荷",city:"Kyoto",stay:"Ngủ Kyoto",
@@ -1097,7 +1103,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   // Area map per day: [stop index, lat, lon, short label, area]
   var GEO={
-   14:[[0,34.4347,135.2440,"Sân bay Kansai (KIX)","KIX → Kyoto"],[2,34.9858,135.7588,"Khách sạn, ga Kyoto","KIX → Kyoto"],[5,35.0158,135.6738,"Tenryu-ji","Arashiyama"],[6,35.0170,135.6713,"Rừng tre","Arashiyama"],[7,35.0129,135.6778,"Cầu Togetsukyo","Arashiyama"]],
+   14:[[0,34.4347,135.2440,"Sân bay Kansai (KIX)","KIX → Kyoto"],[3,35.0010,135.7748,"Gion Crystal Hotel","KIX → Kyoto"],[5,35.0158,135.6738,"Tenryu-ji","Arashiyama"],[6,35.0170,135.6713,"Rừng tre","Arashiyama"],[7,35.0129,135.6778,"Cầu Togetsukyo","Arashiyama"]],
    15:[[0,35.0035,135.7765,"Tiệm thuê kimono, Gion","Higashiyama"],[1,35.0030,135.7750,"Hanamikoji, Shirakawa","Higashiyama"],[2,35.0010,135.7790,"Yasaka (tháp và đền)","Higashiyama"],[3,34.9965,135.7810,"Ninenzaka, Sannenzaka","Higashiyama"],[4,34.9949,135.7850,"Kiyomizu-dera","Higashiyama"],[5,35.0005,135.7810,"Kodai-ji, Nene-no-michi","Higashiyama"],[7,35.0050,135.7650,"Chợ Nishiki","Higashiyama"],[8,35.0045,135.7675,"Teramachi, Kawaramachi","Higashiyama"],[10,34.9671,135.7727,"Fushimi Inari","Fushimi Inari"],[12,35.0050,135.7708,"Pontocho","Higashiyama"]],
    16:[[1,34.6654,135.4323,"Cổng USJ","USJ"],[2,34.6660,135.4362,"Minion Park","USJ"],[3,34.6676,135.4335,"Jurassic Park","USJ"],[4,34.6684,135.4301,"Super Nintendo World","USJ"],[6,34.6671,135.4284,"Lâu đài Hogwarts","USJ"],[8,34.6690,135.5010,"Dotonbori, cầu Ebisu","Dotonbori"],[9,34.6678,135.5035,"Hozenji Yokocho","Dotonbori"],[10,34.6686,135.5026,"Kani Doraku","Dotonbori"]],
    17:[[1,34.9858,135.7588,"Ga Kyoto, sân ga Shinkansen","Kyoto"],[2,35.1420,138.6630,"Phú Sĩ từ cửa sổ, Shin-Fuji","Shinkansen"],[3,35.6812,139.7671,"Ga Tokyo","Tokyo"],[6,35.3074,138.9667,"Gotemba Premium Outlets","Gotemba"],[8,35.4950,138.7700,"Frame View Mt.Fuji","Kawaguchiko"]],
@@ -1169,11 +1175,21 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target;if(!t.closest)return;
     if(t.matches(".stops li[data-gi],.spot[data-gi]")){e.preventDefault();pingStop(t.closest(".daycard,.dayrow"),+t.dataset.gi)}
     else if(t.closest(".dm-pin")){e.preventDefault();var p=t.closest(".dm-pin");pingStop(p.closest(".daycard,.dayrow"),+p.dataset.i)}});
+  var LODGE={
+    gion:{n:"Gion Crystal Hotel",a:"435 Rinkachō, Higashiyama-ku, Kyoto 605-0062",tel:"+81 75-531-8181",ci:"16:00–23:00",co:"",q:"Gion Crystal Hotel 435 Rinkacho Higashiyama Kyoto",nt:"Đã đặt qua Agoda · 2 phòng · 3 đêm 14–16/12 · Keihan Gion-Shijo hoặc Higashiyama (tuyến Tozai) đi bộ khoảng 10 phút"},
+    fuji:{n:"Frame View Mt.Fuji -west-",a:"山梨県南都留郡富士河口湖町船津3563-8 (Funatsu, Fujikawaguchiko, Yamanashi 401-0301)",tel:"+81 555-72-9031",ci:"16:00–23:30",co:"trước 10:00",q:"Frame View Mt.Fuji west 3563-8 Funatsu Fujikawaguchiko",nt:"Đã đặt qua Booking.com · 1 căn · 1 đêm 17/12 · gần ga Kawaguchiko"}};
+  var LODGEDAY={14:["gion","Đêm 1/3"],15:["gion","Đêm 2/3"],16:["gion","Đêm 3/3"],17:["fuji","1 đêm"]};
+  function lodgeHTML(n){var x=LODGEDAY[n];if(!x)return "";var L=LODGE[x[0]];
+    return '<div class="lodge"><div class="lg-h"><span class="lg-ic" aria-hidden="true">🏨</span><b>'+esc(L.n)+'</b><span class="lg-t">'+x[1]+'</span></div>'+
+      '<div class="lg-r"><span>Địa chỉ</span><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.q)+'" target="_blank" rel="noopener">'+esc(L.a)+'</a></div>'+
+      '<div class="lg-r"><span>Điện thoại</span><a href="tel:'+L.tel.replace(/[^+\d]/g,"")+'">'+esc(L.tel)+'</a></div>'+
+      '<div class="lg-r"><span>Nhận / trả</span><span>Nhận phòng '+L.ci+(L.co?' · trả phòng '+L.co:'')+'</span></div>'+
+      '<div class="lg-n">'+esc(L.nt)+'</div></div>'}
   function dayHTML(d,hero){
     var stops=d.s.map(function(x,si){var g=geoOf(d.n,si);return '<li'+(x[2]?' class="photo"':'')+(g?' data-gi="'+si+'" tabindex="0" title="Xem trên bản đồ"':'')+'><span class="tm">'+x[0]+'</span><span class="sx"><span>'+(g?'<span class="gnum">'+pinNo(d.n,si)+'</span>':'')+(x[2]?'<span class="cam">Ảnh</span>':'')+esc(x[1])+'</span>'+'</span></li>'}).join("");
     var photos=d.s.filter(function(x){return x[2]}).length;
     return '<article class="daycard"'+(hero===undefined?' id="ngay-'+d.n+'"':'')+'>'+(hero?'<div class="dhero"><img src="img/'+hero+'.jpg" alt=""></div>':'')+'<div class="top"><div class="date"><b>'+d.n+'</b><span>'+d.w+' · 12</span></div><div class="ttl"><h3>'+esc(d.t)+(d.tj?'<span class="jp" lang="ja">'+esc(d.tj)+'</span>':'')+'</h3><div class="meta"><span class="pill">'+d.city+'</span><span class="pill">'+d.stay+'</span><span class="pill">'+photos+' điểm chụp</span></div></div></div>'+
-      mapHTML(d.n)+'<div class="cluster">'+esc(d.cl)+'</div><ol class="stops">'+stops+'</ol>'+(d.alt?'<div class="alt">'+esc(d.alt)+'</div>':'')+'</article>';}
+      mapHTML(d.n)+lodgeHTML(d.n)+'<div class="cluster">'+esc(d.cl)+'</div><ol class="stops">'+stops+'</ol>'+(d.alt?'<div class="alt">'+esc(d.alt)+'</div>':'')+'</article>';}
   $("itin").innerHTML=IT.map(function(d){return dayHTML(d)}).join("");initMaps($("itin"));
 
   // Overview gallery: every photo stop of the itinerary, one row per day
