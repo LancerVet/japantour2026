@@ -157,8 +157,10 @@ section{padding-top:24px;display:grid;gap:18px}
 .stops .tm{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
 .stops li.photo .tm{color:var(--accent)}
 .stops .cam{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
-.spot-hotel{outline:2px solid var(--c-luu);outline-offset:-2px}
-.spot-hotel .when{background:var(--c-luu);color:#fff}
+.spot-hotel .ph{outline:3px solid var(--c-luu);outline-offset:-3px}
+.spot.spot-hotel .when{background:#1D7D9E;color:#fff;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot-hotel .hd{color:var(--c-luu)}
+@media (max-width:520px){.spot.spot-hotel .when{max-width:calc(100% - 16px)}}
 .lodge{margin:0 20px 12px;padding:12px 14px;border-radius:var(--r-sm,10px);border:1px solid color-mix(in srgb,var(--c-luu) 35%,var(--line));border-left:4px solid var(--c-luu);background:color-mix(in srgb,var(--c-luu) 7%,var(--surface));display:grid;gap:5px;font-size:.86rem}
 .lg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lg-h b{font-size:.98rem}
 .lg-t{font-size:.74rem;font-weight:700;color:var(--c-luu);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
@@ -1209,7 +1211,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     f_monja:{c:"Tokyo",p:"Phố Monja Tsukishima",w:"17:30",t:"Hơn 70 quán monjayaki trên một con phố, tự nướng tại bàn."},
     tsukiji:{c:"Tokyo",p:"Chợ ngoài Tsukiji",w:"11:30–13:00",t:"Sạp hải sản, trứng cuộn, sò nướng. Đi sớm trước 10h."},
     ginza:{c:"Tokyo",p:"Ginza",w:"15:00–16:15",t:"Đại lộ mua sắm, Uniqlo 12 tầng, góc phố Fujiya rực đèn khi trời tối."},
-    f_tokyobanana:{c:"Tokyo",p:"Ga Tokyo, Marunouchi",w:"13:30–14:45",t:"Gransta và Tokyo Station Ichibangai: Tokyo Banana, Royce, Kit Kat vị Nhật."},
+    f_tokyobanana:{c:"Tokyo",p:"Ga Tokyo, Marunouchi",w:"10:45–11:45",t:"Gransta và Tokyo Station Ichibangai: Tokyo Banana, Royce, Kit Kat vị Nhật."},
     dotonbori:{c:"Osaka",p:"Kênh Dōtonbori",w:"18:30–19:00",t:"Biển Glico đang sửa, bị che chắn."},
     glico:{c:"Osaka",p:"Biển Glico Running Man",w:"17:00–17:30"},
     hozenji:{c:"Osaka",p:"Hẻm Hōzenji Yokochō",w:"19:00–19:30"},
@@ -1227,10 +1229,10 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     kiyomizu:{c:"Kyoto",p:"Kiyomizu-dera",w:"10:15–11:15"},
     yasaka:{c:"Kyoto",p:"Yasaka (tháp và đền), Gion",w:"8:45–9:30",t:"Góc chụp kimono kinh điển: tháp năm tầng cuối dốc Yasaka-dori, sáng sớm còn vắng."},
     sannen:{c:"Kyoto",p:"Dốc Ninenzaka, Sannenzaka",w:"9:30–10:15",t:"Bậc đá và dãy nhà gỗ, hợp chụp kimono."},
-    kyotostn:{c:"Kyoto",p:"Ga Kyoto, sân ga Tokaido Shinkansen",w:"8:45–9:00",t:"Biển ga 京都 và tàu N700 vào ga, có quầy ekiben ngay sân ga."},
+    kyotostn:{c:"Kyoto",p:"Ga Kyoto, sân ga Tokaido Shinkansen",w:"8:15–8:30",t:"Biển ga 京都 và tàu N700 vào ga, có quầy ekiben ngay sân ga."},
     mishima:{c:"Shizuoka",p:"Ga Mishima",w:"10:30",t:"Cổng bắc là nơi đón xe limousine và bến bus cao tốc Fujikyu đi Kawaguchiko."},
     fujibus:{c:"Shizuoka",p:"Bus cao tốc Fujikyu Mishima → Kawaguchiko",w:"11:00–13:30",t:"Phương án tiết kiệm: khoảng 2 tiếng, khoảng 2.500 ¥/người, đặt chỗ trước nếu chuyến cho đặt."},
-    shinkansen:{c:"Trên tàu",p:"Phú Sĩ từ shinkansen (ghế E)",w:"10:40"},
+    shinkansen:{c:"Trên tàu",p:"Phú Sĩ từ shinkansen (ghế E)",w:"10:10"},
     owaku:{c:"Hakone",p:"Ōwakudani",w:"13:00–14:00"},
     pirate:{c:"Hakone",p:"Thuyền hải tặc hồ Ashi",w:"14:30"},
     hakone:{c:"Hakone",p:"Torii đền Hakone",w:"16:00–16:30"},
@@ -1254,8 +1256,8 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   };
   var EXTRA={};
   (function(){Object.keys(LODGEDAY).forEach(function(n){var x=LODGEDAY[n],L=LODGE[x[0]],k="h_"+x[0],first=/ 1\//.test(x[1])||x[1]==="1 đêm";
-    META[k]={c:x[0]==="gion"?"Kyoto":"Phú Sĩ",p:L.n,w:"",t:L.a+" · ĐT "+L.tel+" · nhận phòng "+L.ci+(L.co?", trả phòng "+L.co:"")+". "+L.nt};
-    (EXTRA[n]=EXTRA[n]||[]).push({k:k,tm:"",hotel:first?"Nhận phòng "+L.ci:"Chỗ ngủ · "+x[1]})})})();
+    META[k]={c:x[0]==="gion"?"Kyoto":"Phú Sĩ",p:L.n,w:"",t:L.a+" · ĐT "+L.tel+(L.co?" · trả phòng "+L.co:"")};
+    (EXTRA[n]=EXTRA[n]||[]).push({k:k,tm:"",hotel:first?"Check-in "+L.ci.split("–")[0]:x[1]})})})();
   var DAYNO={14:1,15:2,16:3,17:4,18:5,19:6,20:7,21:8,22:9,23:10};
   var MUSTSPOT={14:[{k:"kix",tm:"8:30",must:"8:30"}],23:[{k:"narita",tm:"6:55",must:"6:55"}]};
   var SPOTJP={"kix": "関西国際空港", "f_nishiki": "錦市場", "kiyomizu": "清水寺", "pontocho": "先斗町", "usj": "USJ ホグワーツ城", "kyotostn": "京都駅 東海道新幹線", "h_gion": "祇園クリスタルホテル", "h_fuji": "フレームビュー富士山 西", "tokyotower": "東京タワー", "yeti": "スノータウン イエティ", "gotemba": "御殿場プレミアム・アウトレット", "mishima": "三島駅", "fujibus": "富士急 高速バス", "omoide": "新宿 思い出横丁", "benifuji": "山中湖の紅富士", "honcho": "富士吉田 本町通り", "daibutsu": "鎌倉大仏", "enoshima": "江の島", "yasaka": "八坂の塔・八坂神社", "sannen": "二寧坂・産寧坂", "bamboo": "嵐山 竹林の小径", "togetsu": "渡月橋", "kinkaku": "金閣寺", "kofukuji": "興福寺", "todaiji": "東大寺 南大門", "nigatsudo": "二月堂", "kasuga": "春日大社", "inari": "伏見稲荷大社 千本鳥居", "castle": "大阪城", "f_kuromon": "黒門市場", "shinsai": "心斎橋筋商店街", "dotonbori": "道頓堀 戎橋", "hozenji": "法善寺横丁", "shinkansen": "新幹線から富士山", "oishi": "大石公園", "chureito": "新倉山浅間公園 忠霊塔", "oshino": "忍野八海", "ginza": "銀座", "f_tokyobanana": "東京駅・丸の内", "shibuya": "渋谷スクランブル交差点", "shibuyasky": "渋谷スカイ", "disneyland": "東京ディズニーランド シンデレラ城", "hpstudio": "ワーナー ブラザース スタジオツアー東京", "meiji": "明治神宮", "takeshita": "竹下通り", "f_monja": "月島もんじゃストリート", "shinkyo": "神橋", "yomeimon": "日光東照宮 陽明門", "kegon": "華厳の滝", "chuzenji": "中禅寺湖", "kaminari": "雷門・浅草寺", "tsukiji": "築地場外市場", "narita": "成田国際空港"};
