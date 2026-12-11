@@ -140,6 +140,19 @@ section{padding-top:24px;display:grid;gap:18px}
 .wxc .vlo{fill:var(--cold);font-size:11px;font-weight:700;font-family:var(--font-body)}
 .wxc-ft{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem}
 .wxc p{margin:0}
+/* tenki.jp */
+.tk{display:grid;gap:12px;margin-bottom:18px}
+.tk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.tk-head p{margin:0;font-size:.82rem;color:var(--muted)}
+.tk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tk-a{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--tc,var(--accent));border-radius:var(--r-sm);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .1s}
+.tk-a:hover{background:var(--soft)}
+.tk-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-a b{font-size:1.05rem}
+.tk-a b span{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.tk-a small{color:var(--muted);font-size:.8rem}
+.tk-a em{white-space:nowrap;margin-top:auto;font-style:normal;font-size:.8rem;font-weight:600;color:var(--tc,var(--accent))}
+@media (max-width:760px){.tk-grid{grid-template-columns:1fr 1fr}}
 .wx-legend{display:flex;flex-wrap:wrap;gap:6px 18px}
 .lg{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .lg.hi{background:var(--warm)} .lg.lo{background:var(--cold)} .lg.vis{height:10px;background:var(--accent-soft);border:1px solid var(--line)}
@@ -805,6 +818,15 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 
 <!-- WEATHER -->
 <section id="thoi-tiet" class="panel" role="tabpanel">
+  <div class="card tk" id="tenki">
+    <div class="tk-head"><h3>Dự báo 10 ngày từ tenki.jp<span class="jp" lang="ja"> / tenki.jp 10日間天気</span></h3><p>Bấm vào từng khu vực để xem dự báo mới nhất. Biểu đồ bên dưới là số liệu trung bình nhiều năm.</p></div>
+    <div class="tk-grid">
+      <a class="tk-a" style="--tc:#D61C4E" href="https://tenki.jp/forecast/6/30/6200/27100/10days.html" target="_blank" rel="noopener"><b>Osaka<span lang="ja">大阪市</span></b><small>USJ, Dotonbori</small><em>Có mặt 16/12 ↗</em></a>
+      <a class="tk-a" style="--tc:#F77E21" href="https://tenki.jp/forecast/6/29/6110/26100/10days.html" target="_blank" rel="noopener"><b>Kyoto<span lang="ja">京都市</span></b><small>Gion, Arashiyama, Fushimi Inari</small><em>Có mặt 14–17/12 ↗</em></a>
+      <a class="tk-a" style="--tc:#1D7D9E" href="https://tenki.jp/forecast/3/22/4920/19430/10days.html" target="_blank" rel="noopener"><b>Kawaguchiko<span lang="ja">富士河口湖町</span></b><small>Phú Sĩ, Chureito, Oshino</small><em>Có mặt 17–18/12 ↗</em></a>
+      <a class="tk-a" style="--tc:#7A4BB5" href="https://tenki.jp/forecast/3/16/4410/13101/10days.html" target="_blank" rel="noopener"><b>Tokyo<span lang="ja">東京</span></b><small>Nội thành Tokyo</small><em>Có mặt 17–23/12 ↗</em></a>
+    </div>
+  </div>
   <div class="wx-legend small muted"><span><i class="lg hi"></i>Cao nhất</span><span><i class="lg lo"></i>Thấp nhất</span><span><i class="lg vis"></i>Ngày có mặt ở đó</span></div>
   <div class="wxgrid" id="wx"></div>
   <div class="callouts">
