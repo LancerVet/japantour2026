@@ -1,0 +1,25 @@
+name: tenki.jp weather
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: tenki
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: Fetch forecast
+        run: python3 scripts/tenki.py weather.json
+      - name: Commit and publish
+        run: |
+          if git diff --quiet -- weather.json; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather.json
+          git commit -m "Cập nhật dự báo tenki.jp"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages

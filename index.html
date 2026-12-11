@@ -141,18 +141,38 @@ section{padding-top:24px;display:grid;gap:18px}
 .wxc-ft{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem}
 .wxc p{margin:0}
 /* tenki.jp */
-.tk{display:grid;gap:12px;margin-bottom:18px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
 .tk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
 .tk-head p{margin:0;font-size:.82rem;color:var(--muted)}
-.tk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tk-a{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--tc,var(--accent));border-radius:var(--r-sm);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .1s}
 .tk-a:hover{background:var(--soft)}
 .tk-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tk-a b{font-size:1.05rem}
 .tk-a b span{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
 .tk-a small{color:var(--muted);font-size:.8rem}
-.tk-a em{white-space:nowrap;margin-top:auto;font-style:normal;font-size:.8rem;font-weight:600;color:var(--tc,var(--accent))}
-@media (max-width:760px){.tk-grid{grid-template-columns:1fr 1fr}}
+.tk-a em{margin-top:auto;font-style:normal;font-size:.8rem;font-weight:600;color:var(--tc,var(--accent))}
+@media (max-width:760px){.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tk-data{display:grid;gap:14px;min-width:0}
+.tk,.tk-area,.tk-cells,.tk-c{min-width:0}
+.tk-data:empty{display:none}
+.tk-area{display:grid;gap:6px}
+.tk-area h4{margin:0;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.tk-area h4 i{width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.tk-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.tk-c{display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:var(--r-sm);background:var(--surface);text-align:center;font-variant-numeric:tabular-nums}
+.tk-c .dt{font-size:.78rem;font-weight:700}
+.tk-c .dt span{font-weight:500;color:var(--muted)}
+.tk-c .ic{font-size:1.5rem;line-height:1.2}
+.tk-c .tx{overflow-wrap:anywhere;font-size:.72rem;color:var(--muted);line-height:1.25;min-height:2.5em}
+.tk-c .tp{font-size:.85rem;font-weight:700}
+.tk-c .tp .h{color:#D61C4E}.tk-c .tp .l{color:#1D7D9E}
+.tk-c .pp{font-size:.74rem;color:var(--muted)}
+.tk-c.na{opacity:.55}
+.tk-src{margin:0;font-size:.76rem;color:var(--muted)}
+.tk-src:empty{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tk-c .tp .h{color:#FF6F8E}:root:not([data-theme="light"]) .tk-c .tp .l{color:#5FC4E6}}
+:root[data-theme="dark"] .tk-c .tp .h{color:#FF6F8E}:root[data-theme="dark"] .tk-c .tp .l{color:#5FC4E6}
 .wx-legend{display:flex;flex-wrap:wrap;gap:6px 18px}
 .lg{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .lg.hi{background:var(--warm)} .lg.lo{background:var(--cold)} .lg.vis{height:10px;background:var(--accent-soft);border:1px solid var(--line)}
@@ -469,7 +489,7 @@ section,.map-block{scroll-margin-top:64px}
   .sign-band .clock{gap:2px 8px}
   .sign-band .clock b{font-size:.95rem}
   .themebtn .tl{display:none}
-  .line{grid-template-columns:repeat(9,minmax(76px,1fr));scrollbar-width:none}
+  .line{grid-template-columns:repeat(9,minmax(68px,1fr));scrollbar-width:none}
   .line::-webkit-scrollbar{display:none}
   .line li{font-size:.78rem}
   .facts{justify-content:flex-start;gap:4px 16px}
@@ -819,13 +839,15 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 <!-- WEATHER -->
 <section id="thoi-tiet" class="panel" role="tabpanel">
   <div class="card tk" id="tenki">
-    <div class="tk-head"><h3>Dự báo 10 ngày từ tenki.jp<span class="jp" lang="ja"> / tenki.jp 10日間天気</span></h3><p>Bấm vào từng khu vực để xem dự báo mới nhất. Biểu đồ bên dưới là số liệu trung bình nhiều năm.</p></div>
+    <div class="tk-head"><h3>Dự báo 10 ngày từ tenki.jp<span class="jp" lang="ja"> / tenki.jp 10日間天気</span></h3><p>Tự cập nhật 3 tiếng một lần. Bấm vào khu vực để mở trang tenki.jp. Biểu đồ bên dưới là trung bình nhiều năm.</p></div>
     <div class="tk-grid">
       <a class="tk-a" style="--tc:#D61C4E" href="https://tenki.jp/forecast/6/30/6200/27100/10days.html" target="_blank" rel="noopener"><b>Osaka<span lang="ja">大阪市</span></b><small>USJ, Dotonbori</small><em>Có mặt 16/12 ↗</em></a>
       <a class="tk-a" style="--tc:#F77E21" href="https://tenki.jp/forecast/6/29/6110/26100/10days.html" target="_blank" rel="noopener"><b>Kyoto<span lang="ja">京都市</span></b><small>Gion, Arashiyama, Fushimi Inari</small><em>Có mặt 14–17/12 ↗</em></a>
       <a class="tk-a" style="--tc:#1D7D9E" href="https://tenki.jp/forecast/3/22/4920/19430/10days.html" target="_blank" rel="noopener"><b>Kawaguchiko<span lang="ja">富士河口湖町</span></b><small>Phú Sĩ, Chureito, Oshino</small><em>Có mặt 17–18/12 ↗</em></a>
       <a class="tk-a" style="--tc:#7A4BB5" href="https://tenki.jp/forecast/3/16/4410/13101/10days.html" target="_blank" rel="noopener"><b>Tokyo<span lang="ja">東京</span></b><small>Nội thành Tokyo</small><em>Có mặt 17–23/12 ↗</em></a>
     </div>
+    <div class="tk-data" id="tkData"></div>
+    <p class="tk-src" id="tkSrc"></p>
   </div>
   <div class="wx-legend small muted"><span><i class="lg hi"></i>Cao nhất</span><span><i class="lg lo"></i>Thấp nhất</span><span><i class="lg vis"></i>Ngày có mặt ở đó</span></div>
   <div class="wxgrid" id="wx"></div>
@@ -1796,5 +1818,46 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
   });
   $("rate").addEventListener("input",calc);
   chips();calc();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById("tkData");if(!box)return;
+  var VIS={osaka:[16],kyoto:[14,15,16,17],kawaguchiko:[17,18],tokyo:[17,18,19,20,21,22,23]};
+  var COL={osaka:"#D61C4E",kyoto:"#F77E21",kawaguchiko:"#1D7D9E",tokyo:"#7A4BB5"};
+  var WD={"日":"CN","月":"T2","火":"T3","水":"T4","木":"T5","金":"T6","土":"T7"};
+  var W={"晴":"nắng","曇":"mây","雨":"mưa","雪":"tuyết","雷":"giông","霧":"sương mù"};
+  var IC={"晴":"☀️","曇":"☁️","雨":"🌧️","雪":"❄️","雷":"⛈️","霧":"🌫️"};
+  function vn(t){
+    var out="",i=0,m;
+    while(i<t.length){
+      if(t.substr(i,2)==="のち"){out+=" rồi ";i+=2}
+      else if(t.substr(i,2)==="時々"){out+=", có lúc ";i+=2}
+      else if(t.substr(i,2)==="一時"){out+=", thoáng ";i+=2}
+      else if(W[t[i]]){out+=W[t[i]];i++}
+      else{out+=t[i];i++}
+    }
+    out=out.trim();return out.charAt(0).toUpperCase()+out.slice(1);
+  }
+  function icon(t){var a=IC[t[0]]||"🌡️";var m=t.match(/(のち|時々|一時)(.)/);return m&&IC[m[2]]&&m[2]!==t[0]?a+'<small style="font-size:.9rem">'+IC[m[2]]+'</small>':a}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(r){
+    var h="";
+    r.areas.forEach(function(a){
+      var by={};a.days.forEach(function(d){by[+d.d.slice(8,10)+"/"+(+d.d.slice(5,7))]=d});
+      h+='<div class="tk-area" style="--tc:'+(COL[a.k]||"var(--accent)")+'"><h4><i></i>'+esc(a.name)+' <span class="jp" lang="ja">'+esc(a.jp)+'</span></h4><div class="tk-cells">';
+      (VIS[a.k]||[]).forEach(function(n){
+        var d=by[n+"/12"];
+        if(!d){h+='<div class="tk-c na"><div class="dt">'+n+'/12</div><div class="ic">·</div><div class="tx">Chưa có dự báo</div></div>';return}
+        h+='<div class="tk-c" title="'+esc(d.t)+'"><div class="dt">'+n+'/12 <span>'+(WD[d.w]||"")+'</span></div><div class="ic" aria-hidden="true">'+icon(d.t)+'</div><div class="tx">'+esc(vn(d.t))+'</div><div class="tp"><span class="h">'+(d.hi==null?"–":d.hi+"°")+'</span> / <span class="l">'+(d.lo==null?"–":d.lo+"°")+'</span></div><div class="pp">☔ '+(d.pp==null?"–":d.pp+"%")+'</div></div>';
+      });
+      h+='</div></div>';
+    });
+    box.innerHTML=h;
+    var f=r.fetched||"",t=f.slice(11,16)+" ngày "+(+f.slice(8,10))+"/"+(+f.slice(5,7));
+    document.getElementById("tkSrc").textContent="Nguồn: tenki.jp (Hiệp hội Khí tượng Nhật Bản). Cập nhật lúc "+t+" giờ Nhật (bản tin phát hành "+(r.areas[0].issued||"")+"). Ngày đoàn có mặt ở từng nơi.";
+  }
+  function load(u){return fetch(u,{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()})}
+  load("weather.json?t="+Date.now()).catch(function(){return load("https://japan.lancermedia.vn/weather.json?t="+Date.now())}).then(render).catch(function(){});
 })();
 </script>
