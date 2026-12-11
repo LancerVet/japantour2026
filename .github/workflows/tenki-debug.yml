@@ -1,0 +1,18 @@
+name: tenki-debug
+on: { push: { branches: [tenki-debug] } }
+permissions: { contents: write }
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dump
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for u in forecast/6/30/6200/27100/10days.html forecast/6/29/6110/26100/10days.html forecast/3/16/4410/13101/10days.html forecast/3/22/4920/19430/10days.html forecast/3/22/; do
+            f=dump/$(echo $u | tr '/' '_').html
+            curl -sL -A "$UA" -o "$f" -w "%{http_code} $u\n" "https://tenki.jp/$u" >> dump/status.txt
+          done
+          cat dump/status.txt
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add dump; git commit -m dump; git push origin HEAD:tenki-debug
