@@ -114,7 +114,7 @@ section{padding-top:24px;display:grid;gap:18px}
 .wx-row .snow .pill{white-space:normal}
 .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
 .pill.hi{background:color-mix(in srgb,var(--cold) 18%,transparent);color:var(--cold)}
-.wxc-hd .pill{white-space:normal;text-align:right;max-width:55%}
+.wxc-hd .pill{white-space:nowrap;flex:none}
 .pill.mid{background:color-mix(in srgb,var(--c-ve) 20%,transparent);color:var(--ink)}
 .ticks{display:grid;grid-template-columns:230px 1fr 150px;gap:14px;font-size:.72rem;color:var(--muted)}
 .ticks .tk{position:relative;height:14px}
@@ -1089,7 +1089,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     {k:"kamakura",p:"Kamakura",j:"鎌倉",s:"Kamakura, đảo Enoshima",lo:3.5,hi:12.5,v:[20],sun:"6:44 – 16:31",snow:["Gần như không","lo"],n:"Gió biển ở Enoshima lạnh hơn số đo 2–3°C, mang áo gió."},
     {k:"narita",p:"Narita",j:"成田",s:"Sân bay",lo:0.2,hi:10.8,v:[23],sun:"6:48 – 16:32",snow:["Gần như không","lo"],n:"Ngoại ô nên sáng tối lạnh hơn Tokyo."}
   ];
-  var YMIN=-10,YMAX=14,VW=520,VH=210,PL=34,PR=10,PT=14,PB=30;
+  var YMIN=-10,YMAX=20,VW=520,VH=210,PL=34,PR=10,PT=14,PB=30;
   function X(i){return PL+(VW-PL-PR)*(i/(DATES.length-1))}
   function Y(t){return PT+(VH-PT-PB)*(1-(t-YMIN)/(YMAX-YMIN))}
   function chart(L,F){
@@ -1097,7 +1097,7 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     var colw=(VW-PL-PR)/(DATES.length-1);
     var g='';
     L.v.forEach(function(d){var i=DATES.indexOf(d);if(i<0)return;g+='<rect class="vis" x="'+(X(i)-colw/2)+'" y="'+PT+'" width="'+colw+'" height="'+(VH-PT-PB)+'"/>'});
-    [-10,-5,0,5,10].forEach(function(t){g+='<line class="'+(t===0?'zero':'grid')+'" x1="'+PL+'" x2="'+(VW-PR)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text class="ax" x="'+(PL-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'°</text>'});
+    [-10,-5,0,5,10,15,20].forEach(function(t){g+='<line class="'+(t===0?'zero':'grid')+'" x1="'+PL+'" x2="'+(VW-PR)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text class="ax" x="'+(PL-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'°</text>'});
     DATES.forEach(function(d,i){g+='<text class="ax'+(L.v.indexOf(d)>=0?' axv':'')+'" x="'+X(i)+'" y="'+(VH-10)+'" text-anchor="middle">'+d+'</text>'});
     var band='M'+hi.map(function(t,i){return X(i)+','+Y(t)}).join('L')+'L'+lo.map(function(t,i){return X(i)+','+Y(t)}).reverse().join('L')+'Z';
     g+='<path class="band" d="'+band+'"/>';
@@ -1112,15 +1112,15 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
     if(!F)return '<span class="pill '+L.snow[1]+'">Tuyết: '+L.snow[0]+'</span>';
     var cm=0,known=0,flake=[];
     L.v.forEach(function(d){var f=F[d];if(!f)return;if(f.sn!=null){known++;cm+=f.sn}if(f.sn>0||/雪/.test(f.t||""))flake.push(d)});
-    if(cm>0)return '<span class="pill hi">❄ Dự báo tuyết '+cm+' cm ('+flake.map(function(d){return d+'/12'}).join(', ')+')</span>';
-    if(flake.length)return '<span class="pill mid">❄ Có thể có tuyết '+flake.map(function(d){return d+'/12'}).join(', ')+'</span>';
-    return '<span class="pill lo">Dự báo: không tuyết'+(known<L.v.length?' (chưa đủ ngày)':'')+'</span>';
+    if(cm>0)return '<span class="pill hi">❄ Tuyết: '+cm+' cm</span>';
+    if(flake.length)return '<span class="pill mid">❄ Có thể có tuyết</span>';
+    return '<span class="pill lo">❄ Tuyết: 0 cm'+(known<L.v.length?'*':'')+'</span>';
   }
   function wxRender(W){
     var M={};(W&&W.areas||[]).forEach(function(a){var m={};a.days.forEach(function(d){if(+d.d.slice(5,7)===12)m[+d.d.slice(8,10)]=d});M[a.k]=m});
     $("wx").innerHTML=LOC.map(function(L){var F=M[L.k];
     return '<article class="wxc"><div class="wxc-hd"><div><h3>'+L.p+(L.j?'<span class="jp" lang="ja"> / '+L.j+'</span>':'')+'</h3><span class="muted small">'+L.s+'</span></div>'+snowPill(L,F)+'</div>'+chart(L,F)+
-      '<div class="wxc-ft"><span><b>Ở đây:</b> '+L.v.map(function(d){return d+'/12'}).join(', ')+'</span><span><b>Mặt trời:</b> '+L.sun+'</span></div><p class="small muted">'+L.n+'</p><p class="wxc-src">'+(F?'Nhiệt độ theo dự báo tenki.jp'+(DATES.some(function(d){return !F[d]})?', ngày chưa có dự báo dùng số trung bình':''):'Số trung bình nhiều năm')+'</p></article>';}).join("");
+      '<div class="wxc-ft"><span><b>Ở đây:</b> '+L.v.map(function(d){return d+'/12'}).join(', ')+'</span><span><b>Mặt trời:</b> '+L.sun+'</span>'+(F?'<span><b>Tuyết thường lệ:</b> '+L.snow[0]+'</span>':'')+'</div><p class="small muted">'+L.n+'</p><p class="wxc-src">'+(F?'Nhiệt độ theo dự báo tenki.jp'+(DATES.some(function(d){return !F[d]})?', ngày chưa có dự báo dùng số trung bình':'')+(L.v.some(function(d){return F[d]&&F[d].sn==null})?'. *Dự báo tuyết chưa có cho những ngày cuối':''):'Số trung bình nhiều năm')+'</p></article>';}).join("");
   }
   window.wxRender=wxRender;wxRender(window.WX_DATA||null);
 
