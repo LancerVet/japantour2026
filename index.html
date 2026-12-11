@@ -180,6 +180,10 @@ section{padding-top:24px;display:grid;gap:18px}
 .tk-src:empty{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tk-c .tp .h{color:#FF6F8E}:root:not([data-theme="light"]) .tk-c .tp .l{color:#5FC4E6}}
 :root[data-theme="dark"] .tk-c .tp .h{color:#FF6F8E}:root[data-theme="dark"] .tk-c .tp .l{color:#5FC4E6}
+/* Kéo thả hàng thẻ bằng chuột */
+@media (pointer:fine){#tkData,#wx,#mapLegend,.dp-chips{cursor:grab}}
+.drag-on{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.drag-on *{pointer-events:none}
 .wx-legend{display:flex;flex-wrap:wrap;gap:6px 18px}
 .lg{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .lg.hi{background:var(--warm)} .lg.lo{background:var(--cold)} .lg.vis{height:10px;background:var(--accent-soft);border:1px solid var(--line)}
@@ -1993,5 +1997,38 @@ pinLock({sec:"chi-tieu",lock:"pinLock",row:"pinRow",err:"pinErr",pad:"pinPad",re
     n.textContent="Tỷ giá 1 ¥ = "+el.value.replace(".",",")+" ₫ tự cập nhật mỗi ngày, ngày "+(+d.slice(8,10))+"/"+(+d.slice(5,7))+"/"+d.slice(0,4)+" (nguồn: "+(r.source||"currency-api")+"). Sửa ô tỷ giá để tính theo giá đổi thực tế.";
     n.hidden=false;
   }).catch(function(){});
+})();
+</script>
+<script>
+// Mouse drag-to-scroll with inertia for horizontal card rows (touch keeps native momentum).
+(function(){
+  var SEL="#tkData,#wx,#mapLegend,.dp-chips",el=null,x0=0,s0=0,moved=false,samples=[],raf=0,saved=null;
+  function restore(t){if(saved&&t){t.style.scrollSnapType=saved[0];t.style.scrollBehavior=saved[1]}saved=null}
+  function stopAnim(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse"||e.button!==0)return;
+    var t=e.target.closest(SEL);if(!t||t.scrollWidth<=t.clientWidth+1||e.target.closest("input,select,textarea"))return;
+    stopAnim();if(saved)restore(el);
+    el=t;x0=e.clientX;s0=t.scrollLeft;moved=false;samples=[[performance.now(),e.clientX]];
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!el)return;var dx=e.clientX-x0;
+    if(!moved){if(Math.abs(dx)<5)return;moved=true;saved=[el.style.scrollSnapType,el.style.scrollBehavior];el.style.scrollSnapType="none";el.style.scrollBehavior="auto";el.classList.add("drag-on")}
+    el.scrollLeft=s0-dx;var n=performance.now();samples.push([n,e.clientX]);while(samples.length>2&&n-samples[0][0]>100)samples.shift();
+    e.preventDefault();
+  },{passive:false});
+  window.addEventListener("pointerup",function(e){
+    if(!el)return;var t=el;el=null;
+    if(!moved)return;
+    t.classList.remove("drag-on");
+    var k=function(ev){ev.stopPropagation();ev.preventDefault();window.removeEventListener("click",k,true)};
+    window.addEventListener("click",k,true);setTimeout(function(){window.removeEventListener("click",k,true)},60);
+    var a=samples[0],b=samples[samples.length-1],dt=b[0]-a[0],v=dt>0?(b[1]-a[1])/dt:0,last=performance.now();
+    if(performance.now()-b[0]>80)v=0;
+    function step(n){var d=n-last;last=n;var before=t.scrollLeft;t.scrollLeft-=v*d;v*=Math.pow(0.94,d/16);
+      if(Math.abs(v)<0.02||t.scrollLeft===before){raf=0;restore(t);return}raf=requestAnimationFrame(step)}
+    if(Math.abs(v)>0.05)raf=requestAnimationFrame(step);else restore(t);
+  });
+  document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest(SEL))e.preventDefault()});
 })();
 </script>
