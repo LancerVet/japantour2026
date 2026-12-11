@@ -692,6 +692,9 @@ dialog#albDlg::backdrop{background:rgba(8,20,26,.72)}
 .gt-card h3{margin:0}
 .gt-sub{margin:0;font-size:.84rem;color:var(--muted)}
 .gt-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.gt-img{display:grid;gap:4px;text-decoration:none;color:var(--muted);font-size:.78rem}
+.gt-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--soft)}
+#gt_vjw .gt-img img{object-fit:contain;aspect-ratio:1;background:#fff}
 .gt-empty{grid-column:1/-1;display:grid;place-items:center;min-height:120px;border:2px dashed var(--line);border-radius:var(--r-sm);color:var(--muted);font-size:.85rem}
 .gt-vjw{justify-self:start;display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem}
 .gt-vjw:hover{background:var(--soft)}
@@ -1803,10 +1806,11 @@ function pinLock(o){
   function draw(){cells.forEach(function(c,i){c.classList.toggle("on",i<v.length);c.classList.toggle("cur",i===v.length)});row.setAttribute("aria-label","Đã nhập "+v.length+" trên 4 số")}
   function open(){sec.classList.remove("locked")}
   function check(){busy=true;
-    hash("jt26:"+v).then(function(h){
-      if(h===H){try{sessionStorage.setItem(K,H)}catch(e){}err.textContent="";setTimeout(function(){v="";draw();busy=false;open()},150)}
+    (o.verify?o.verify(v):hash("jt26:"+v).then(function(h){return h===H})).then(function(ok){
+      if(ok&&o.verify){err.textContent="";v="";draw();busy=false;open()}
+      else if(ok){try{sessionStorage.setItem(K,H)}catch(e){}err.textContent="";setTimeout(function(){v="";draw();busy=false;open()},150)}
       else{err.textContent="Sai mã PIN, thử lại.";lock.classList.remove("shake");void lock.offsetWidth;lock.classList.add("shake");setTimeout(function(){v="";draw();busy=false},350)}
-    },function(){busy=false;err.textContent="Trình duyệt không hỗ trợ kiểm tra mã PIN."})}
+    },function(){busy=false;v="";draw();err.textContent=o.verify?"Không tải được dữ liệu giấy tờ, thử lại.":"Trình duyệt không hỗ trợ kiểm tra mã PIN."})}
   function press(k){if(busy)return;
     if(k==="del"){v=v.slice(0,-1)}else if(/^\d$/.test(k)&&v.length<4){v+=k;err.textContent=""}
     draw();if(v.length===4)check()}
@@ -1815,12 +1819,44 @@ function pinLock(o){
     if(!sec.classList.contains("locked")||!sec.offsetParent||e.ctrlKey||e.metaKey||e.altKey)return;
     var k=/^\d$/.test(e.key)?e.key:(e.key==="Backspace"?"del":null);if(!k)return;e.preventDefault();press(k);
     var b=document.querySelector('#'+o.pad+' button[data-k="'+k+'"]');if(b){b.classList.add("hit");setTimeout(function(){b.classList.remove("hit")},120)}});
-  try{if(sessionStorage.getItem(K)===H)open()}catch(e){}
+  if(!o.verify){try{if(sessionStorage.getItem(K)===H)open()}catch(e){}}
   draw();
-  document.getElementById(o.relock).addEventListener("click",function(){try{sessionStorage.removeItem(K)}catch(e){}v="";draw();sec.classList.add("locked")});
+  document.getElementById(o.relock).addEventListener("click",function(){try{sessionStorage.removeItem(K)}catch(e){}v="";draw();sec.classList.add("locked");if(o.onLock)o.onLock()});
 }
 pinLock({sec:"chi-tieu",lock:"pinLock",row:"pinRow",err:"pinErr",pad:"pinPad",relock:"pinRelock",key:"chiTieuOK"});
-pinLock({sec:"giay-to",lock:"gtLock",row:"gtRow",err:"gtErr",pad:"gtPad",relock:"gtRelock",key:"giayToOK"});
+// Giấy tờ: no PIN hash in the page. The PIN is the key that decrypts docs.enc (AES-256-GCM, PBKDF2-SHA256).
+(function(){
+  var DOCS=["passport","visa","vjw","ve"],urls=[];
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function decrypt(pin){
+    if(!(window.crypto&&crypto.subtle))return Promise.reject();
+    return fetch("docs.enc?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(e){
+      return crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]).then(function(k){
+        return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.salt),iterations:e.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])
+      }).then(function(key){
+        return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},key,b64(e.ct)).then(function(pt){render(JSON.parse(new TextDecoder().decode(pt)));return true},function(){return false})
+      })
+    })
+  }
+  function clear(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];DOCS.forEach(function(k){var b=document.getElementById("gt_"+k);if(b)b.innerHTML='<div class="gt-empty">Đã khoá</div>'})}
+  function render(d){
+    clear();
+    DOCS.forEach(function(k){
+      var box=document.getElementById("gt_"+k),it=(d.items&&d.items[k])||[];
+      if(!it.length){box.innerHTML='<div class="gt-empty">Chưa có '+(k==="vjw"?"mã QR":"ảnh")+'</div>';return}
+      box.innerHTML="";
+      it.forEach(function(x){
+        var u=URL.createObjectURL(new Blob([b64(x.data)],{type:x.mime||"image/jpeg"}));urls.push(u);
+        var a=document.createElement("a");a.className="gt-img";a.href=u;a.target="_blank";a.rel="noopener";
+        var im=document.createElement("img");im.src=u;im.alt=x.name||k;im.loading="lazy";
+        var c=document.createElement("span");c.textContent=x.name||"";
+        a.appendChild(im);a.appendChild(c);box.appendChild(a);
+      });
+    });
+    var l=document.querySelector("#giay-to .gt-vjw");if(l&&d.vjwLink&&/^https:\/\//.test(d.vjwLink))l.href=d.vjwLink;
+  }
+  pinLock({sec:"giay-to",lock:"gtLock",row:"gtRow",err:"gtErr",pad:"gtPad",relock:"gtRelock",key:"giayToOK",verify:decrypt,onLock:clear});
+})();
 
 (function(){
   var root=document.getElementById("chi-tieu");if(!root)return;
