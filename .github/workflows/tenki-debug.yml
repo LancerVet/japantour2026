@@ -9,7 +9,7 @@ jobs:
       - run: |
           mkdir -p dump
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          for u in forecast/6/30/6200/27100/10days.html forecast/6/29/6110/26100/10days.html forecast/3/16/4410/13101/10days.html forecast/3/22/4920/19430/10days.html forecast/3/22/; do
+          for u in forecast/6/ forecast/3/15/ forecast/6/31/ ; do
             f=dump/$(echo $u | tr '/' '_').html
             curl -sL -A "$UA" -o "$f" -w "%{http_code} $u\n" "https://tenki.jp/$u" >> dump/status.txt
           done
