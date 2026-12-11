@@ -156,13 +156,15 @@ section{padding-top:24px;display:grid;gap:18px}
 .tk-a small{color:var(--muted);font-size:.8rem}
 .tk-a em{margin-top:auto;font-style:normal;font-size:.8rem;font-weight:600;color:var(--tc,var(--accent))}
 @media (max-width:760px){.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tk-data{display:grid;gap:14px;min-width:0}
+.tk-data{display:flex;gap:20px;min-width:0;overflow-x:auto;padding-bottom:8px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tk-data>.tk-area{flex:none}
 .tk,.tk-area,.tk-cells,.tk-c{min-width:0}
 .tk-data:empty{display:none}
 .tk-area{display:grid;gap:6px}
 .tk-area h4{margin:0;font-size:.92rem;display:flex;align-items:center;gap:8px}
 .tk-area h4 i{width:10px;height:10px;border-radius:50%;background:var(--tc)}
-.tk-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.tk-cells{display:flex;gap:6px}
+.tk-cells>.tk-c{flex:0 0 82px}
 .tk-c{display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:var(--r-sm);background:var(--surface);text-align:center;font-variant-numeric:tabular-nums}
 .tk-c .dt{font-size:.78rem;font-weight:700}
 .tk-c .dt span{font-weight:500;color:var(--muted)}
@@ -172,6 +174,7 @@ section{padding-top:24px;display:grid;gap:18px}
 .tk-c .tp .h{color:#D61C4E}.tk-c .tp .l{color:#1D7D9E}
 .tk-c .pp{font-size:.74rem;color:var(--muted)}
 .tk-c.na{opacity:.55}
+.tk-c.now{box-shadow:0 0 0 2px var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--surface))}
 .tk-c .sn{color:#1D7D9E;font-weight:700}
 .tk-src{margin:0;font-size:.76rem;color:var(--muted)}
 .tk-src:empty{display:none}
@@ -1950,15 +1953,30 @@ pinLock({sec:"chi-tieu",lock:"pinLock",row:"pinRow",err:"pinErr",pad:"pinPad",re
       (VIS[a.k]||[]).forEach(function(n){
         var d=by[n+"/12"];
         if(!d){h+='<div class="tk-c na"><div class="dt">'+n+'/12</div><div class="ic">·</div><div class="tx">Chưa có dự báo</div></div>';return}
-        h+='<div class="tk-c" title="'+esc(d.t)+'"><div class="dt">'+n+'/12 <span>'+(WD[d.w]||"")+'</span></div><div class="ic" aria-hidden="true">'+icon(d.t)+'</div><div class="tx">'+esc(vn(d.t))+'</div><div class="tp"><span class="h">'+(d.hi==null?"–":d.hi+"°")+'</span> / <span class="l">'+(d.lo==null?"–":d.lo+"°")+'</span></div><div class="pp">☔ '+(d.pp==null?"–":d.pp+"%")+'</div>'+(d.sn>0?'<div class="pp sn">❄ '+d.sn+' cm</div>':'')+'</div>';
+        h+='<div class="tk-c" data-day="'+n+'" data-area="'+a.k+'" title="'+esc(d.t)+'"><div class="dt">'+n+'/12 <span>'+(WD[d.w]||"")+'</span></div><div class="ic" aria-hidden="true">'+icon(d.t)+'</div><div class="tx">'+esc(vn(d.t))+'</div><div class="tp"><span class="h">'+(d.hi==null?"–":d.hi+"°")+'</span> / <span class="l">'+(d.lo==null?"–":d.lo+"°")+'</span></div><div class="pp">☔ '+(d.pp==null?"–":d.pp+"%")+'</div>'+'<div class="pp'+(d.sn>0?' sn':'')+'">❄ '+(d.sn==null?"–":d.sn+" cm")+'</div>'+'</div>';
       });
       h+='</div></div>';
     });
-    box.innerHTML=h;
+    box.innerHTML=h;center();
     window.WX_DATA=r;if(window.wxRender)window.wxRender(r);
     var f=r.fetched||"",t=f.slice(11,16)+" ngày "+(+f.slice(8,10))+"/"+(+f.slice(5,7));
     document.getElementById("tkSrc").textContent="Nguồn: tenki.jp (Hiệp hội Khí tượng Nhật Bản). Cập nhật lúc "+t+" giờ Nhật (bản tin phát hành "+(r.areas[0].issued||"")+"). Ngày đoàn có mặt ở từng nơi.";
   }
+  // Center the card for "now" (device clock): before the trip 14/12, after it 23/12; split days by hour.
+  function nowCell(){
+    var t=new Date(),m=t.getMonth()+1,d=t.getDate(),h=t.getHours(),y=t.getFullYear(),day,area=null;
+    if(y<2026||(y===2026&&(m<12||(m===12&&d<14))))day=14;else if(y>2026||d>23)day=23;else day=d;
+    if(day===17&&y===2026&&m===12&&d===17)area=h<10?"kyoto":(h<13?"tokyo":"kawaguchiko");
+    else if(day===18&&y===2026&&m===12&&d===18)area=h<16?"kawaguchiko":"tokyo";
+    return box.querySelector('.tk-c[data-day="'+day+'"]'+(area?'[data-area="'+area+'"]':''))||box.querySelector('.tk-c[data-day="'+day+'"]');
+  }
+  function center(){
+    var c=nowCell();if(!c)return;
+    [].forEach.call(box.querySelectorAll(".tk-c.now"),function(x){x.classList.remove("now")});c.classList.add("now");
+    var rr=box.getBoundingClientRect(),cr=c.getBoundingClientRect();if(!rr.width)return;
+    box.scrollLeft+=(cr.left+cr.width/2)-(rr.left+rr.width/2);
+  }
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0].isIntersecting)requestAnimationFrame(center)}).observe(box);
   function load(u){return fetch(u,{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()})}
   load("weather.json?t="+Date.now()).catch(function(){return load("https://japan.lancermedia.vn/weather.json?t="+Date.now())}).then(render).catch(function(){});
 })();
