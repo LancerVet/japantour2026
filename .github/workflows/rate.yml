@@ -1,0 +1,25 @@
+name: JPY-VND rate
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: tenki
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: Fetch rate
+        run: python3 scripts/rate.py rate.json
+      - name: Commit and publish
+        run: |
+          git add rate.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cập nhật tỷ giá JPY-VND"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages
