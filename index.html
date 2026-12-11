@@ -123,8 +123,30 @@ section{padding-top:24px;display:grid;gap:18px}
 .callout{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:.9rem;display:grid;gap:4px}
 .callout b{font-size:.95rem}
 
-.wxgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.wxgrid>.wxc{flex:0 0 min(360px,86%);scroll-snap-align:start}
+.wxgrid{display:flex;gap:14px;overflow-x:auto;align-items:flex-start;padding-bottom:8px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.wxgrid>.wxc{flex:0 0 min(360px,86%)}
+.wxgrid>.wxc-t{flex:0 0 auto;width:min-content;min-width:min(320px,86vw);max-width:calc(100vw - 32px)}
+.wxc-t .wt{justify-self:start}
+.wt{display:grid;grid-template-columns:62px repeat(var(--n),minmax(48px,60px));font-size:.78rem;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.wt>div{border-bottom:1px solid var(--line);padding:6px 2px;display:grid;place-items:center;text-align:center;min-width:0}
+.wt-l{justify-items:start!important;text-align:left!important;color:var(--muted);font-size:.72rem;line-height:1.25;padding-left:0!important}
+.wt-l small{font-size:.66rem}
+.wt-d b{font-size:.8rem}.wt-d span{font-size:.7rem;color:var(--muted)}
+.wt-w{gap:2px;align-content:start}
+.wt-ic{font-size:1.25rem;line-height:1.1}.wt-ic small{font-size:.8rem}
+.wt-tx{font-size:.64rem;line-height:1.2;color:var(--muted)}
+.wt-chart{grid-column:2/-1;padding:0!important}
+.wt-svg{width:100%;height:auto;display:block}
+.wt-svg .lhi{fill:none;stroke:var(--warm);stroke-width:2}.wt-svg .llo{fill:none;stroke:var(--cold);stroke-width:2}
+.wt-svg .dhi{fill:var(--warm)}.wt-svg .dlo{fill:var(--cold)}
+.wt-svg .vhi{fill:var(--warm);font-size:11px;font-weight:700}.wt-svg .vlo{fill:var(--cold);font-size:11px;font-weight:700}
+.wt-svg .zero{stroke:var(--muted);stroke-dasharray:3 3}
+.wt-snow{color:var(--cold);font-weight:700}
+.wt-pp{display:grid;gap:3px;width:40px;justify-items:center}
+.wt-pp i{display:block;justify-self:start;height:4px;border-radius:2px;background:var(--cold);opacity:.75}
+.wa{display:inline-block;font-style:normal;margin-right:2px;color:var(--muted)}
+.wt-c.now{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.wt-d.now b{color:var(--accent)}
 .wxc-src{font-size:.74rem;color:var(--muted)}
 .wxc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:grid;gap:8px;min-width:0}
 .wxc-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -872,7 +894,7 @@ html.gt-lb-on{overflow:hidden}
 <!-- WEATHER -->
 <section id="thoi-tiet" class="panel" role="tabpanel">
   <div class="card tk" id="tenki">
-    <div class="tk-head"><h3>Dự báo 10 ngày từ tenki.jp<span class="jp" lang="ja"> / tenki.jp 10日間天気</span></h3><p>Tự cập nhật 3 tiếng một lần. Bấm vào khu vực để mở trang tenki.jp. Biểu đồ bên dưới là trung bình nhiều năm.</p></div>
+    <div class="tk-head"><h3>Dự báo 10 ngày từ tenki.jp<span class="jp" lang="ja"> / tenki.jp 10日間天気</span></h3><p>Tự cập nhật 3 tiếng một lần. Bấm vào khu vực để mở trang tenki.jp. Bảng chi tiết (trời, nhiệt độ, tuyết, mưa, gió, độ ẩm) ở hàng thẻ bên dưới.</p></div>
     <div class="tk-grid">
       <a class="tk-a" style="--tc:#D61C4E" href="https://tenki.jp/forecast/6/30/6200/27100/10days.html" target="_blank" rel="noopener"><b>Osaka<span lang="ja">大阪市</span></b><small>USJ, Dotonbori</small><em>Có mặt 16/12 ↗</em></a>
       <a class="tk-a" style="--tc:#F77E21" href="https://tenki.jp/forecast/6/29/6110/26100/10days.html" target="_blank" rel="noopener"><b>Kyoto<span lang="ja">京都市</span></b><small>Gion, Arashiyama, Fushimi Inari</small><em>Có mặt 14–17/12 ↗</em></a>
@@ -1131,13 +1153,53 @@ html.gt-lb-on{overflow:hidden}
     if(flake.length)return '<span class="pill mid">❄ Có thể có tuyết</span>';
     return '<span class="pill lo">❄ Tuyết: 0 cm'+(known<L.v.length?'*':'')+'</span>';
   }
+  var WDN=["CN","T2","T3","T4","T5","T6","T7"],DIRS=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"],DIRV=["Bắc","Bắc Đông Bắc","Đông Bắc","Đông Đông Bắc","Đông","Đông Đông Nam","Đông Nam","Nam Đông Nam","Nam","Nam Tây Nam","Tây Nam","Tây Tây Nam","Tây","Tây Tây Bắc","Tây Bắc","Bắc Tây Bắc"];
+  function wind(f){if(f.ws==null)return "–";var i=DIRS.indexOf(f.wd),rot=i<0?null:i*22.5+180;return (rot==null?"":'<i class="wa" style="transform:rotate('+rot+'deg)" title="Gió '+DIRV[i]+'">↑</i>')+f.ws}
+  // Combined forecast table (days as columns), like a ski-area weather board
+  function table(L,F){
+    var V=L.v,T=window.TK||{vn:function(x){return x},icon:function(){return ""},esc:function(x){return x}},n=V.length,cw=56,H=96;
+    var hs=[],ls=[];V.forEach(function(d){var f=F[d];if(f&&f.hi!=null)hs.push(f.hi);if(f&&f.lo!=null)ls.push(f.lo)});
+    var mx=Math.max.apply(null,hs.length?hs:[10])+3,mn=Math.min.apply(null,ls.length?ls:[0])-3;
+    function y(t){return 14+(H-30)*(1-(t-mn)/(mx-mn))}
+    var g='<svg class="wt-svg" viewBox="0 0 '+(n*cw)+' '+H+'" aria-hidden="true">',ph=[],pl=[];
+    if(mn<0&&mx>3)g+='<line class="zero" x1="0" x2="'+(n*cw)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+    V.forEach(function(d,i){var f=F[d],x=(i+.5)*cw;if(!f)return;if(f.hi!=null)ph.push(x+','+y(f.hi));if(f.lo!=null)pl.push(x+','+y(f.lo))});
+    if(ph.length>1)g+='<polyline class="lhi" points="'+ph.join(' ')+'"/>';if(pl.length>1)g+='<polyline class="llo" points="'+pl.join(' ')+'"/>';
+    V.forEach(function(d,i){var f=F[d],x=(i+.5)*cw;if(!f)return;
+      if(f.hi!=null)g+='<circle class="dhi" cx="'+x+'" cy="'+y(f.hi)+'" r="3.5"/><text class="vhi" x="'+x+'" y="'+(y(f.hi)-7)+'" text-anchor="middle">'+f.hi+'°</text>';
+      if(f.lo!=null)g+='<circle class="dlo" cx="'+x+'" cy="'+y(f.lo)+'" r="3.5"/><text class="vlo" x="'+x+'" y="'+(y(f.lo)+15)+'" text-anchor="middle">'+f.lo+'°</text>'});
+    g+='</svg>';
+    function row(lbl,fn,cls){return '<div class="wt-l">'+lbl+'</div>'+V.map(function(d){var f=F[d];return '<div class="wt-c'+(cls?' '+cls:'')+'" data-day="'+d+'">'+(f?fn(f):"–")+'</div>'}).join("")}
+    var h='<div class="wt" style="--n:'+n+'">';
+    h+='<div class="wt-l"></div>'+V.map(function(d){var f=F[d];var wd=f?WDN[new Date(f.d+"T00:00").getDay()]:"";return '<div class="wt-c wt-d" data-day="'+d+'"><b>'+d+'/12</b><span>'+wd+'</span></div>'}).join("");
+    h+=row("Trời",function(f){return '<span class="wt-ic">'+T.icon(f.t)+'</span><span class="wt-tx">'+T.esc(T.vn(f.t))+'</span>'},"wt-w");
+    h+='<div class="wt-l">Nhiệt độ<br><small>°C</small></div><div class="wt-chart">'+g+'</div>';
+    h+=row("Tuyết<br><small>cm</small>",function(f){return f.sn==null?"–":'<span class="'+(f.sn>0?"wt-snow":"")+'">'+f.sn+'</span>'});
+    h+=row("Khả năng mưa",function(f){return f.pp==null?"–":'<span class="wt-pp">'+f.pp+'%<i style="width:'+f.pp+'%"></i></span>'});
+    h+=row("Lượng mưa<br><small>mm</small>",function(f){return f.mm==null?"–":f.mm});
+    h+=row("Gió<br><small>m/s</small>",wind);
+    h+=row("Độ ẩm",function(f){return f.hu==null?"–":f.hu+"%"});
+    return h+'</div>';
+  }
+  function nowDay(){var t=new Date(),m=t.getMonth()+1,d=t.getDate(),h=t.getHours(),y=t.getFullYear(),day,area=null;
+    if(y<2026||(y===2026&&(m<12||(m===12&&d<14))))day=14;else if(y>2026||d>23)day=23;else day=d;
+    if(y===2026&&m===12&&d===17)area=h<10?"kyoto":"kawaguchiko";else if(y===2026&&m===12&&d===18)area=h<16?"kawaguchiko":"tokyo";else if(day===16)area="osaka";
+    return [day,area]}
+  function centerNow(){var box=$("wx"),nd=nowDay(),c=null;
+    if(nd[1])c=box.querySelector('.wxc[data-k="'+nd[1]+'"] .wt-d[data-day="'+nd[0]+'"]');
+    if(!c)c=box.querySelector('.wt-d[data-day="'+nd[0]+'"]');if(!c)return;
+    [].forEach.call(box.querySelectorAll(".wt-c.now"),function(x){x.classList.remove("now")});
+    [].forEach.call(c.closest(".wxc").querySelectorAll('.wt-c[data-day="'+nd[0]+'"]'),function(x){x.classList.add("now")});
+    var card=c.closest(".wxc"),rr=box.getBoundingClientRect(),cr=card.getBoundingClientRect();if(!rr.width)return;
+    box.scrollLeft+=(cr.left+cr.width/2)-(rr.left+rr.width/2)}
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0].isIntersecting)requestAnimationFrame(centerNow)}).observe($("wx"));
   function wxRender(W){
     var M={};(W&&W.areas||[]).forEach(function(a){var m={};a.days.forEach(function(d){if(+d.d.slice(5,7)===12)m[+d.d.slice(8,10)]=d});M[a.k]=m});
     $("wx").innerHTML=LOC.map(function(L){var F=M[L.k];
-    return '<article class="wxc"><div class="wxc-hd"><div><h3>'+L.p+(L.j?'<span class="jp" lang="ja"> / '+L.j+'</span>':'')+'</h3><span class="muted small">'+L.s+'</span></div>'+snowPill(L,F)+'</div>'+chart(L,F)+
-      '<div class="wxc-ft"><span><b>Ở đây:</b> '+L.v.map(function(d){return d+'/12'}).join(', ')+'</span><span><b>Mặt trời:</b> '+L.sun+'</span>'+(F?'<span><b>Tuyết thường lệ:</b> '+L.snow[0]+'</span>':'')+'</div><p class="small muted">'+L.n+'</p><p class="wxc-src">'+(F?'Nhiệt độ theo dự báo tenki.jp'+(DATES.some(function(d){return !F[d]})?', ngày chưa có dự báo dùng số trung bình':'')+(L.v.some(function(d){return F[d]&&F[d].sn==null})?'. *Dự báo tuyết chưa có cho những ngày cuối':''):'Số trung bình nhiều năm')+'</p></article>';}).join("");
+    return '<article class="wxc'+(F?' wxc-t':'')+'" data-k="'+L.k+'"><div class="wxc-hd"><div><h3>'+L.p+(L.j?'<span class="jp" lang="ja"> / '+L.j+'</span>':'')+'</h3><span class="muted small">'+L.s+'</span></div>'+snowPill(L,F)+'</div>'+(F?table(L,F):chart(L,F))+
+      '<div class="wxc-ft"><span><b>Ở đây:</b> '+L.v.map(function(d){return d+'/12'}).join(', ')+'</span><span><b>Mặt trời:</b> '+L.sun+'</span>'+(F?'<span><b>Tuyết thường lệ:</b> '+L.snow[0]+'</span>':'')+'</div><p class="small muted">'+L.n+'</p><p class="wxc-src">'+(F?'Dự báo tenki.jp cho những ngày đoàn ở đây'+(L.v.some(function(d){return F[d]&&F[d].sn==null})?'. *Dự báo tuyết chưa có cho những ngày cuối':''):'Số trung bình nhiều năm')+'</p></article>';}).join("");
   }
-  window.wxRender=wxRender;wxRender(window.WX_DATA||null);
+  window.wxRender=function(W){wxRender(W);requestAnimationFrame(centerNow)};wxRender(window.WX_DATA||null);
 
   // Itinerary
   var IT=[
@@ -1986,10 +2048,10 @@ pinLock({sec:"chi-tieu",lock:"pinLock",row:"pinRow",err:"pinErr",pad:"pinPad",re
       });
       h+='</div></div>';
     });
-    box.innerHTML=h;center();
+    box.innerHTML="";
     window.WX_DATA=r;if(window.wxRender)window.wxRender(r);
     var f=r.fetched||"",t=f.slice(11,16)+" ngày "+(+f.slice(8,10))+"/"+(+f.slice(5,7));
-    document.getElementById("tkSrc").textContent="Nguồn: tenki.jp (Hiệp hội Khí tượng Nhật Bản). Cập nhật lúc "+t+" giờ Nhật (bản tin phát hành "+(r.areas[0].issued||"")+"). Ngày đoàn có mặt ở từng nơi.";
+    document.getElementById("tkSrc").textContent="Nguồn: tenki.jp (Hiệp hội Khí tượng Nhật Bản). Cập nhật lúc "+t+" giờ Nhật (bản tin phát hành "+(r.areas[0].issued||"")+"). Bảng chi tiết từng khu vực ở hàng thẻ bên dưới.";
   }
   // Center the card for "now" (device clock): before the trip 14/12, after it 23/12; split days by hour.
   function nowCell(){
@@ -2006,6 +2068,7 @@ pinLock({sec:"chi-tieu",lock:"pinLock",row:"pinRow",err:"pinErr",pad:"pinPad",re
     box.scrollLeft+=(cr.left+cr.width/2)-(rr.left+rr.width/2);
   }
   if(window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0].isIntersecting)requestAnimationFrame(center)}).observe(box);
+  window.TK={vn:vn,icon:icon,esc:esc};
   function load(u){return fetch(u,{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()})}
   load("weather.json?t="+Date.now()).catch(function(){return load("https://japan.lancermedia.vn/weather.json?t="+Date.now())}).then(render).catch(function(){});
 })();

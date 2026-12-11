@@ -37,6 +37,11 @@ def parse(src, now):
         mm = re.search(r'class="precip">(\d+)mm', blk)
         sn = re.search(r'class="snow_fall-item">(.*?)</dd>', blk, re.S)
         snv = [int(x) for x in re.findall(r'<span>(\d+)cm</span>', sn.group(1))] if sn else []
+        wi = re.search(r'class="wind-item">(.*?)</dd>', blk, re.S)
+        wl = re.findall(r'alt="([^"]+)"[^>]*><br><span>(\d+)m/s</span>', wi.group(1)) if wi else []
+        hu = re.search(r'class="humidity-item">(.*?)</dd>', blk, re.S)
+        hl = [int(x) for x in re.findall(r'(\d+)%', hu.group(1))] if hu else []
+        wmax = max(wl, key=lambda x: int(x[1])) if wl else None
         days.append({
             "d": "%04d-%02d-%02d" % (y, mo, d), "w": wd,
             "t": H.unescape(tel.group(1)).strip() if tel else "",
@@ -45,6 +50,9 @@ def parse(src, now):
             "pp": int(pp.group(1)) if pp else None,
             "mm": int(mm.group(1)) if mm else None,
             "sn": sum(snv) if snv else None,
+            "ws": int(wmax[1]) if wmax else None,
+            "wd": wmax[0] if wmax else None,
+            "hu": round(sum(hl) / len(hl)) if hl else None,
         })
     iss = re.search(r'(\d+)日(\d+:\d+)発表', src)
     return days, (iss.group(1) + "日 " + iss.group(2)) if iss else ""
