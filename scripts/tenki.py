@@ -10,9 +10,9 @@ AREAS = [
 ]
 # Extra areas for the weather charts only; a failure here does not stop the run.
 EXTRA = [
-    ("nara", "Nara", "奈良市", "6/31/6410/29201"),
+    ("nara", "Nara", "奈良市", "6/32/6410/29201"),
     ("kamakura", "Kamakura", "鎌倉市", "3/17/4610/14204"),
-    ("narita", "Narita", "成田市", "3/15/4520/12211"),
+    ("narita", "Narita", "成田市", "3/15/4510/12211"),
 ]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 JST = datetime.timezone(datetime.timedelta(hours=9))
